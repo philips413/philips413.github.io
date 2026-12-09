@@ -2,22 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://philips413.github.io/categories/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/grafana/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/java/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/post/dev/dev_2026120801/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/post/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/spring-boot/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/categories/%EA%B0%9C%EB%B0%9C/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://philips413.github.io/post/retro/retro_2025020701/</loc>
     <lastmod>2025-02-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/2025/</loc>
-    <lastmod>2025-02-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/categories/</loc>
-    <lastmod>2025-02-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/post/</loc>
-    <lastmod>2025-02-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/tags/</loc>
-    <lastmod>2025-02-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/</loc>
     <lastmod>2025-02-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/categories/%ED%9A%8C%EA%B3%A0/</loc>
