@@ -12,41 +12,48 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Grafana</title>
 				<link>https://philips413.github.io/tags/grafana/</link>
-				<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://philips413.github.io/tags/grafana/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Java</title>
 				<link>https://philips413.github.io/tags/java/</link>
-				<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://philips413.github.io/tags/java/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>K6</title>
+				<link>https://philips413.github.io/tags/k6/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://philips413.github.io/tags/k6/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Spring Boot</title>
 				<link>https://philips413.github.io/tags/spring-boot/</link>
-				<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://philips413.github.io/tags/spring-boot/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>개발</title>
 				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>트러블슈팅</title>
 				<link>https://philips413.github.io/tags/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85/</link>
-				<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://philips413.github.io/tags/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85/</guid>
 				<description></description>
 			</item>
