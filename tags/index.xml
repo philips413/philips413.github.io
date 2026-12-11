@@ -12,49 +12,63 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 11 Dec 2026 17:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Java</title>
 				<link>https://philips413.github.io/tags/java/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/java/</guid>
 				<description></description>
 			</item>
 			<item>
-				<title>K6</title>
-				<link>https://philips413.github.io/tags/k6/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-				<guid>https://philips413.github.io/tags/k6/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>PostgreSQL</title>
-				<link>https://philips413.github.io/tags/postgresql/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-				<guid>https://philips413.github.io/tags/postgresql/</guid>
+				<title>MySQL</title>
+				<link>https://philips413.github.io/tags/mysql/</link>
+				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/mysql/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Spring Boot</title>
 				<link>https://philips413.github.io/tags/spring-boot/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/spring-boot/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>개발</title>
 				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>트랜잭션</title>
+				<link>https://philips413.github.io/tags/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98/</link>
+				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>트러블슈팅</title>
 				<link>https://philips413.github.io/tags/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>K6</title>
+				<link>https://philips413.github.io/tags/k6/</link>
+				<pubDate>Fri, 11 Dec 2026 12:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/k6/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>PostgreSQL</title>
+				<link>https://philips413.github.io/tags/postgresql/</link>
+				<pubDate>Fri, 11 Dec 2026 12:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/postgresql/</guid>
 				<description></description>
 			</item>
 			<item>

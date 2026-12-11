@@ -13,14 +13,15 @@
 	<meta property="og:locale" content="ko">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-12-11T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-12-11T00:00:00+00:00">
+		<meta property="article:published_time" content="2026-12-11T12:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-11T12:00:00+09:00">
 		<meta property="article:tag" content="개발">
 		<meta property="article:tag" content="Java">
 		<meta property="article:tag" content="Spring Boot">
 		<meta property="article:tag" content="트러블슈팅">
 		<meta property="article:tag" content="PostgreSQL">
 		<meta property="article:tag" content="K6">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
 
@@ -70,7 +71,6 @@
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
-    <li><a href="#0-배경">0. 배경</a></li>
     <li><a href="#1-장애-시뮬레이션-만들기">1. 장애 시뮬레이션 만들기</a></li>
     <li><a href="#2-현상-관찰">2. 현상 관찰</a>
       <ul>
@@ -92,9 +92,7 @@
 </nav></nav>
   
   <div class="prose">
-    <h2 id="0-배경">0. 배경</h2>
-<p>지난 글에서는 바깥의 택배사 API가 느려지자 서버 전체가 멈추는 장면을 봤다. 이번에는 원인이 DB에 있는 경우다. 평소에는 멀쩡하던 조회 API가 요청이 몰리자 서버 전체를 멈춰 세웠고, 장애가 나면 흔히 먼저 손대는 방법들이 실제로 효과가 있는지 직접 확인해 보고 싶었다.</p>
-<h2 id="1-장애-시뮬레이션-만들기">1. 장애 시뮬레이션 만들기</h2>
+    <h2 id="1-장애-시뮬레이션-만들기">1. 장애 시뮬레이션 만들기</h2>
 <p><img src="/images/2026/db-01-architecture.png" alt="서비스 구성" width="1960" height="620" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 시뮬레이션 서버 구성</em></small></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 커넥션을 빌려서 메서드가 끝날 때까지 쥐고 있는다</span><span class="w">
@@ -223,7 +221,7 @@ Execution Time: 95.417 ms
   
   <nav class="a-nav" aria-label="이전·다음 글">
     <a class="prev" href="/post/dev/dev_2026121001/"><small>← 이전 글</small>Java 트러블슈팅 #2: 외부 API 지연이 시스템에 미치는 영향</a>
-    
+    <a class="next" href="/post/dev/dev_2026121102/"><small>다음 글 →</small>Java 트러블슈팅 #4: 한정판 주문 하나가 상품 테이블 전체를 잠갔다</a>
   </nav>
   
 </article>

@@ -52,16 +52,28 @@
 <main id="main" class="wrap"><header class="list-head">
   <p class="eyebrow">태그</p>
   <h1>#트러블슈팅</h1>
-  <p>3편의 글</p>
+  <p>4편의 글</p>
 </header>
 
 <ul class="grid">
+  <li class="card has-img"><img class="card-img" src="/images/2026/lock-05-solutions_hu_50a98ec096dc7130.png" width="640" height="360" alt="" loading="lazy" decoding="async">
+    <div class="card-body">
+      <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-11">2026.12.11</time>
+      </p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026121102/">Java 트러블슈팅 #4: 한정판 주문 하나가 상품 테이블 전체를 잠갔다</a></h2>
+      <p class="card-ex">1. 장애 시뮬레이션 만들기 그림 1. 시뮬레이션 서버 구성
+테이블은 상품(product)과 주문(orders) 두 개이고, 둘 다 InnoDB다.
+그림 2. 테이블 구조와 product에 들어 있는 행. 500번 한정판 한 행에 주문이 몰린다. …</p>
+      <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/java/">#Java</a><a href="/tags/spring-boot/">#Spring Boot</a></p>
+    </div>
+  </li>
   <li class="card has-img"><img class="card-img" src="/images/2026/db-diagram-solutions_hu_477eee27b7407c34.png" width="640" height="360" alt="" loading="lazy" decoding="async">
     <div class="card-body">
       <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-11">2026.12.11</time>
       </p>
       <h2 class="card-title"><a href="/post/dev/dev_2026121101/">Java 트러블슈팅 #3: 커넥션 풀을 세 배로 늘려도 DB 장애는 그대로였다</a></h2>
-      <p class="card-ex">0. 배경 지난 글에서는 바깥의 택배사 API가 느려지자 서버 전체가 멈추는 장면을 봤다. 이번에는 원인이 DB에 있는 경우다. 평소에는 멀쩡하던 조회 API가 요청이 몰리자 서버 전체를 멈춰 세웠고, 장애가 나면 흔히 먼저 손대는 방법들이 실제로 효 …</p>
+      <p class="card-ex">1. 장애 시뮬레이션 만들기 그림 1. 시뮬레이션 서버 구성
+// (핵심만 줄인 코드) 커넥션을 빌려서 메서드가 끝날 때까지 쥐고 있는다 try (Connection conn = dataSource.getConnection()) { // 1) 최근 주 …</p>
       <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/java/">#Java</a><a href="/tags/spring-boot/">#Spring Boot</a></p>
     </div>
   </li>
