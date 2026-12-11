@@ -16,7 +16,7 @@
 		
 			<atom:link href="https://philips413.github.io/tags/grafana/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Java 트러블슈팅 #2: 택배사 API 하나가 느려지자 서버 전체가 멈췄다</title>
+				<title>Java 트러블슈팅 #2: 외부 API 지연이 시스템에 미치는 영향</title>
 				<link>https://philips413.github.io/post/dev/dev_2026121001/</link>
 				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://philips413.github.io/post/dev/dev_2026121001/</guid>

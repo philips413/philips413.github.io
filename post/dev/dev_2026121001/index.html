@@ -2,13 +2,13 @@
 <html lang="ko">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Java 트러블슈팅 #2: 택배사 API 하나가 느려지자 서버 전체가 멈췄다 · 슬기로운 .dev생활</title>
+<title>Java 트러블슈팅 #2: 외부 API 지연이 시스템에 미치는 영향 · 슬기로운 .dev생활</title>
 <meta name="description" content="타임아웃 없이 외부 API를 기다리는 서버로 Tomcat 스레드 고갈을 시뮬레이션하고, 타임아웃·bulkhead·가상 스레드가 각각 무엇을 지키고 무엇을 잃는지 같은 부하로 비교했다.">
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026121001/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026121001/">
 	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="Java 트러블슈팅 #2: 택배사 API 하나가 느려지자 서버 전체가 멈췄다">
+	<meta property="og:title" content="Java 트러블슈팅 #2: 외부 API 지연이 시스템에 미치는 영향">
 	<meta property="og:description" content="타임아웃 없이 외부 API를 기다리는 서버로 Tomcat 스레드 고갈을 시뮬레이션하고, 타임아웃·bulkhead·가상 스레드가 각각 무엇을 지키고 무엇을 잃는지 같은 부하로 비교했다.">
 	<meta property="og:locale" content="ko">
 	<meta property="og:type" content="article">
@@ -21,6 +21,7 @@
 		<meta property="article:tag" content="트러블슈팅">
 		<meta property="article:tag" content="Grafana">
 		<meta property="article:tag" content="K6">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -61,7 +62,7 @@
 
 <main id="main" class="wrap narrow"><article class="article">
   <a class="back" href="/post/">← 모든 글</a>
-  <h1>Java 트러블슈팅 #2: 택배사 API 하나가 느려지자 서버 전체가 멈췄다</h1>
+  <h1>Java 트러블슈팅 #2: 외부 API 지연이 시스템에 미치는 영향</h1>
   <p class="a-meta">
     <time datetime="2026-12-10">2026.12.10</time>
     <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/java/">Java</a><a href="/series/%EB%82%98%EC%9D%98-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B0%9C%EC%84%A0%EA%B8%B0/">시리즈 · 나의 트러블슈팅 개선기</a>
@@ -216,7 +217,7 @@ WARN[0207] Request Failed
   
   <nav class="a-nav" aria-label="이전·다음 글">
     <a class="prev" href="/post/dev/dev_2026120801/"><small>← 이전 글</small>Java 트러블슈팅 #1: 메모리 누수가 된 서버 개선기</a>
-    
+    <a class="next" href="/post/dev/dev_2026121101/"><small>다음 글 →</small>Java 트러블슈팅 #3: 커넥션 풀을 세 배로 늘려도 DB 장애는 그대로였다</a>
   </nav>
   
 </article>
