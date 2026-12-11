@@ -16,13 +16,6 @@
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>HikariCP</title>
-				<link>https://philips413.github.io/tags/hikaricp/</link>
-				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-				<guid>https://philips413.github.io/tags/hikaricp/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Java</title>
 				<link>https://philips413.github.io/tags/java/</link>
 				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
