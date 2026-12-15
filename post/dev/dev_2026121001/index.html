@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.8e1bddc556cdc89f4fb56efea58136da9c219b46e27234e96d347059bdc74414.css" integrity="sha256-jhvdxVbNyJ9PtW7&#43;pYE22pwhm0bicjTpbTRwWb3HRBQ=">
+<link rel="stylesheet" href="/css/workbench.min.bf53ac6cea63a761a2d81636e1b56844ce0a792a35c218c2d2ca59ad6d8ed37b.css" integrity="sha256-v1OsbOpjp2Gi2BY24bVoRM4KeSo1whjC0spZrW2O03s=">
 
 </head>
 <body>
@@ -110,7 +110,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">retrieve</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>주문 상세 화면에서 배송 예정일을 보여 주는 API를 만들고, 일부러 택배사 API를 <strong>타임아웃 없이</strong> 기다리게 해서 장애를 일으켜 보기로 했다. JDK <code>HttpClient</code>는 타임아웃을 정하지 않으면 응답을 끝없이 기다린다.</p>
-<p>택배사 API는 응답 시간을 마음대로 바꿀 수 있는 가짜 서버로 만들었다. 평소에는 100ms 만에 답하다가, 실험 시작 1분 뒤부터 3분 동안 5초씩 걸리게 했다. 부하는 Grafana Labs에서 만든 오픈소스 부하 테스트 도구인 k6로 넣었다. k6는 자바스크립트로 적어 둔 시나리오대로 요청을 보내고, 요청 하나하나가 몇 초 걸렸는지 기록해 준다. 이번에는 배송 예정일 조회를 초당 60건씩 일정하게 보내고, 아무 일도 하지 않는 <code>/api/ping</code>도 초당 2번씩 같이 부르게 했다. <code>/api/ping</code>은 택배사와 아무 관계가 없어서, 이게 느려지면 그 기능만이 아니라 서버 전체가 막혔다는 뜻이다.</p>
+<p>택배사 API는 응답 시간을 불규칙적으로 만들었다. 평소에는 100ms 만에 답하다가, 실험 시작 1분 뒤부터 3분 동안 5초씩 걸리게 했고, 4분에 다시 100ms로 되돌려 마지막 1분 동안 서버가 회복하는지 봤다. 부하는 Grafana Labs에서 만든 오픈소스 부하 테스트 도구인 k6로 넣었다. 응답은 60초까지 기다리고, 그래도 없으면 실패로 남긴다. 이번에는 배송 예정일 조회를 초당 60건씩 일정하게 보내고, 아무 일도 하지 않는 <code>/api/ping</code>도 초당 2번씩 같이 부르게 했다. <code>/api/ping</code>은 택배사와 아무 관계가 없어서, 이게 느려지면 그 기능만이 아니라 서버 전체가 막혔다는 뜻이다.</p>
 <p>서버는 Java 21, Spring Boot 3.5.8로 만들었고, Tomcat 스레드는 일부러 최대 100개로 줄였다.</p>
 <h2 id="2-현상-관찰">2. 현상 관찰</h2>
 <p>택배사가 5초로 느려진 지 1분 만에 서버 전체가 응답하지 않았다. 이런 장애가 나면 어떤 일이 생기고, 어디서 어떻게 확인할 수 있는지 차례로 정리해 봤다.</p>
@@ -129,7 +129,7 @@
   error=&#34;Get \&#34;.../api/ping\&#34;: request timeout&#34;
 WARN[0207] Request Failed
   error=&#34;Get \&#34;.../api/delivery/estimate?orderId=23711\&#34;: request timeout&#34;
-</code></pre><p>위는 k6 터미널에 찍힌 로그에서 주소 앞부분을 <code>...</code>로 줄이고 줄을 나눠 옮긴 것이다. k6는 응답을 60초까지 기다리는데, 택배사와 상관없는 <code>/api/ping</code>까지 60초 안에 답을 받지 못했다. 서버가 죽어서가 아니라 <strong>스레드를 기다리는 줄이 너무 길어서</strong>다.</p>
+</code></pre><p>위는 k6 터미널에 찍힌 로그에서 주소 앞부분을 <code>...</code>로 줄이고 줄을 나눠 옮긴 것이다. 택배사와 상관없는 <code>/api/ping</code>까지 60초 안에 답을 받지 못했다. 서버가 죽어서가 아니라 <strong>스레드를 기다리는 줄이 너무 길어서</strong>다.</p>
 <h3 id="2-3-사용자-입장-기다림이-10초마다-10초씩-길어진다">2-3. 사용자 입장: 기다림이 10초마다 10초씩 길어진다</h3>
 <p><img src="/images/2026/load-03-none-latency.png" alt="타임아웃이 없을 때 응답 시간" width="1600" height="800" loading="lazy" decoding="async"><br>
 <small><em>그림 3. 타임아웃이 없을 때 요청을 보낸 시각별 응답 시간 중앙값. 택배사가 느려지자 /api/ping도 배송 조회와 같은 속도로 느려졌다.</em></small></p>
@@ -230,6 +230,6 @@ WARN[0207] Request Failed
   </div>
 </footer>
 
-<script src="/js/workbench.min.f7950a6f0bc645a87b8af9f19ed79538f0cd5e042fb64e2a93014e8ed9f64013.js" integrity="sha256-95UKbwvGRah7ivnxnteVOPDNXgQvtk4qkwFOjtn2QBM=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.08aa7dab309b2a1ca6274a2ffecba2aac0dc10245f61ee8ba4adc97ae29fc1b9.js" integrity="sha256-CKp9qzCbKhymJ0ov/suiqsDcECRfYe6LpK3JeuKfwbk=" data-index="/index.json" defer></script>
 </body>
 </html>

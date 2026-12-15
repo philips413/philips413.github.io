@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.8e1bddc556cdc89f4fb56efea58136da9c219b46e27234e96d347059bdc74414.css" integrity="sha256-jhvdxVbNyJ9PtW7&#43;pYE22pwhm0bicjTpbTRwWb3HRBQ=">
+<link rel="stylesheet" href="/css/workbench.min.bf53ac6cea63a761a2d81636e1b56844ce0a792a35c218c2d2ca59ad6d8ed37b.css" integrity="sha256-v1OsbOpjp2Gi2BY24bVoRM4KeSo1whjC0spZrW2O03s=">
 
 </head>
 <body>
@@ -109,7 +109,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>일부러 검색 결과를 힙에 쌓아 두는 서버를 만들어서 장애를 일으켜 보기로 했다.</p>
 <p>구조는 단순하다. 검색 API가 들어오면 결과(100KB)를 static Map에 캐시해 둔다. 그런데 이 캐시에는 크기 제한도, 만료 시간도, 지우는 코드도 없다. 검색어가 새로 들어올 때마다 항목이 하나씩 쌓이기만 한다.</p>
-<p>서버는 Java 21, Spring Boot 3.5.8로 만들어 Docker로 띄웠고, 지표는 Prometheus가 5초마다 수집하고 Grafana로 본다. 여기에 검색어를 매번 바꿔 가며 요청을 계속 보내 보았다.</p>
+<p>서버는 Java 21, Spring Boot 3.5.8로 만들어 Docker로 띄웠다. 최대 힙은 빨리 터지도록 일부러 <code>-Xmx256m</code>으로 작게 잡았고, 이때 JVM이 보고한 힙 최대치는 248MiB다. 검색어를 매번 바꿔 가며 요청을 10개씩 동시에 계속 보내고, 5초 안에 응답이 없으면 실패로 기록했다.</p>
 <h2 id="2-현상-관찰">2. 현상 관찰</h2>
 <p>검색어가 2천 개 남짓 쌓이자 서버가 멈췄다. 이런 누수가 터지면 어떤 일이 생기고, 어디서 어떻게 확인할 수 있는지 차례로 정리해 봤다.</p>
 <h3 id="2-1-대시보드-gc를-해도-줄지-않는-메모리">2-1. 대시보드: GC를 해도 줄지 않는 메모리</h3>
@@ -206,6 +206,6 @@ java.lang.OutOfMemoryError: Java heap space
   </div>
 </footer>
 
-<script src="/js/workbench.min.f7950a6f0bc645a87b8af9f19ed79538f0cd5e042fb64e2a93014e8ed9f64013.js" integrity="sha256-95UKbwvGRah7ivnxnteVOPDNXgQvtk4qkwFOjtn2QBM=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.08aa7dab309b2a1ca6274a2ffecba2aac0dc10245f61ee8ba4adc97ae29fc1b9.js" integrity="sha256-CKp9qzCbKhymJ0ov/suiqsDcECRfYe6LpK3JeuKfwbk=" data-index="/index.json" defer></script>
 </body>
 </html>
