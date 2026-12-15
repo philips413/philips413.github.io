@@ -12,9 +12,23 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Fri, 11 Dec 2026 17:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Kubernetes</title>
+				<link>https://philips413.github.io/tags/kubernetes/</link>
+				<pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/kubernetes/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>개발</title>
+				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
+				<pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Java</title>
 				<link>https://philips413.github.io/tags/java/</link>
@@ -23,24 +37,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>MySQL</title>
-				<link>https://philips413.github.io/tags/mysql/</link>
-				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/mysql/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Spring Boot</title>
 				<link>https://philips413.github.io/tags/spring-boot/</link>
 				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/spring-boot/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>개발</title>
-				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
 				<description></description>
 			</item>
 			<item>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무중단 배포가 있으면 메모리 누수는 그냥 둬도 될까? · 슬기로운 .dev생활</title>
+<meta name="description" content="한 달 걸려 터진 OOM으로 3일 철야했던 경험에 무중단 배포를 대 봤다. 자정 재시작은 평소엔 통하지만, 트래픽이 몰리는 날엔 대안이 되지 못한다.">
+<link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026121501/">
+
+<meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026121501/">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="무중단 배포가 있으면 메모리 누수는 그냥 둬도 될까?">
+	<meta property="og:description" content="한 달 걸려 터진 OOM으로 3일 철야했던 경험에 무중단 배포를 대 봤다. 자정 재시작은 평소엔 통하지만, 트래픽이 몰리는 날엔 대안이 되지 못한다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-15T00:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-15T00:00:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="Kubernetes">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="/css/workbench.min.bf53ac6cea63a761a2d81636e1b56844ce0a792a35c218c2d2ca59ad6d8ed37b.css" integrity="sha256-v1OsbOpjp2Gi2BY24bVoRM4KeSo1whjC0spZrW2O03s=">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">슬기로운 <code>.dev</code>생활</a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="/post/" aria-current="page">글</a>
+      <a href="/categories/%EB%8F%85%EC%84%9C/">독서</a>
+      <a href="/about/">소개</a>
+    </nav>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="글 검색" autocomplete="off" aria-controls="results">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="results" id="results" role="region" aria-live="polite" hidden></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="다크 모드 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow"><article class="article">
+  <a class="back" href="/post/">← 모든 글</a>
+  <h1>무중단 배포가 있으면 메모리 누수는 그냥 둬도 될까?</h1>
+  <p class="a-meta">
+    <time datetime="2026-12-15">2026.12.15</time>
+    <span>약 4분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/java/">Java</a>
+  </p>
+  
+  <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
+  <ul>
+    <li><a href="#0-배경">0. 배경</a></li>
+    <li><a href="#1-그때의-장애">1. 그때의 장애</a></li>
+    <li><a href="#2-자정마다-재시작했다면">2. 자정마다 재시작했다면</a></li>
+    <li><a href="#3-재시작이-무너지는-날">3. 재시작이 무너지는 날</a></li>
+    <li><a href="#4-재시작으로-버티려면-갖춰야-할-것">4. 재시작으로 버티려면 갖춰야 할 것</a>
+      <ul>
+        <li><a href="#4-1-알아채기-gc-직후의-메모리를-본다">4-1. 알아채기: GC 직후의 메모리를 본다</a></li>
+        <li><a href="#4-2-단서-남기기-서버가-사라져도-증거는-남게-한다">4-2. 단서 남기기: 서버가 사라져도 증거는 남게 한다</a></li>
+        <li><a href="#4-3-고치기-누수는-갚아야-할-빚이다">4-3. 고치기: 누수는 갚아야 할 빚이다</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-결론">5. 결론</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav></nav>
+  
+  <div class="prose">
+    <h2 id="0-배경">0. 배경</h2>
+<p>요즘 무중단 배포 이야기를 자주 접하다가 예전 일이 하나 떠올랐다. 서버가 메모리 누수로 터져서 3일 동안 야근과 철야를 했던 기억이다.</p>
+<p>그러다 이런 생각이 들었다. 서버가 죽어도 무중단으로 새 서버를 띄우면, 사용자에게 장애 안내 메시지를 띄울 일도 없지 않을까? 그렇다면 JVM 튜닝이나 메모리 누수 추적은 예전만큼 중요하지 않은 게 아닐까?</p>
+<p>이 글은 그 질문을 내 경험에 대어 보며 따라간 기록이다. 직접 실험한 글이 아니라 생각을 정리한 글이고, 사실 관계는 공식 문서로 확인했다.</p>
+<h2 id="1-그때의-장애">1. 그때의 장애</h2>
+<p>나는 주로 온프레미스 환경에서 개발해 왔다. 그중 한 곳은 배포 한 번에 30분이 걸렸다. 배포가 두려웠고, 메모리가 차오르는 게 정말 무서웠다.</p>
+<p>서버는 배포 후 한 달쯤에 걸쳐 점점 버벅이다가 결국 <code>OutOfMemoryError</code>로 죽었다. 모든 서비스에 접속할 수 없게 됐다. 소스는 레거시라 어디서 새는지 감도 잡히지 않았고, 물어볼 숙련된 개발자도 없었다. 여러 사이트를 참고해 가며 힙 덤프와 로그를 분석했고, 거기서 힌트를 얻어 3일 만에 해소했다.</p>
+<p>이 증상은 느린 메모리 누수의 전형적인 모습이다. <a href="https://docs.oracle.com/javase/9/troubleshoot/troubleshoot-memory-leaks.htm">Oracle 문제 해결 가이드</a>도 오래 돌수록 GC가 잦아져 느려지다가 결국 OOM이 나는 것을 느린 누수의 증상으로 든다.</p>
+<p>돌아보면 그 3일은 배포에 쓴 시간이 아니었다. <strong>원인을 찾는 데 쓴 시간</strong>이었다.</p>
+<h2 id="2-자정마다-재시작했다면">2. 자정마다 재시작했다면</h2>
+<p>그때가 무중단 배포 환경이었다면 어땠을까. 내가 먼저 떠올린 방법은 <code>자정 재시작</code>이다. 매일 자정에 서버를 한 번씩 새로 띄워서 누수가 쌓일 틈을 주지 않는 것이다.</p>
+<p>그 사례에서는 통했을 것이다. 한 달 걸려 터지는 서버를 하루마다 새로 띄우면 여유가 30배쯤 된다. 점점 버벅이던 증상도 메모리가 거의 찼을 때 GC가 잦아지며 생기는 것이라, 하루치 누수로는 사용자가 체감하기 어려웠을 것으로 추정한다. 철야 대신 임시로 재배포하며 버티고, 그 사이에 원인을 차분히 찾을 수 있었을 것이다.</p>
+<p>다만 재시작은 문제를 없애지 않는다. <strong>시간을 벌어 줄 뿐</strong>이고, 누수는 코드에 그대로 남는다.</p>
+<h2 id="3-재시작이-무너지는-날">3. 재시작이 무너지는 날</h2>
+<p>자정 재시작에는 전제가 하나 있다. 서버가 하루는 반드시 버틴다는 것이다. 이 전제가 깨지는 날이 있다.</p>
+<p>요청을 처리할 때마다 조금씩 새는 누수라면, 누수량은 시간이 아니라 요청 수만큼 쌓인다. 이벤트 날에는 평소와 비교할 수 없을 만큼 요청이 몰린다. 평소엔 하루를 버티던 서버도 그날은 오후에 터질 수 있다. <strong>그리고 그날이 서비스에 가장 중요한 날이다.</strong></p>
+<p>죽는 게 한 대로 끝나지 않을 수도 있다. 같은 코드로 같은 시각에 뜬 서버들은 비슷한 속도로 찬다. <a href="https://cloud.google.com/kubernetes-engine/docs/troubleshooting/oom-events">GKE 문서</a>도 OOM은 대개 부하나 트래픽이 급증할 때 생긴다고 설명한다. 또 컨테이너 하나가 죽으면 남은 컨테이너에 트래픽이 몰려 줄줄이 종료될 수 있다고 경고한다. 받아 줄 건강한 서버가 남지 않으면 무중단 배포도 소용이 없다.</p>
+<p>물론 반대 의견도 있다. &ldquo;서버가 20대나 있고 자정 재시작도 걸어 놨다. 1년에 한두 번 터질까 말까 한 누수를 며칠씩 잡느니 그 시간에 기능을 하나 더 만드는 게 낫다.&rdquo; 나도 평소 트래픽에서는 자정 재시작만으로 충분하다고 본다. 하지만 그 한두 번이 하필 이벤트 날이라면 이야기가 달라진다.</p>
+<h2 id="4-재시작으로-버티려면-갖춰야-할-것">4. 재시작으로 버티려면 갖춰야 할 것</h2>
+<p>그렇다고 재시작을 버리자는 것은 아니다. 재시작이 벌어 주는 시간을 제대로 쓰려면 세 가지가 필요하다고 생각한다. 이 절의 방법들은 적용 전에 검토한 것이고 효과는 측정하지 않았다.</p>
+<h3 id="4-1-알아채기-gc-직후의-메모리를-본다">4-1. 알아채기: GC 직후의 메모리를 본다</h3>
+<p>프로메테우스 같은 모니터링 도구에서 힙 사용률을 보고, 경고 수준이 되면 그때부터 분석을 시작한다. 다만 힙 사용률은 정상인 서버도 톱니처럼 오르내린다. 객체가 쌓이면 올라가고 GC가 돌면 떨어진다. 그래서 <code>GC 직후 남는 메모리</code>를 봐야 한다. <a href="https://docs.oracle.com/javase/9/troubleshoot/troubleshoot-memory-leaks.htm">Oracle 문서</a>도 old 영역 GC 이후의 힙 사용량을 확인하고, 그 값이 계속 오르면 누수를 의심하라고 안내한다.</p>
+<h3 id="4-2-단서-남기기-서버가-사라져도-증거는-남게-한다">4-2. 단서 남기기: 서버가 사라져도 증거는 남게 한다</h3>
+<p>내가 원인을 찾은 단서는 힙 덤프와 로그였다. 온프레미스에서는 서버가 죽어도 디스크가 그대로 남아 있었다. 무중단 환경에서는 서버가 사라지면 단서도 함께 사라질 수 있다. 나는 이 부분을 겪어 본 적이 없어서, 정리하면서 새로 알게 된 것들을 적는다.</p>
+<ul>
+<li><strong>힙 덤프 옵션</strong>: <code>-XX:+HeapDumpOnOutOfMemoryError</code>를 켜면 힙 할당에 실패할 때 덤프를 남긴다. 다만 기본값은 꺼져 있고, <code>-XX:HeapDumpPath</code>로 위치를 정하지 않으면 프로세스가 도는 디렉터리에 쌓인다.</li>
+<li><strong>컨테이너 밖 저장소</strong>: 컨테이너 안에 쓴 덤프는 새 컨테이너가 뜨면 사라진다. 덤프 경로는 영구 볼륨처럼 바깥에 둔다.</li>
+<li><strong>커널이 먼저 죽이는 경우</strong>: <a href="https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/">쿠버네티스 문서</a>에 따르면 컨테이너가 메모리 제한을 넘으면 종료된다. 이때는 JVM이 <code>OutOfMemoryError</code>를 겪기 전에 죽는 것이라, 힙 덤프 옵션이 동작할 기회가 없다. 그래서 힙 크기는 컨테이너 메모리보다 충분히 작게 잡아야 한다.</li>
+<li><strong>자정 재시작과 덤프</strong>: 자정 재시작은 OOM이 나기 전에 정상 종료시킨다. 그러면 OOM 덤프도 생기지 않는다. 주기적으로, 혹은 경고가 울릴 때 <code>jcmd &lt;pid&gt; GC.heap_dump</code>로 덤프를 직접 떠 두는 절차가 필요하다.</li>
+<li><strong>로그 모으기</strong>: 로그도 서버 안에만 있으면 같이 사라진다. 한곳에 모아 두는 수집 체계가 있어야 한다.</li>
+</ul>
+<h3 id="4-3-고치기-누수는-갚아야-할-빚이다">4-3. 고치기: 누수는 갚아야 할 빚이다</h3>
+<p>누수가 확실하다면 경고를 무시하지 않는다. 언젠가는 터질 수 있는 문제이니 확실하게 잡고 간다. 재시작이 벌어 준 시간은 버티는 데가 아니라 원인을 찾는 데 쓴다.</p>
+<h2 id="5-결론">5. 결론</h2>
+<p>처음 질문은 무중단 배포가 있으면 JVM 튜닝이나 누수 추적이 덜 중요해지지 않느냐는 것이었다. 내 답은 이렇다. 무중단 배포는 OOM 상황에서 임시로, 그리고 평시에는 대안이 될 수 있다. 하지만 많은 양의 트래픽이 몰리는 상황에서는 전혀 대안이 될 수 없다.</p>
+<p>예전의 나라면 자정 재시작으로 3일 철야를 피할 수 있었을 것이다. 다만 그 3일은 원인을 찾는 데 쓴 시간이었고, 재시작은 그 시간을 덜 급하게 만들어 줄 뿐이다. 그래서 재시작을 쓰더라도 GC 직후 메모리를 지켜보고, 서버가 사라져도 덤프와 로그가 남게 해 두고, 번 시간에 원인을 잡아야 한다.</p>
+<p>재시작으로 버티면서 원인을 그대로 두는 것은 운영하는 개발자로서 <strong>문제를 방관하는 것과 마찬가지</strong>라고 생각한다.</p>
+<h2 id="reference">Reference</h2>
+<ul>
+<li><a href="https://docs.oracle.com/javase/9/troubleshoot/troubleshoot-memory-leaks.htm">https://docs.oracle.com/javase/9/troubleshoot/troubleshoot-memory-leaks.htm</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/22/troubleshoot/command-line-options1.html">https://docs.oracle.com/en/java/javase/22/troubleshoot/command-line-options1.html</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/">https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/</a></li>
+<li><a href="https://cloud.google.com/kubernetes-engine/docs/troubleshooting/oom-events">https://cloud.google.com/kubernetes-engine/docs/troubleshooting/oom-events</a></li>
+</ul>
+
+  </div>
+  <div class="a-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a></div>
+  
+  
+  <nav class="a-nav" aria-label="이전·다음 글">
+    <a class="prev" href="/post/dev/dev_2026121102/"><small>← 이전 글</small>Java 트러블슈팅 #4: DB Lock</a>
+    
+  </nav>
+  
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2024–2026 Philips413</span>
+    <span>Hugo로 만들고 GitHub Pages로 배포 · <a href="/index.xml">RSS</a></span>
+  </div>
+</footer>
+
+<script src="/js/workbench.min.08aa7dab309b2a1ca6274a2ffecba2aac0dc10245f61ee8ba4adc97ae29fc1b9.js" integrity="sha256-CKp9qzCbKhymJ0ov/suiqsDcECRfYe6LpK3JeuKfwbk=" data-index="/index.json" defer></script>
+</body>
+</html>

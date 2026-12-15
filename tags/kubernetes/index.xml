@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Kubernetes on 슬기로운 .dev생활</title>
+		<link>https://philips413.github.io/tags/kubernetes/</link>
+		<description>Recent content in Kubernetes on 슬기로운 .dev생활</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+			<copyright>Philips413</copyright>
+		
+		
+			<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://philips413.github.io/tags/kubernetes/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>무중단 배포가 있으면 메모리 누수는 그냥 둬도 될까?</title>
+				<link>https://philips413.github.io/post/dev/dev_2026121501/</link>
+				<pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026121501/</guid>
+				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;요즘 무중단 배포 이야기를 자주 접하다가 예전 일이 하나 떠올랐다. 서버가 메모리 누수로 터져서 3일 동안 야근과 철야를 했던 기억이다.&lt;/p&gt;&#xA;&lt;p&gt;그러다 이런 생각이 들었다. 서버가 죽어도 무중단으로 새 서버를 띄우면, 사용자에게 장애 안내 메시지를 띄울 일도 없지 않을까? 그렇다면 JVM 튜닝이나 메모리 누수 추적은 예전만큼 중요하지 않은 게 아닐까?&lt;/p&gt;&#xA;&lt;p&gt;이 글은 그 질문을 내 경험에 대어 보며 따라간 기록이다. 직접 실험한 글이 아니라 생각을 정리한 글이고, 사실 관계는 공식 문서로 확인했다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
