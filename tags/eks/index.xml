@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>EKS on 슬기로운 .dev생활</title>
+		<link>https://philips413.github.io/tags/eks/</link>
+		<description>Recent content in EKS on 슬기로운 .dev생활</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+			<copyright>Philips413</copyright>
+		
+		
+			<lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://philips413.github.io/tags/eks/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>온프레미스에서 AWS EKS로 이관하기 전에 알아본 것들</title>
+				<link>https://philips413.github.io/post/dev/dev_2026122101/</link>
+				<pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026122101/</guid>
+				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;온프레미스 서버에서 돌던 서비스를 쿠버네티스로 옮기는 이야기를 정리해 보기로 했다. 쿠버네티스라고 하면 직접 설치해서 운영하는 K8S도 있지만, 이번에는 AWS의 관리형 쿠버네티스인 &lt;code&gt;Amazon EKS&lt;/code&gt;로 옮기는 경우를 알아봤다. 컨트롤 플레인을 AWS가 운영해 주고, 로드밸런서·스토리지·IAM 같은 AWS 서비스와 바로 붙는다는 점이 직접 운영하는 클러스터와 가장 큰 차이다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 실제 이관 회고가 아니라, 이관을 준비하면서 공식 문서를 기준으로 확인한 내용을 정리한 것이다. 버전과 가격은 2026년 12월 기준이다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-무엇이-무엇으로-바뀌나&#34;&gt;1. 무엇이 무엇으로 바뀌나&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-migration-01-map.png&#34; alt=&#34;온프레미스 구성과 EKS 구성의 대응&#34; width=&#34;1600&#34; height=&#34;1020&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 온프레미스 구성 요소와 EKS에서 대응하는 것.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
