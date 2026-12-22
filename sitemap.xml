@@ -2,37 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://philips413.github.io/categories/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/post/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/tags/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/categories/%EC%97%90%EC%84%B8%EC%9D%B4/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/tags/%EC%97%90%EC%84%B8%EC%9D%B4/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/post/essay/essay_2026122101/</loc>
-    <lastmod>2026-12-21T08:10:56+09:00</lastmod>
-  </url><url>
     <loc>https://philips413.github.io/categories/aws/</loc>
     <lastmod>2026-12-21T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/aws/</loc>
     <lastmod>2026-12-21T00:00:00+09:00</lastmod>
   </url><url>
+    <loc>https://philips413.github.io/categories/</loc>
+    <lastmod>2026-12-21T00:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://philips413.github.io/tags/eks/</loc>
     <lastmod>2026-12-21T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/kubernetes/</loc>
+    <lastmod>2026-12-21T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/post/</loc>
+    <lastmod>2026-12-21T00:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/</loc>
     <lastmod>2026-12-21T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/categories/%EA%B0%9C%EB%B0%9C/</loc>
@@ -44,10 +32,19 @@
     <loc>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</loc>
     <lastmod>2026-12-21T00:00:00+09:00</lastmod>
   </url><url>
+    <loc>https://philips413.github.io/</loc>
+    <lastmod>2026-12-21T00:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://philips413.github.io/post/dev/dev_2026122101/</loc>
     <lastmod>2026-12-21T00:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/post/essay/essay_2026121501/</loc>
+    <lastmod>2026-12-15T15:10:56+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/categories/%EC%97%90%EC%84%B8%EC%9D%B4/</loc>
+    <lastmod>2026-12-15T15:10:56+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/%EC%97%90%EC%84%B8%EC%9D%B4/</loc>
     <lastmod>2026-12-15T15:10:56+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/categories/java/</loc>
