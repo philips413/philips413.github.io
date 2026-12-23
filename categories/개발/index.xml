@@ -12,15 +12,29 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/categories/%EA%B0%9C%EB%B0%9C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>온프레미스에서 AWS EKS로 이관하기 1단계: 인벤토리 만들기</title>
+				<link>https://philips413.github.io/post/dev/dev_2026122201/</link>
+				<pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026122201/</guid>
+				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글에서 예시 시스템의 전체 구성과 이관 지도를 그렸다. 이번부터는 그 지도를 따라 한 단계씩, 실제로 무엇을 어떻게 해야 하는지 적어 보려고 한다. 첫 번째는 &lt;code&gt;인벤토리&lt;/code&gt;다. 지금 무엇이 돌고 있고 무엇에 기대고 있는지 목록으로 만드는 일이다. 쉬워 보이지만, &amp;ldquo;이 서버 누가 관리해요?&amp;ldquo;에 바로 답이 나오는 팀이라면 이 글은 빠르게 넘겨도 된다.&lt;/p&gt;&#xA;&lt;p&gt;실제 회사 시스템을 조사한 기록은 아니다. 명령은 Ubuntu 24.04 서버, MySQL 8.0, 쿠버네티스 1.33(k3s)으로 만든 작은 테스트 환경에서 돌려 봤고, 글에 나오는 출력은 그 결과를 줄여 옮긴 것이다. 쿠버네티스에는 리소스만 등록하고 애플리케이션을 띄우지는 않았다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>온프레미스에서 AWS EKS로 이관하기: 전체 구성과 이관 지도</title>
+				<link>https://philips413.github.io/post/dev/dev_2026122102/</link>
+				<pubDate>Mon, 21 Dec 2026 12:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026122102/</guid>
+				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글에서 EKS로 옮기는 절차를 8단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &amp;ldquo;거기서 우회전&amp;quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지금 시스템의 어느 부분 이야기인지 헷갈린다.&lt;/p&gt;&#xA;&lt;p&gt;그래서 이번 글은 예시 시스템 하나의 현재 구성, 이관 지도, 옮긴 뒤의 구성, 순서를 그림 네 장으로 정리한다. 이 시스템은 시리즈를 위해 만든 예시이며 실제 회사의 운영 시스템이 아니다. 1단계 인벤토리 편의 테스트 환경과 같은 구성이고, AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>온프레미스에서 AWS EKS로 이관하기 전에 알아본 것들</title>
 				<link>https://philips413.github.io/post/dev/dev_2026122101/</link>
 				<pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/post/dev/dev_2026122101/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;온프레미스 서버에서 돌던 서비스를 쿠버네티스로 옮기는 이야기를 정리해 보기로 했다. 쿠버네티스라고 하면 직접 설치해서 운영하는 K8S도 있지만, 이번에는 AWS의 관리형 쿠버네티스인 &lt;code&gt;Amazon EKS&lt;/code&gt;로 옮기는 경우를 알아봤다. 컨트롤 플레인을 AWS가 운영해 주고, 로드밸런서·스토리지·IAM 같은 AWS 서비스와 바로 붙는다는 점이 직접 운영하는 클러스터와 가장 큰 차이다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 실제 이관 회고가 아니라, 이관을 준비하면서 공식 문서를 기준으로 확인한 내용을 정리한 것이다. 버전과 가격은 2026년 12월 기준이다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-무엇이-무엇으로-바뀌나&#34;&gt;1. 무엇이 무엇으로 바뀌나&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-migration-01-map.png&#34; alt=&#34;온프레미스 구성과 EKS 구성의 대응&#34; width=&#34;1600&#34; height=&#34;1020&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 온프레미스 구성 요소와 EKS에서 대응하는 것.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;온프레미스 서비스를 쿠버네티스로 옮긴다면 어디로 옮길지부터 정해야 한다. 직접 설치하는 K8S도 있지만, 컨트롤 플레인 업그레이드까지 내 손으로 하고 싶은 사람은 많지 않을 것이다. 그래서 이번에는 AWS의 관리형 쿠버네티스인 &lt;code&gt;Amazon EKS&lt;/code&gt;로 옮기는 경우를 알아봤다. 컨트롤 플레인을 AWS가 운영해 주고, 로드밸런서·스토리지·IAM 같은 AWS 서비스와 바로 붙는다는 점이 직접 운영하는 클러스터와 가장 큰 차이다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 실제 이관 회고가 아니라, 이관을 준비하면서 공식 문서를 기준으로 확인한 내용을 정리한 것이다. 버전과 가격은 2026년 12월 기준이다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>무중단 배포가 있으면 메모리 누수는 그냥 둬도 될까?</title>
