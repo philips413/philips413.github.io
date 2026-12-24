@@ -2,14 +2,14 @@
 <html lang="ko">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온프레미스에서 AWS EKS로 이관하기: 전체 구성과 이관 지도 · 슬기로운 .dev생활</title>
-<meta name="description" content="단계별로 들어가기 전에, 예시 시스템의 현재 구성과 시스템마다 어떤 방식으로 어디로 옮길지, 옮긴 뒤의 모습과 순서를 한 장씩 그려 봤다.">
+<title>온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도 · 슬기로운 .dev생활</title>
+<meta name="description" content="물리 서버 위의 모놀리식을 서비스로 나눠 EKS로 옮기기 전에, 현재 구성과 기능마다 어디로 어떻게 갈지, 옮긴 뒤의 모습과 순서를 한 장씩 그려 봤다.">
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122102/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122102/">
 	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="온프레미스에서 AWS EKS로 이관하기: 전체 구성과 이관 지도">
-	<meta property="og:description" content="단계별로 들어가기 전에, 예시 시스템의 현재 구성과 시스템마다 어떤 방식으로 어디로 옮길지, 옮긴 뒤의 모습과 순서를 한 장씩 그려 봤다.">
+	<meta property="og:title" content="온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도">
+	<meta property="og:description" content="물리 서버 위의 모놀리식을 서비스로 나눠 EKS로 옮기기 전에, 현재 구성과 기능마다 어디로 어떻게 갈지, 옮긴 뒤의 모습과 순서를 한 장씩 그려 봤다.">
 	<meta property="og:locale" content="ko">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.bf53ac6cea63a761a2d81636e1b56844ce0a792a35c218c2d2ca59ad6d8ed37b.css" integrity="sha256-v1OsbOpjp2Gi2BY24bVoRM4KeSo1whjC0spZrW2O03s=">
+<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
 
 </head>
 <body>
@@ -59,7 +59,7 @@
 
 <main id="main" class="wrap narrow"><article class="article">
   <a class="back" href="/post/">← 모든 글</a>
-  <h1>온프레미스에서 AWS EKS로 이관하기: 전체 구성과 이관 지도</h1>
+  <h1>온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</h1>
   <p class="a-meta">
     <time datetime="2026-12-21">2026.12.21</time>
     <span>약 3분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a>
@@ -79,45 +79,44 @@
   
   <div class="prose">
     <h2 id="0-배경">0. 배경</h2>
-<p>지난 글에서 EKS로 옮기는 절차를 8단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &ldquo;거기서 우회전&quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지금 시스템의 어느 부분 이야기인지 헷갈린다.</p>
-<p>그래서 이번 글은 예시 시스템 하나의 현재 구성, 이관 지도, 옮긴 뒤의 구성, 순서를 그림 네 장으로 정리한다. 이 시스템은 시리즈를 위해 만든 예시이며 실제 회사의 운영 시스템이 아니다. 1단계 인벤토리 편의 테스트 환경과 같은 구성이고, AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.</p>
+<p>지난 글에서 모놀리식을 나눠 EKS로 옮기는 절차를 9단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &ldquo;거기서 우회전&quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지금 시스템의 어느 부분 이야기인지 헷갈린다.</p>
+<p>그래서 이번 글은 예시 시스템 하나의 현재 구성, 이관 지도, 옮긴 뒤의 구성, 순서를 그림 네 장으로 정리한다. 이 시스템은 시리즈를 위해 만든 예시이며 실제 회사의 운영 시스템이 아니다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.</p>
 <h2 id="1-지금-돌고-있는-것">1. 지금 돌고 있는 것</h2>
-<p><img src="/images/2026/eks-01b-current.png" alt="예시 시스템의 현재 온프레미스 구성" width="1500" height="1240" loading="lazy" decoding="async"><br>
-<small><em>그림 1. 예시 시스템의 현재 구성. VM 한 대와 사내 쿠버네티스 클러스터 하나가 사내 L4 뒤에 있다.</em></small></p>
-<p>왼쪽 VM에는 주문 API <code>order-api</code>가 직접 올라가 있고, 오른쪽 사내 쿠버네티스의 <code>shop</code>에는 이미 컨테이너로 도는 서비스들이 있다. <strong>두 덩어리는 출발점이 다르다.</strong> <code>shop</code>은 매니페스트를 고쳐 가져가면 되지만 <code>order-api</code>는 이미지부터 만들어야 한다. 한 시스템 안에 &lsquo;이미 컨테이너&rsquo;와 &lsquo;아직 VM&rsquo;이 섞여 있는 건 흔한 일이라 둘 다 넣었다.</p>
+<p><img src="/images/2026/eks-01b-current.png" alt="예시 시스템의 현재 온프레미스 구성" width="1500" height="1215" loading="lazy" decoding="async"><br>
+<small><em>그림 1. 예시 시스템의 현재 구성. 물리 서버 두 대가 사내 L4 뒤에서 같은 모놀리식을 돌린다.</em></small></p>
+<p><code>web01</code>과 <code>web02</code>는 똑같이 nginx 뒤에서 <code>order-api</code>를 돌린다. 이름은 주문 API지만 안에는 회원, 상품, 주문, 정산, 파일 기능이 다 들어 있는 <strong>모놀리식</strong>이다. 처음엔 주문만 하려고 만들었는데 기능이 하나씩 붙었다는 설정이다(이름을 바꿀 타이밍은 늘 지나고 나서야 보인다).</p>
+<p>그림에서 눈여겨볼 곳은 <code>web02</code>의 빈칸이다. 정산 cron은 <code>web01</code>에만 있어서, 두 서버가 같은 것 같지만 사실은 다르다. 업로드 파일은 두 서버가 <code>nas01</code>의 NFS를 함께 마운트하고, DB는 <code>db01</code>의 스키마 하나에 모든 기능의 테이블이 들어 있다.</p>
 <h2 id="2-무엇을-어디로-어떤-방식으로">2. 무엇을 어디로, 어떤 방식으로</h2>
-<p><img src="/images/2026/eks-01b-map.png" alt="시스템별 이관 방식과 옮겨 갈 AWS 서비스" width="1500" height="2355" loading="lazy" decoding="async"><br>
-<small><em>그림 2. 이관 지도. 시스템마다 7R 방식, 옮겨 갈 AWS 서비스, 차수를 한 줄씩 적었다.</em></small></p>
-<p>방식은 다음 글인 1단계 인벤토리 편 4-1의 질문 순서로 골랐다. 그림만으로 이유가 드러나지 않는 줄만 덧붙인다.</p>
+<p><img src="/images/2026/eks-01b-map.png" alt="기능별 이관 방식과 옮겨 갈 AWS 서비스" width="1500" height="1940" loading="lazy" decoding="async"><br>
+<small><em>그림 2. 이관 지도. 기능마다 7R 방식, 옮겨 갈 AWS 서비스, 서비스로 떼어 낼 순서를 한 줄씩 적었다.</em></small></p>
+<p>이 시리즈는 서버를 그대로 옮기지 않고 <strong>나눈 뒤에 옮긴다</strong>. 서버 이미지를 EC2로 옮기는 <code>Rehost</code>가 가장 빠르지만, 모놀리식은 그대로 남는다. 모놀리식을 기능별 서비스로 나누는 건 AWS 7R의 <code>Refactor</code>, 나눈 서비스를 컨테이너로 만들어 EKS에 올리는 건 <code>Replatform</code>이다. AWS 가이드도 모놀리식을 마이크로서비스로 나누는 것을 현대화의 첫 단계 중 하나로 본다. 그림만으로 이유가 드러나지 않는 줄만 덧붙인다.</p>
 <ul>
-<li><strong>0차 공통 기반</strong>: 서비스를 받아 줄 자리다. Ingress NGINX는 2026년 3월로 유지보수가 끝났으니 이번에 ALB로 바꾼다. VPN 터널 하나는 최대 1.25Gbps라서, 더 넓고 일정한 대역이 필요하면 Direct Connect를 검토한다.</li>
-<li>redis: ElastiCache 온라인 이관은 EC2에서 돌던 redis만 원본으로 받는다. 예시의 redis는 캐시로만 쓴다고 보고 빈 채로 시작한다. 세션처럼 잃으면 안 되는 데이터라면 이 결정은 달라진다.</li>
-<li>report: Auto Mode 노드는 최대 21일마다 교체되니, 노드 디스크에 쓰던 파일을 S3로 먼저 옮긴다.</li>
-<li>order-api 묶음: 따로 옮기면 기능이나 성능 문제가 생기는 시스템은 AWS 가이드도 한 <code>의존성 그룹</code>으로 묶으라고 한다. RDS의 MySQL 8.0은 2026년 7월 31일에 표준 지원이 끝났으니 8.4로 올리면서 옮긴다.</li>
-<li>정산 서버: 예시에서는 외부 기관 전용선 때문에 당장 옮길 수 없다고 가정했다. AWS에서 부르는 VPN과 방화벽 규칙만 0차에 준비한다.</li>
+<li><strong>떼어 낼 순서</strong>: 다른 기능에 덜 기대는 것부터 뗀다. 상품은 다른 기능이 읽어 가기만 하고 스스로는 남을 부르지 않아 1차, 주문은 회원과 상품을 모두 불러서 마지막이다. 이 순서는 공식 문서의 규칙이 아니라 의존 방향을 보고 내가 정한 것이고, 근거는 다음 편들의 경계 찾기에서 확인한다.</li>
+<li>사내 L4와 nginx: nginx는 나누는 동안 경로별로 새 서비스에 요청을 보내는 앞단 역할을 한다. AWS에서는 이 역할을 ALB가 이어받는다. VPN 터널 하나는 최대 1.25Gbps라서, 더 넓고 일정한 대역이 필요하면 Direct Connect를 검토한다.</li>
+<li>파일: Auto Mode 노드는 최대 21일마다 교체되니 서버 디스크나 NFS 경로에 기대는 코드는 그대로 둘 수 없다. 코드를 고쳐 S3에 쓰게 한다. 코드를 손댈 수 없다면 EFS가 대안이다.</li>
+<li>db01: RDS의 MySQL 8.0은 2026년 7월 31일에 표준 지원이 끝났으니 8.4로 올리면서 옮긴다. 스키마는 나누는 단계에서 서비스별로 갈라 두고 옮긴다.</li>
+<li>정산 서버: 예시에서는 외부 기관 전용선 때문에 당장 옮길 수 없다고 가정했다. AWS에서 부르는 VPN과 방화벽 규칙만 준비한다.</li>
 </ul>
 <h2 id="3-옮긴-뒤의-모습">3. 옮긴 뒤의 모습</h2>
-<p><img src="/images/2026/eks-01b-target.png" alt="이관 후 AWS 구성" width="1500" height="1975" loading="lazy" decoding="async"><br>
+<p><img src="/images/2026/eks-01b-target.png" alt="이관 후 AWS 구성" width="1500" height="1785" loading="lazy" decoding="async"><br>
 <small><em>그림 3. 이관 후 구성. 점선은 이관 기간에만 쓰는 연결이다.</em></small></p>
-<p>AWS 쪽에는 직접 관리하는 서버가 없다. 새벽에 디스크가 찼다는 알림을 받고 SSH로 들어갈 서버도 없다는 뜻이다. 노드는 Auto Mode가, DB와 캐시는 관리형 서비스가 맡는다. 온프레미스와는 정산 서버를 부르는 <strong>VPN 하나만 남고</strong>, DMS 복제는 전환이 끝나면 걷어 낸다. VM과 쿠버네티스로 나뉘어 있던 운영 방식도 하나로 합쳐진다.</p>
+<p>모놀리식 하나가 서비스 세 개와 CronJob 하나가 됐다. AWS 쪽에는 직접 관리하는 서버가 없다. 새벽에 디스크가 찼다는 알림을 받고 SSH로 들어갈 서버도 없다는 뜻이다. 온프레미스와는 정산 서버를 부르는 <strong>VPN 하나만 남고</strong>, DMS 복제는 전환이 끝나면 걷어 낸다.</p>
 <h2 id="4-옮기는-순서">4. 옮기는 순서</h2>
-<p><img src="/images/2026/eks-01b-waves.png" alt="이관 차수와 각 차수의 출발 조건" width="1500" height="1095" loading="lazy" decoding="async"><br>
-<small><em>그림 4. 차수별로 옮기는 것, 그 순서인 이유, 출발 조건.</em></small></p>
-<p>AWS 가이드는 처음 두 차례에 중요하지 않고 단순한 애플리케이션을 넣으라고 한다. 그래서 <strong>가장 중요하고 복잡한 order-api 묶음이 마지막</strong>이다. 그런데 시리즈는 이 마지막 묶음을 따라간다. 거꾸로 가는 것 같지만 8단계를 모두 거치는 건 이 묶음뿐이다. 쉬운 것만 옮기는 글은 쓰기는 편해도 읽을 거리가 없다.</p>
+<p><img src="/images/2026/eks-01b-waves.png" alt="이관 단계와 각 단계에서 하는 일" width="1500" height="1095" loading="lazy" decoding="async"><br>
+<small><em>그림 4. 9단계를 네 묶음으로 본 순서. 나누기는 온프레미스에서 먼저 끝내고, 그다음에 옮긴다.</em></small></p>
+<p>나누는 1·2단계에서는 서비스가 아직 물리 서버에서 돈다. 서비스마다 systemd 유닛을 두고, nginx가 <code>/api/catalog</code> 같은 경로를 새 서비스로 보낸다. 이렇게 하면 <strong>한 번에 하나씩 떼어 내고, 문제가 생기면 nginx 설정 한 줄로 되돌릴 수 있다</strong>. AWS 가이드가 <code>strangler fig</code> 패턴으로 설명하는 방식이다. 새 서비스와 모놀리식이 한동안 함께 살다가, 옮겨 간 기능은 모놀리식에서 지운다.</p>
+<p>다 나눈 뒤에 옮기는 이유는 그림 3의 DB 연결에 있다. 서비스 일부만 AWS로 먼저 보내면 DB를 부를 때마다 VPN을 건너야 한다. 그래서 서비스들은 DB 복제와 함께 7·8단계에서 넘어가고, 트래픽만 Route 53 가중치로 조금씩 옮긴다.</p>
 <h2 id="5-결론">5. 결론</h2>
-<p>이관 지도는 시스템마다 &ldquo;어떤 방식으로, 어디로, 몇 차에&quot;를 한 줄씩 적은 것이다. 예시 시스템에는 컨테이너인 것과 아닌 것, 관리형으로 바꿀 것, 남길 것과 버릴 것이 섞여 있었고, 그 차이가 그대로 순서가 됐다.</p>
-<p>정리하고 보니 서비스보다 0차 기반과 코드 수정(IP 제거, <code>hostPath</code> 제거)이 먼저 끝나야 한다는 점이 분명해졌다. 다음 글부터는 1단계 인벤토리부터 이 지도의 결정을 하나씩 확인하고 실행한다.</p>
+<p>이관 지도는 기능마다 &ldquo;어떤 방식으로, 어디로, 몇 번째로&quot;를 한 줄씩 적은 것이다. 예시 시스템은 겉보기엔 서버 몇 대짜리지만, 안을 열면 기능 다섯 개가 한 프로세스와 한 스키마를 나눠 쓰고 있었다. 그 얽힘을 푸는 게 순서의 대부분을 차지한다.</p>
+<p>그 얽힘을 푸는 나누기가 이관에서 가장 큰 일이라, 다음 글에서는 나누기를 안전하게 하는 방법부터 정한다. 그다음 두 편에 걸쳐 <code>order-api</code>를 실제로 서비스로 나누고, 나눈 뒤에 현재 시스템을 파악(인벤토리)해 EKS로 옮길 준비를 한다.</p>
 <h2 id="reference">Reference</h2>
 <ul>
 <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html</a></li>
-<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/wave-planning.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/wave-planning.html</a></li>
-<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-application-portfolio-assessment-migration/portfolio-analysis-migration-planning.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-application-portfolio-assessment-migration/portfolio-analysis-migration-planning.html</a></li>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/welcome.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/welcome.html</a></li>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/strangler-fig.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/strangler-fig.html</a></li>
 <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/automode.html">https://docs.aws.amazon.com/eks/latest/userguide/automode.html</a></li>
-<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/migrating-self-managed-kubernetes-cluster-to-amazon-eks/pre-migration-checklist.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/migrating-self-managed-kubernetes-cluster-to-amazon-eks/pre-migration-checklist.html</a></li>
-<li><a href="https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/">https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/</a></li>
 <li><a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html">https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html</a></li>
 <li><a href="https://docs.aws.amazon.com/whitepapers/latest/hybrid-connectivity/hybrid-network-connections.html">https://docs.aws.amazon.com/whitepapers/latest/hybrid-connectivity/hybrid-network-connections.html</a></li>
-<li><a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/OnlineMigration.html">https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/OnlineMigration.html</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html">https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html</a></li>
 <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-on-premises-mysql-database-to-amazon-rds-for-mysql.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/migrate-an-on-premises-mysql-database-to-amazon-rds-for-mysql.html</a></li>
 </ul>
@@ -127,8 +126,8 @@
   
   
   <nav class="a-nav" aria-label="이전·다음 글">
-    <a class="prev" href="/post/dev/dev_2026122101/"><small>← 이전 글</small>온프레미스에서 AWS EKS로 이관하기 전에 알아본 것들</a>
-    <a class="next" href="/post/dev/dev_2026122201/"><small>다음 글 →</small>온프레미스에서 AWS EKS로 이관하기 1단계: 인벤토리 만들기</a>
+    <a class="prev" href="/post/dev/dev_2026122101/"><small>← 이전 글</small>온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</a>
+    <a class="next" href="/post/dev/dev_2026122201/"><small>다음 글 →</small>온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</a>
   </nav>
   
 </article>
@@ -140,6 +139,6 @@
   </div>
 </footer>
 
-<script src="/js/workbench.min.08aa7dab309b2a1ca6274a2ffecba2aac0dc10245f61ee8ba4adc97ae29fc1b9.js" integrity="sha256-CKp9qzCbKhymJ0ov/suiqsDcECRfYe6LpK3JeuKfwbk=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
 </body>
 </html>

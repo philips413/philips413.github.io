@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.bf53ac6cea63a761a2d81636e1b56844ce0a792a35c218c2d2ca59ad6d8ed37b.css" integrity="sha256-v1OsbOpjp2Gi2BY24bVoRM4KeSo1whjC0spZrW2O03s=">
+<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
 
 </head>
 <body>
@@ -52,16 +52,45 @@
 <main id="main" class="wrap"><header class="list-head">
   <p class="eyebrow">태그</p>
   <h1>#개발</h1>
-  <p>8편의 글</p>
+  <p>11편의 글</p>
 </header>
 
 <ul class="grid">
   <li class="card has-img"><img class="card-img" src="/images/2026/eks-migration-series-thumb_hu_79f59b955dca080a.png" width="640" height="360" alt="" loading="lazy" decoding="async">
     <div class="card-body">
+      <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-24">2026.12.24</time>
+      </p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026122403/">온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</a></h2>
+      <p class="card-ex">0. 배경 지난 두 글에서 모놀리식 order-api를 member, catalog, order 세 서비스로 나눴다. 서비스는 아직 물리 서버 위에서 돌고, 이제 EKS로 옮길 차례다. 그 전에 할 일이 인벤토리 만들기다.
+인벤토리는 지금 시스템에 무 …</p>
+      <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/aws/">#AWS</a></p>
+    </div>
+  </li>
+  <li class="card has-img"><img class="card-img" src="/images/2026/eks-migration-series-thumb_hu_79f59b955dca080a.png" width="640" height="360" alt="" loading="lazy" decoding="async">
+    <div class="card-body">
+      <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-24">2026.12.24</time>
+      </p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026122402/">온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</a></h2>
+      <p class="card-ex">0. 배경 지난 글에서 catalog를 별도 서비스(catalog-service, :8081)로 띄웠다(T1–T4). 이번에는 작업 계획의 T5–T7을 한다. 바깥 요청을 옮기고(T5), 모놀리식 안의 호출을 옮기고(T6), 그때 생기는 장애를 멱등 …</p>
+      <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/aws/">#AWS</a></p>
+    </div>
+  </li>
+  <li class="card has-img"><img class="card-img" src="/images/2026/eks-migration-series-thumb_hu_79f59b955dca080a.png" width="640" height="360" alt="" loading="lazy" decoding="async">
+    <div class="card-body">
+      <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-24">2026.12.24</time>
+      </p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026122401/">온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</a></h2>
+      <p class="card-ex">0. 배경 지난 글의 작업 계획에서 T1–T4를 catalog로 해 본다. 경계를 선언하고 검사하고(T1), 남의 것은 Api로 부르게 바꾸고(T2), 전용 DB 계정을 만들고(T3), catalog 서비스를 띄운다(T4). 요청을 옮기는 T5–T7은 …</p>
+      <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/aws/">#AWS</a></p>
+    </div>
+  </li>
+  <li class="card has-img"><img class="card-img" src="/images/2026/eks-migration-series-thumb_hu_79f59b955dca080a.png" width="640" height="360" alt="" loading="lazy" decoding="async">
+    <div class="card-body">
       <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-22">2026.12.22</time>
       </p>
-      <h2 class="card-title"><a href="/post/dev/dev_2026122201/">온프레미스에서 AWS EKS로 이관하기 1단계: 인벤토리 만들기</a></h2>
-      <p class="card-ex">0. 배경 지난 글에서 예시 시스템의 전체 구성과 이관 지도를 그렸다. 이번부터는 그 지도를 따라 한 단계씩, 실제로 무엇을 어떻게 해야 하는지 적어 보려고 한다. 첫 번째는 인벤토리다. 지금 무엇이 돌고 있고 무엇에 기대고 있는지 목록으로 만드는 일 …</p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026122201/">온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</a></h2>
+      <p class="card-ex">0. 배경 주문은 실패했는데 재고만 하나 사라졌다. catalog를 떼어 내 HTTP로 부르게 바꾼 테스트에서 실제로 본 결과다. 나누기는 이런 일이 생기는 작업이라, 코드를 열기 전에 작업 순서와 되돌리는 방법부터 정한다.
+이 글은 그 작업 계획서다 …</p>
       <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/aws/">#AWS</a></p>
     </div>
   </li>
@@ -69,8 +98,8 @@
     <div class="card-body">
       <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-21">2026.12.21</time>
       </p>
-      <h2 class="card-title"><a href="/post/dev/dev_2026122102/">온프레미스에서 AWS EKS로 이관하기: 전체 구성과 이관 지도</a></h2>
-      <p class="card-ex">0. 배경 지난 글에서 EKS로 옮기는 절차를 8단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &amp;ldquo;거기서 우회전&amp;quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지금 시스템의 어느 …</p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026122102/">온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</a></h2>
+      <p class="card-ex">0. 배경 지난 글에서 모놀리식을 나눠 EKS로 옮기는 절차를 9단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &amp;ldquo;거기서 우회전&amp;quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지 …</p>
       <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/aws/">#AWS</a></p>
     </div>
   </li>
@@ -78,8 +107,8 @@
     <div class="card-body">
       <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-21">2026.12.21</time>
       </p>
-      <h2 class="card-title"><a href="/post/dev/dev_2026122101/">온프레미스에서 AWS EKS로 이관하기 전에 알아본 것들</a></h2>
-      <p class="card-ex">0. 배경 온프레미스 서비스를 쿠버네티스로 옮긴다면 어디로 옮길지부터 정해야 한다. 직접 설치하는 K8S도 있지만, 컨트롤 플레인 업그레이드까지 내 손으로 하고 싶은 사람은 많지 않을 것이다. 그래서 이번에는 AWS의 관리형 쿠버네티스인 Amazon …</p>
+      <h2 class="card-title"><a href="/post/dev/dev_2026122101/">온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</a></h2>
+      <p class="card-ex">0. 배경 사내 물리 서버 여러 대에서 모놀리식 애플리케이션 하나가 돌고 있다. 회원, 상품, 주문, 정산, 파일 업로드가 한 프로세스와 한 DB 스키마에 다 들어 있는, 흔히 보는 그 구조다. 이 시리즈는 이 모놀리식을 기능별 서비스로 나누고, 그 …</p>
       <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/aws/">#AWS</a></p>
     </div>
   </li>
@@ -111,28 +140,14 @@
       <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/java/">#Java</a><a href="/tags/spring-boot/">#Spring Boot</a></p>
     </div>
   </li>
-  <li class="card has-img"><img class="card-img" src="/images/2026/load-03-none-latency_hu_9ad4975fd5632152.png" width="640" height="360" alt="" loading="lazy" decoding="async">
-    <div class="card-body">
-      <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-10">2026.12.10</time>
-      </p>
-      <h2 class="card-title"><a href="/post/dev/dev_2026121001/">Java 트러블슈팅 #2: 외부API 지연영향</a></h2>
-      <p class="card-ex">0. 배경 갑작스럽게 많은 트래픽이 발생하는 상황에서 원인 모를 지연현상이 발생했다. 그런데 아무리 GC튜닝과 메모리 누수를 점검하더라도 개선되는 것을 볼수 없었고, 자주 발생하는 현상이 아니다보니 장애 원인을 분석하기 어려웠다. 우연한 계기로 외부 …</p>
-      <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/java/">#Java</a><a href="/tags/spring-boot/">#Spring Boot</a></p>
-    </div>
-  </li>
-  <li class="card has-img"><img class="card-img" src="/images/2026/memleak-02-grafana_hu_90bbfae70bd0811f.png" width="640" height="360" alt="" loading="lazy" decoding="async">
-    <div class="card-body">
-      <p class="meta"><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><time datetime="2026-12-08">2026.12.08</time>
-      </p>
-      <h2 class="card-title"><a href="/post/dev/dev_2026120801/">Java 트러블슈팅 #1: 메모리 누수</a></h2>
-      <p class="card-ex">0. 배경 힙에 과도한 메모리가 적재되면 GC가 발생하고, 그래도 메모리가 정리되지 못하면 서버는 정상적으로 동작하지 않는다.
-운영 중에 이슈가 발생한다면 아주 빠르게 대처하겠지만, 나는 그 현상을 좀 더 관찰하고 다른 방법으로 개선할 수는 없는지 궁 …</p>
-      <p class="card-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/java/">#Java</a><a href="/tags/spring-boot/">#Spring Boot</a></p>
-    </div>
-  </li>
 </ul>
 
-
+<nav class="pager" aria-label="페이지 이동">
+  
+  <span class="cur" aria-current="page">1</span>
+  <a href="/tags/%EA%B0%9C%EB%B0%9C/page/2/">2</a>
+  <a href="/tags/%EA%B0%9C%EB%B0%9C/page/2/">다음 →</a>
+</nav>
 
 </main>
 <footer class="foot">
@@ -142,6 +157,6 @@
   </div>
 </footer>
 
-<script src="/js/workbench.min.08aa7dab309b2a1ca6274a2ffecba2aac0dc10245f61ee8ba4adc97ae29fc1b9.js" integrity="sha256-CKp9qzCbKhymJ0ov/suiqsDcECRfYe6LpK3JeuKfwbk=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
 </body>
 </html>
