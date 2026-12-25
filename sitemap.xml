@@ -8,6 +8,9 @@
     <loc>https://philips413.github.io/tags/aws/</loc>
     <lastmod>2026-12-24T14:00:00+09:00</lastmod>
   </url><url>
+    <loc>https://philips413.github.io/series/aws-eks-%EC%9D%B4%EA%B4%80/</loc>
+    <lastmod>2026-12-24T14:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://philips413.github.io/categories/</loc>
     <lastmod>2026-12-24T14:00:00+09:00</lastmod>
   </url><url>
@@ -18,6 +21,9 @@
     <lastmod>2026-12-24T14:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/post/</loc>
+    <lastmod>2026-12-24T14:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/series/</loc>
     <lastmod>2026-12-24T14:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/</loc>
@@ -90,9 +96,6 @@
     <lastmod>2026-12-11T17:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/post/dev/dev_2026121102/</loc>
-    <lastmod>2026-12-11T17:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/series/</loc>
     <lastmod>2026-12-11T17:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/spring-boot/</loc>

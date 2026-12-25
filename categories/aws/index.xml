@@ -1,61 +1,55 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>AWS on 슬기로운 .dev생활</title>
-		<link>https://philips413.github.io/categories/aws/</link>
-		<description>Recent content in AWS on 슬기로운 .dev생활</description>
-		<generator>Hugo</generator>
-		<language>ko</language>
-		
-		
-		
-			<copyright>Philips413</copyright>
-		
-		
-			<lastBuildDate>Thu, 24 Dec 2026 14:00:00 +0900</lastBuildDate>
-		
-			<atom:link href="https://philips413.github.io/categories/aws/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</title>
-				<link>https://philips413.github.io/post/dev/dev_2026122403/</link>
-				<pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026122403/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 두 글에서 모놀리식 &lt;code&gt;order-api&lt;/code&gt;를 member, catalog, order 세 서비스로 나눴다. 서비스는 아직 물리 서버 위에서 돌고, 이제 EKS로 옮길 차례다. 그 전에 할 일이 &lt;code&gt;인벤토리&lt;/code&gt; 만들기다.&lt;/p&gt;&#xA;&lt;p&gt;인벤토리는 지금 시스템에 무엇이 있는지 적은 목록이다. 어느 서버에서 어떤 프로그램이 돌고, 그 프로그램이 무엇을 부르고(DB, NAS, 정산 서버), 언제 무엇이 실행되는지(cron)를 빠짐없이 적는다. 이사 전에 짐 목록을 적는 것과 같다. 목록에서 빠진 짐은 새집에 도착하지 않고, 빠진 cron은 옮긴 뒤에 &amp;ldquo;정산 누가 돌려요?&amp;ldquo;로 돌아온다.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</title>
-				<link>https://philips413.github.io/post/dev/dev_2026122402/</link>
-				<pubDate>Thu, 24 Dec 2026 12:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026122402/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글에서 catalog를 별도 서비스(&lt;code&gt;catalog-service&lt;/code&gt;, :8081)로 띄웠다(T1–T4). 이번에는 작업 계획의 T5–T7을 한다. 바깥 요청을 옮기고(T5), 모놀리식 안의 호출을 옮기고(T6), 그때 생기는 장애를 멱등 재시도로 막는다(T7).&lt;/p&gt;&#xA;&lt;p&gt;실험은 지난 글의 테스트 코드를 이어서 썼다. Spring Boot 4.2 애플리케이션 두 개(모놀리식 &lt;code&gt;order-api&lt;/code&gt; :8080, &lt;code&gt;catalog-service&lt;/code&gt; :8081), nginx 1.24, MySQL 8.0을 한 테스트 서버(4코어)에 띄웠다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-t5-바깥-요청부터-옮긴다&#34;&gt;1. T5 바깥 요청부터 옮긴다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-04-route.png&#34; alt=&#34;nginx 경로 전환 전후&#34; width=&#34;1500&#34; height=&#34;690&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. nginx에 location 블록 하나를 더해 &lt;code&gt;/api/catalog/&lt;/code&gt;만 새 서비스로 보낸다.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</title>
-				<link>https://philips413.github.io/post/dev/dev_2026122401/</link>
-				<pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026122401/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글의 작업 계획에서 T1–T4를 catalog로 해 본다. 경계를 선언하고 검사하고(T1), 남의 것은 Api로 부르게 바꾸고(T2), 전용 DB 계정을 만들고(T3), catalog 서비스를 띄운다(T4). 요청을 옮기는 T5–T7은 다음 글에서 한다.&lt;/p&gt;&#xA;&lt;p&gt;예시 시스템의 &lt;code&gt;order-api&lt;/code&gt;를 흉내 낸 테스트 코드로 따라 했다. Java 21, Spring Boot 4.2, Maven, Spring Data JPA, 경계 검사는 Spring Modulith 2.2, DB는 MySQL 8.0이다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다. 코드는 줄여서 옮겼다.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</title>
-				<link>https://philips413.github.io/post/dev/dev_2026122201/</link>
-				<pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026122201/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;주문은 실패했는데 재고만 하나 사라졌다. catalog를 떼어 내 HTTP로 부르게 바꾼 테스트에서 실제로 본 결과다. 나누기는 이런 일이 생기는 작업이라, 코드를 열기 전에 작업 순서와 되돌리는 방법부터 정한다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 그 작업 계획서다. 계획의 T1–T4는 1단계 글, T5–T7은 2단계 글에서 예시 시스템을 흉내 낸 테스트 코드(Java 21, Spring Boot 4.2, MySQL 8.0, nginx 1.24)로 직접 해 봤다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-방식-한-번에-하나씩-떼어-낸다&#34;&gt;1. 방식: 한 번에 하나씩 떼어 낸다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-05-approach.png&#34; alt=&#34;한 번에 다시 만들기와 하나씩 떼어 내기&#34; width=&#34;1500&#34; height=&#34;950&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 두 방식에서 전환이 일어나는 횟수와 문제가 생겼을 때 되돌리는 범위(개념도).&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</title>
-				<link>https://philips413.github.io/post/dev/dev_2026122102/</link>
-				<pubDate>Mon, 21 Dec 2026 12:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026122102/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글에서 모놀리식을 나눠 EKS로 옮기는 절차를 9단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &amp;ldquo;거기서 우회전&amp;quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지금 시스템의 어느 부분 이야기인지 헷갈린다.&lt;/p&gt;&#xA;&lt;p&gt;그래서 이번 글은 예시 시스템 하나의 현재 구성, 이관 지도, 옮긴 뒤의 구성, 순서를 그림 네 장으로 정리한다. 이 시스템은 시리즈를 위해 만든 예시이며 실제 회사의 운영 시스템이 아니다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</title>
-				<link>https://philips413.github.io/post/dev/dev_2026122101/</link>
-				<pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026122101/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;사내 물리 서버 여러 대에서 &lt;code&gt;모놀리식&lt;/code&gt; 애플리케이션 하나가 돌고 있다. 회원, 상품, 주문, 정산, 파일 업로드가 한 프로세스와 한 DB 스키마에 다 들어 있는, 흔히 보는 그 구조다. 이 시리즈는 이 모놀리식을 기능별 서비스로 나누고, 그 서비스들을 AWS의 관리형 쿠버네티스인 &lt;code&gt;Amazon EKS&lt;/code&gt;로 옮기는 과정을 따라간다.&lt;/p&gt;&#xA;&lt;p&gt;첫 글에서는 &amp;ldquo;어떻게&amp;quot;보다 &amp;ldquo;왜&amp;quot;를 먼저 정리한다. 지금 구조에서 무엇이 불편한지, 왜 나눠서 쿠버네티스로 가는지, 그리고 왜 하필 EKS인지다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 실제 이관 회고가 아니다. 시리즈 내내 쓰는 예시 시스템(web01·web02 두 대, NAS 한 대, MySQL 한 대)을 기준으로 문제를 짚었고, 클라우드 비교는 2026년 12월에 확인한 공식 문서와 공개 조사를 기준으로 했다. 예시 시스템의 조건 중 가정인 곳에는 가정이라고 적었다.&lt;/p&gt;</description>
-			</item>
-	</channel>
+  <channel>
+    <title>AWS on 슬기로운 .dev생활</title>
+    <link>https://philips413.github.io/categories/aws/</link>
+    <description>Recent content in AWS on 슬기로운 .dev생활</description>
+    <generator>Hugo</generator>
+    <language>ko</language>
+    <copyright>Philips413</copyright>
+    <lastBuildDate>Thu, 24 Dec 2026 14:00:00 +0900</lastBuildDate>
+    <atom:link href="https://philips413.github.io/categories/aws/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</title>
+      <link>https://philips413.github.io/post/dev/dev_2026122403/</link>
+      <pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026122403/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 두 글에서 모놀리식 &lt;code&gt;order-api&lt;/code&gt;를 member, catalog, order 세 서비스로 나눴다. 서비스는 아직 물리 서버 위에서 돌고, 이제 EKS로 옮길 차례다. 그 전에 할 일이 &lt;code&gt;인벤토리&lt;/code&gt; 만들기다.&lt;/p&gt;&#xA;&lt;p&gt;인벤토리는 지금 시스템에 무엇이 있는지 적은 목록이다. 어느 서버에서 어떤 프로그램이 돌고, 그 프로그램이 무엇을 부르고(DB, NAS, 정산 서버), 언제 무엇이 실행되는지(cron)를 빠짐없이 적는다. 이사 전에 짐 목록을 적는 것과 같다. 목록에서 빠진 짐은 새집에 도착하지 않고, 빠진 cron은 옮긴 뒤에 &amp;ldquo;정산 누가 돌려요?&amp;ldquo;로 돌아온다.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</title>
+      <link>https://philips413.github.io/post/dev/dev_2026122402/</link>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026122402/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글에서 catalog를 별도 서비스(&lt;code&gt;catalog-service&lt;/code&gt;, :8081)로 띄웠다(T1–T4). 이번에는 작업 계획의 T5–T7을 한다. 바깥 요청을 옮기고(T5), 모놀리식 안의 호출을 옮기고(T6), 그때 생기는 장애를 멱등 재시도로 막는다(T7).&lt;/p&gt;&#xA;&lt;p&gt;실험은 지난 글의 테스트 코드를 이어서 썼다. Spring Boot 4.2 애플리케이션 두 개(모놀리식 &lt;code&gt;order-api&lt;/code&gt; :8080, &lt;code&gt;catalog-service&lt;/code&gt; :8081), nginx 1.24, MySQL 8.0을 한 테스트 서버(4코어)에 띄웠다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-t5-바깥-요청부터-옮긴다&#34;&gt;1. T5 바깥 요청부터 옮긴다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-04-route.png&#34; alt=&#34;nginx 경로 전환 전후&#34; width=&#34;1500&#34; height=&#34;690&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. nginx에 location 블록 하나를 더해 &lt;code&gt;/api/catalog/&lt;/code&gt;만 새 서비스로 보낸다.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</title>
+      <link>https://philips413.github.io/post/dev/dev_2026122401/</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026122401/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글의 작업 계획에서 T1–T4를 catalog로 해 본다. 경계를 선언하고 검사하고(T1), 남의 것은 Api로 부르게 바꾸고(T2), 전용 DB 계정을 만들고(T3), catalog 서비스를 띄운다(T4). 요청을 옮기는 T5–T7은 다음 글에서 한다.&lt;/p&gt;&#xA;&lt;p&gt;예시 시스템의 &lt;code&gt;order-api&lt;/code&gt;를 흉내 낸 테스트 코드로 따라 했다. Java 21, Spring Boot 4.2, Maven, Spring Data JPA, 경계 검사는 Spring Modulith 2.2, DB는 MySQL 8.0이다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다. 코드는 줄여서 옮겼다.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</title>
+      <link>https://philips413.github.io/post/dev/dev_2026122201/</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026122201/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;주문은 실패했는데 재고만 하나 사라졌다. catalog를 떼어 내 HTTP로 부르게 바꾼 테스트에서 실제로 본 결과다. 나누기는 이런 일이 생기는 작업이라, 코드를 열기 전에 작업 순서와 되돌리는 방법부터 정한다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 그 작업 계획서다. 계획의 T1–T4는 1단계 글, T5–T7은 2단계 글에서 예시 시스템을 흉내 낸 테스트 코드(Java 21, Spring Boot 4.2, MySQL 8.0, nginx 1.24)로 직접 해 봤다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-방식-한-번에-하나씩-떼어-낸다&#34;&gt;1. 방식: 한 번에 하나씩 떼어 낸다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-05-approach.png&#34; alt=&#34;한 번에 다시 만들기와 하나씩 떼어 내기&#34; width=&#34;1500&#34; height=&#34;950&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 두 방식에서 전환이 일어나는 횟수와 문제가 생겼을 때 되돌리는 범위(개념도).&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</title>
+      <link>https://philips413.github.io/post/dev/dev_2026122102/</link>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026122102/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;지난 글에서 모놀리식을 나눠 EKS로 옮기는 절차를 9단계로 정리했다. 바로 1단계부터 쓰려다가 멈췄다. 지도 없이 길 안내부터 들으면 &amp;ldquo;거기서 우회전&amp;quot;의 거기가 어디인지 알 수 없다. 단계별 글도 전체 그림이 없으면 지금 시스템의 어느 부분 이야기인지 헷갈린다.&lt;/p&gt;&#xA;&lt;p&gt;그래서 이번 글은 예시 시스템 하나의 현재 구성, 이관 지도, 옮긴 뒤의 구성, 순서를 그림 네 장으로 정리한다. 이 시스템은 시리즈를 위해 만든 예시이며 실제 회사의 운영 시스템이 아니다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</title>
+      <link>https://philips413.github.io/post/dev/dev_2026122101/</link>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026122101/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;사내 물리 서버 여러 대에서 &lt;code&gt;모놀리식&lt;/code&gt; 애플리케이션 하나가 돌고 있다. 회원, 상품, 주문, 정산, 파일 업로드가 한 프로세스와 한 DB 스키마에 다 들어 있는, 흔히 보는 그 구조다. 이 시리즈는 이 모놀리식을 기능별 서비스로 나누고, 그 서비스들을 AWS의 관리형 쿠버네티스인 &lt;code&gt;Amazon EKS&lt;/code&gt;로 옮기는 과정을 따라간다.&lt;/p&gt;&#xA;&lt;p&gt;첫 글에서는 &amp;ldquo;어떻게&amp;quot;보다 &amp;ldquo;왜&amp;quot;를 먼저 정리한다. 지금 구조에서 무엇이 불편한지, 왜 나눠서 쿠버네티스로 가는지, 그리고 왜 하필 EKS인지다.&lt;/p&gt;&#xA;&lt;p&gt;이 글은 실제 이관 회고가 아니다. 시리즈 내내 쓰는 예시 시스템(web01·web02 두 대, NAS 한 대, MySQL 한 대)을 기준으로 문제를 짚었고, 클라우드 비교는 2026년 12월에 확인한 공식 문서와 공개 조사를 기준으로 했다. 예시 시스템의 조건 중 가정인 곳에는 가정이라고 적었다.&lt;/p&gt;</description>
+    </item>
+  </channel>
 </rss>

@@ -7,23 +7,23 @@
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026121101/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026121101/">
-	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="Java 트러블슈팅 #3: DB인덱싱">
-	<meta property="og:description" content="인덱스 없는 쿼리와 N&#43;1로 DB 커넥션 풀 고갈을 시뮬레이션하고, 커넥션 풀 늘리기·JOIN·인덱스를 같은 부하로 비교했다. 효과가 있던 건 인덱스 하나였다.">
-	<meta property="og:locale" content="ko">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-12-11T12:00:00+09:00">
-		<meta property="article:modified_time" content="2026-12-11T12:00:00+09:00">
-		<meta property="article:tag" content="개발">
-		<meta property="article:tag" content="Java">
-		<meta property="article:tag" content="Spring Boot">
-		<meta property="article:tag" content="트러블슈팅">
-		<meta property="article:tag" content="PostgreSQL">
-		<meta property="article:tag" content="K6">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
+  <meta property="og:site_name" content="슬기로운 .dev생활">
+  <meta property="og:title" content="Java 트러블슈팅 #3: DB인덱싱">
+  <meta property="og:description" content="인덱스 없는 쿼리와 N&#43;1로 DB 커넥션 풀 고갈을 시뮬레이션하고, 커넥션 풀 늘리기·JOIN·인덱스를 같은 부하로 비교했다. 효과가 있던 건 인덱스 하나였다.">
+  <meta property="og:locale" content="ko">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-11T12:00:00+09:00">
+    <meta property="article:modified_time" content="2026-12-11T12:00:00+09:00">
+    <meta property="article:tag" content="개발">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="Spring Boot">
+    <meta property="article:tag" content="트러블슈팅">
+    <meta property="article:tag" content="PostgreSQL">
+    <meta property="article:tag" content="K6">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
+<link rel="stylesheet" href="/css/workbench.min.5ece223bd2f7b36ab64085ae68b27eb750e028adc551cb6cdcd9b7f960f30319.css" integrity="sha256-Xs4iO9L3s2q2QIWuaLJ&#43;t1DgKK3FUcts3Nm3&#43;WDzAxk=">
 
 </head>
 <body>
@@ -68,6 +68,15 @@
     <time datetime="2026-12-11">2026.12.11</time>
     <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/java/">Java</a><a href="/series/%EB%82%98%EC%9D%98-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B0%9C%EC%84%A0%EA%B8%B0/">시리즈 · 나의 트러블슈팅 개선기</a>
   </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>3/4</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026120801/">Java 트러블슈팅 #1: 메모리 누수</a></li>
+      <li><a href="/post/dev/dev_2026121001/">Java 트러블슈팅 #2: 외부API 지연영향</a></li>
+      <li><b aria-current="page">Java 트러블슈팅 #3: DB인덱싱</b></li>
+      <li><a href="/post/dev/dev_2026121102/">Java 트러블슈팅 #4: DB Lock</a></li>
+    </ol>
+  </details>
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
@@ -99,7 +108,7 @@
 <p><img src="/images/2026/db-01-architecture.png" alt="서비스 구성" width="1960" height="620" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 시뮬레이션 서버 구성</em></small></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 커넥션을 빌려서 메서드가 끝날 때까지 쥐고 있는다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 1) 최근 주문 20건: WHERE user_id = ? ORDER BY created_at DESC LIMIT 20</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">findRecentOrders</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">userId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c1">// 2) 주문마다 상품을 따로 조회 (N+1)</span><span class="w">
@@ -107,7 +116,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">order</span><span class="p">.</span><span class="na">items</span><span class="p">().</span><span class="na">addAll</span><span class="p">(</span><span class="n">findItems</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="p">.</span><span class="na">id</span><span class="p">()));</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">orders</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>최근 주문 20건과 주문별 상품을 보여 주는 주문 내역 API를 만들고, 두 가지 장애를 일으켜 보기로 했다.</p>
 <ol>
 <li><code>orders.user_id</code>에 인덱스가 없다.</li>
@@ -169,8 +178,8 @@ Execution Time: 95.417 ms
 <h3 id="3-1-해결방안-1-커넥션을-세-배로-늘려도-처리량은-그대로였다">3-1. 해결방안 1: 커넥션을 세 배로 늘려도 처리량은 그대로였다</h3>
 <p>로그에 <code>waiting=89</code>가 찍혔으니 가장 먼저 떠오르는 건 커넥션을 늘리는 것이다. 커넥션 풀 크기를 10에서 30으로 바꿨다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 재시작 없이 커넥션 풀 크기 바꾸기</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">dataSource</span><span class="p">.</span><span class="na">getHikariConfigMXBean</span><span class="p">().</span><span class="na">setMinimumIdle</span><span class="p">(</span><span class="n">30</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">dataSource</span><span class="p">.</span><span class="na">getHikariConfigMXBean</span><span class="p">().</span><span class="na">setMaximumPoolSize</span><span class="p">(</span><span class="n">30</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">dataSource</span><span class="p">.</span><span class="na">getHikariConfigMXBean</span><span class="p">().</span><span class="na">setMinimumIdle</span><span class="p">(</span><span class="n">30</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">dataSource</span><span class="p">.</span><span class="na">getHikariConfigMXBean</span><span class="p">().</span><span class="na">setMaximumPoolSize</span><span class="p">(</span><span class="n">30</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p><img src="/images/2026/db-04-throughput.png" alt="초당 성공한 주문 조회" width="1600" height="800" loading="lazy" decoding="async"><br>
 <small><em>그림 5. 응답을 받은 시각별 초당 성공 건수. 커넥션을 늘려도 초당 11~13건에서 막혔다.</em></small></p>
 <p>주황 선이 커넥션 30개, 빨간 선이 10개일 때다(보라 선은 3-2에서 다룬다). 몰림 구간의 처리량은 초당 13.2건으로, 커넥션 10개일 때(13.0건)와 같았다. 실패율도 55.0%에서 54.2%로 거의 그대로였고, <code>/api/ping</code>이 처음 1초를 넘은 시점도 똑같이 부하를 올린 지 27초 뒤였다.</p>
@@ -183,7 +192,7 @@ Execution Time: 95.417 ms
 <h3 id="3-2-해결방안-2-n1을-join으로-바꿔도-병목은-그대로였다">3-2. 해결방안 2: N+1을 JOIN으로 바꿔도 병목은 그대로였다</h3>
 <p>N+1은 성능 문제의 단골 원인이라, 쿼리 21번을 한 번으로 줄여 봤다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="c1">-- (핵심만 줄인 쿼리) 최근 주문 20건과 상품을 한 번에
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">total_price</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">total_price</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">i</span><span class="p">.</span><span class="n">product_name</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">quantity</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">total_price</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w">
@@ -236,6 +245,6 @@ Execution Time: 95.417 ms
   </div>
 </footer>
 
-<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.bcc8c1ae1481b92f3aae59196a01e0784d5216db39c8b1774588a64303c4a70a.js" integrity="sha256-vMjBrhSBuS86rlkZagHgeE1SFts5yLF3RYimQwPEpwo=" data-index="/index.json" defer></script>
 </body>
 </html>

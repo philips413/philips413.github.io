@@ -7,22 +7,22 @@
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026121102/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026121102/">
-	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="Java 트러블슈팅 #4: DB Lock">
-	<meta property="og:description" content="선착순 한정판 주문으로 MySQL 행 잠금 장애를 시뮬레이션하고, 락 대기 시간 줄이기·인덱스·동시 처리 제한·결제 분리를 같은 부하로 비교했다. 사이트를 살린 건 잠금을 쥐는 시간을 줄인 방법이었다.">
-	<meta property="og:locale" content="ko">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-12-11T17:00:00+09:00">
-		<meta property="article:modified_time" content="2026-12-11T17:00:00+09:00">
-		<meta property="article:tag" content="개발">
-		<meta property="article:tag" content="Java">
-		<meta property="article:tag" content="Spring Boot">
-		<meta property="article:tag" content="트러블슈팅">
-		<meta property="article:tag" content="트랜잭션">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
+  <meta property="og:site_name" content="슬기로운 .dev생활">
+  <meta property="og:title" content="Java 트러블슈팅 #4: DB Lock">
+  <meta property="og:description" content="선착순 한정판 주문으로 MySQL 행 잠금 장애를 시뮬레이션하고, 락 대기 시간 줄이기·인덱스·동시 처리 제한·결제 분리를 같은 부하로 비교했다. 사이트를 살린 건 잠금을 쥐는 시간을 줄인 방법이었다.">
+  <meta property="og:locale" content="ko">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-11T17:00:00+09:00">
+    <meta property="article:modified_time" content="2026-12-11T17:00:00+09:00">
+    <meta property="article:tag" content="개발">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="Spring Boot">
+    <meta property="article:tag" content="트러블슈팅">
+    <meta property="article:tag" content="트랜잭션">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
+<link rel="stylesheet" href="/css/workbench.min.5ece223bd2f7b36ab64085ae68b27eb750e028adc551cb6cdcd9b7f960f30319.css" integrity="sha256-Xs4iO9L3s2q2QIWuaLJ&#43;t1DgKK3FUcts3Nm3&#43;WDzAxk=">
 
 </head>
 <body>
@@ -67,6 +67,15 @@
     <time datetime="2026-12-11">2026.12.11</time>
     <span>약 11분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/java/">Java</a><a href="/series/%EB%82%98%EC%9D%98-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B0%9C%EC%84%A0%EA%B8%B0/">시리즈 · 나의 트러블슈팅 개선기</a>
   </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>4/4</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026120801/">Java 트러블슈팅 #1: 메모리 누수</a></li>
+      <li><a href="/post/dev/dev_2026121001/">Java 트러블슈팅 #2: 외부API 지연영향</a></li>
+      <li><a href="/post/dev/dev_2026121101/">Java 트러블슈팅 #3: DB인덱싱</a></li>
+      <li><b aria-current="page">Java 트러블슈팅 #4: DB Lock</b></li>
+    </ol>
+  </details>
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
@@ -122,23 +131,23 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">product</span><span class="w"> </span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">id</span><span class="w">    </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">sku</span><span class="w">   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">   </span><span class="c1">-- 상품 코드. 인덱스 없음
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">name</span><span class="w">  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">  </span><span class="n">name</span><span class="w">  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">price</span><span class="w"> </span><span class="nb">INT</span><span class="w">          </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">stock</span><span class="w"> </span><span class="nb">INT</span><span class="w">          </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w">    </span><span class="c1">-- 재고
-</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">InnoDB</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">InnoDB</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">id</span><span class="w">         </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">product_id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">user_id</span><span class="w">    </span><span class="nb">BIGINT</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">status</span><span class="w">     </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">   </span><span class="c1">-- PENDING, PAID 등
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">created_at</span><span class="w"> </span><span class="n">DATETIME</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">InnoDB</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="w">  </span><span class="n">created_at</span><span class="w"> </span><span class="n">DATETIME</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">InnoDB</span><span class="p">;</span><span class="w">
 </span></span></span></code></pre></div><p>테이블은 상품(<code>product</code>)과 주문(<code>orders</code>) 두 개이고, 둘 다 InnoDB다. <code>product</code>에는 상품 1,000개를 넣었다. 500번 상품 <code>LTD-0500</code>(한정판 스니커즈)만 재고가 300개이고, 나머지 999개(500번을 뺀 <code>SKU-0001</code> ~ <code>SKU-1000</code>)는 재고를 10만 개씩 넣어 품절되지 않게 했다. 다른 상품 주문은 이 999개 중 하나를 무작위로 고른다.</p>
 <h3 id="1-3-주문-코드-잠금을-쥔-채-결제를-기다린다">1-3. 주문 코드: 잠금을 쥔 채 결제를 기다린다</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 재고 잠금부터 결제, 차감까지 한 트랜잭션</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nd">@Transactional</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="nf">orderSlow</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">userId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nd">@Transactional</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="nf">orderSlow</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">userId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jdbc</span><span class="p">.</span><span class="na">queryForMap</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="s">&#34;SELECT id, stock FROM product WHERE sku = ? FOR UPDATE&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">row</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&#34;stock&#34;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">SOLD_OUT</span><span class="p">;</span><span class="w">
@@ -149,7 +158,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">jdbc</span><span class="p">.</span><span class="na">update</span><span class="p">(</span><span class="s">&#34;UPDATE product SET stock = stock - 1 WHERE sku = ?&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">sku</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">markPaid</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">PAID</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">                                            </span><span class="c1">// 여기서 COMMIT</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">                                            </span><span class="c1">// 여기서 COMMIT</span><span class="w">
 </span></span></span></code></pre></div><p>주문 한 건은 <code>sku</code>로 <code>product</code> 행을 찾아 재고를 확인하고, <code>orders</code>에 주문을 남긴 뒤 그 행의 <code>stock</code>을 하나 줄인다. <code>id</code>에는 기본 키 인덱스가 있지만, 클라이언트가 보내는 <code>sku</code>에는 인덱스가 없다.</p>
 <p><code>FOR UPDATE</code>로 잡은 잠금은 트랜잭션이 커밋될 때 풀린다. 이 코드는 커밋 전에 결제를 부르기 때문에, 결제를 기다리는 0.5초 동안에도 잠금을 쥐고 있다. 결제 API는 <code>Thread.sleep(500)</code>으로 흉내 냈다.</p>
 <h3 id="1-4-부하와-측정-60초-동안-세-종류-요청을-함께-넣는다">1-4. 부하와 측정: 60초 동안 세 종류 요청을 함께 넣는다</h3>
@@ -230,8 +239,8 @@ product | uk_product_sku | X,REC_NOT_GAP | GRANTED |    1
 <p>주문 코드의 트랜잭션 구조를 당장 바꾸기 어렵다면, 한정판 주문이 커넥션을 몇 개까지만 쓰게 묶어 둘 수 있다. 자리가 없으면 기다리지 않고 바로 <code>429</code>를 돌려준다. 인덱스는 3-2처럼 걸어 둔 상태다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Semaphore</span><span class="w"> </span><span class="n">eventSlots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Semaphore</span><span class="p">(</span><span class="n">3</span><span class="p">);</span><span class="w">  </span><span class="c1">// 한정판은 동시에 3건까지</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nd">@PostMapping</span><span class="p">(</span><span class="s">&#34;/orders&#34;</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="o">&lt;?&gt;</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">OrderRequest</span><span class="w"> </span><span class="n">req</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nd">@PostMapping</span><span class="p">(</span><span class="s">&#34;/orders&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="o">&lt;?&gt;</span><span class="w"> </span><span class="n">order</span><span class="p">(</span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">OrderRequest</span><span class="w"> </span><span class="n">req</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">EVENT_SKU</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">req</span><span class="p">.</span><span class="na">sku</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">eventSlots</span><span class="p">.</span><span class="na">tryAcquire</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">status</span><span class="p">(</span><span class="n">429</span><span class="p">).</span><span class="na">body</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">&#34;result&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;TRY_AGAIN&#34;</span><span class="p">));</span><span class="w">
@@ -243,7 +252,7 @@ product | uk_product_sku | X,REC_NOT_GAP | GRANTED |    1
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">doOrder</span><span class="p">(</span><span class="n">req</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>상품 목록과 다른 상품 주문은 100% 성공했다. 응답 시간 p95는 상품 목록 0.01초, 다른 상품 주문 0.54초로 결제 시간 0.5초 그대로였다. 잠금 대기 관계는 190쌍에서 많아야 3쌍으로 줄었다.</p>
 <p>한정판은 60초 동안 118개가 팔렸고 1,082건은 <code>TRY_AGAIN</code>을 받았다. 가장 오래 걸린 한정판 요청도 1.78초여서 15초씩 기다리다 끊기는 사람은 없었다. 결제 완료 118건과 성공 응답 118건이 정확히 맞아 유령 결제도 없었다.</p>
 <p>한계는 판매 속도다. 잠금을 0.5초씩 쥐는 구조는 그대로라서 한 행으로는 초당 2개, 60초에 120개가 한계다. 실제로 팔린 118개도 거의 그 숫자다. 선착순 이벤트에서 1,082명에게 &ldquo;잠시 후 다시&quot;를 보여 주는 건 장애는 아니어도 좋은 경험도 아니다.</p>
@@ -252,7 +261,7 @@ product | uk_product_sku | X,REC_NOT_GAP | GRANTED |    1
 <small><em>그림 5. 원래 코드와 결제 분리 코드에서 잠금을 쥐는 구간. 칸 길이는 실제 시간 비율이 아니다.</em></small></p>
 <p>근본 해결은 잠금을 쥔 채 외부 API를 기다리지 않는 것이다. 재고는 조건부 <code>UPDATE</code> 한 번으로 차감하고 주문을 <code>RESERVED</code>로 만든 뒤 바로 커밋한다. 결제는 트랜잭션 밖에서 하고, 실패하면 재고를 되돌린다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 짧은 트랜잭션 + 밖에서 결제</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="nf">orderFast</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">userId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="nf">orderFast</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sku</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">userId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kt">long</span><span class="o">[]</span><span class="w"> </span><span class="n">reserved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="na">execute</span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">productId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">findProductId</span><span class="p">(</span><span class="n">sku</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">updated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jdbc</span><span class="p">.</span><span class="na">update</span><span class="p">(</span><span class="w">
@@ -271,7 +280,7 @@ product | uk_product_sku | X,REC_NOT_GAP | GRANTED |    1
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">markPaid</span><span class="p">(</span><span class="n">reserved</span><span class="o">[</span><span class="n">1</span><span class="o">]</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Result</span><span class="p">.</span><span class="na">PAID</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p><code>stock &gt; 0</code> 조건이 재고 확인과 차감을 한 문장으로 묶기 때문에 <code>SELECT ... FOR UPDATE</code>로 먼저 읽을 필요가 없다.</p>
 <p>결과는 세 종류 요청 모두 100% 성공이었다. 응답 시간 p95는 한정판 0.52초, 다른 상품 주문 0.53초, 상품 목록 0.01초였다. 한정판 300개는 부하 시작 15.0초 만에 다 팔렸다. 초당 20건 × 15초 = 300건이니, 잠금이 아니라 들어오는 요청 속도가 판매 속도를 정했다. 1초 간격으로 남긴 기록에서 잠금 대기는 한 번도 잡히지 않았다.</p>
 <p>정합성도 확인했다. 성공 응답을 받은 한정판 주문 300건, DB의 결제 완료 주문 300건, 남은 재고 0개로 초과 판매도 유령 결제도 없었다.</p>
@@ -305,6 +314,6 @@ product | uk_product_sku | X,REC_NOT_GAP | GRANTED |    1
   </div>
 </footer>
 
-<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.bcc8c1ae1481b92f3aae59196a01e0784d5216db39c8b1774588a64303c4a70a.js" integrity="sha256-vMjBrhSBuS86rlkZagHgeE1SFts5yLF3RYimQwPEpwo=" data-index="/index.json" defer></script>
 </body>
 </html>

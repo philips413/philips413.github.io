@@ -7,23 +7,23 @@
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026121001/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026121001/">
-	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="Java 트러블슈팅 #2: 외부API 지연영향">
-	<meta property="og:description" content="타임아웃 없이 외부 API를 기다리는 서버로 Tomcat 스레드 고갈을 시뮬레이션하고, 타임아웃·bulkhead·가상 스레드가 각각 무엇을 지키고 무엇을 잃는지 같은 부하로 비교했다.">
-	<meta property="og:locale" content="ko">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-12-10T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-12-10T00:00:00+00:00">
-		<meta property="article:tag" content="개발">
-		<meta property="article:tag" content="Java">
-		<meta property="article:tag" content="Spring Boot">
-		<meta property="article:tag" content="트러블슈팅">
-		<meta property="article:tag" content="Grafana">
-		<meta property="article:tag" content="K6">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
+  <meta property="og:site_name" content="슬기로운 .dev생활">
+  <meta property="og:title" content="Java 트러블슈팅 #2: 외부API 지연영향">
+  <meta property="og:description" content="타임아웃 없이 외부 API를 기다리는 서버로 Tomcat 스레드 고갈을 시뮬레이션하고, 타임아웃·bulkhead·가상 스레드가 각각 무엇을 지키고 무엇을 잃는지 같은 부하로 비교했다.">
+  <meta property="og:locale" content="ko">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-10T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-10T00:00:00+00:00">
+    <meta property="article:tag" content="개발">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="Spring Boot">
+    <meta property="article:tag" content="트러블슈팅">
+    <meta property="article:tag" content="Grafana">
+    <meta property="article:tag" content="K6">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026120801/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
+<link rel="stylesheet" href="/css/workbench.min.5ece223bd2f7b36ab64085ae68b27eb750e028adc551cb6cdcd9b7f960f30319.css" integrity="sha256-Xs4iO9L3s2q2QIWuaLJ&#43;t1DgKK3FUcts3Nm3&#43;WDzAxk=">
 
 </head>
 <body>
@@ -68,6 +68,15 @@
     <time datetime="2026-12-10">2026.12.10</time>
     <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/java/">Java</a><a href="/series/%EB%82%98%EC%9D%98-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B0%9C%EC%84%A0%EA%B8%B0/">시리즈 · 나의 트러블슈팅 개선기</a>
   </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>2/4</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026120801/">Java 트러블슈팅 #1: 메모리 누수</a></li>
+      <li><b aria-current="page">Java 트러블슈팅 #2: 외부API 지연영향</b></li>
+      <li><a href="/post/dev/dev_2026121101/">Java 트러블슈팅 #3: DB인덱싱</a></li>
+      <li><a href="/post/dev/dev_2026121102/">Java 트러블슈팅 #4: DB Lock</a></li>
+    </ol>
+  </details>
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
@@ -100,12 +109,12 @@
 <p><img src="/images/2026/load-01-architecture.png" alt="서비스 구성" width="1960" height="620" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 시뮬레이션 서버 구성</em></small></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 타임아웃을 하나도 정하지 않은 HTTP 클라이언트</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">HttpClient</span><span class="w"> </span><span class="n">plain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">HttpClient</span><span class="w"> </span><span class="n">plain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">version</span><span class="p">(</span><span class="n">HttpClient</span><span class="p">.</span><span class="na">Version</span><span class="p">.</span><span class="na">HTTP_1_1</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">// 배송 예정일 조회 요청이 올 때마다 택배사에 물어본다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">Map</span><span class="o">&lt;?</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="na">get</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 배송 예정일 조회 요청이 올 때마다 택배사에 물어본다</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Map</span><span class="o">&lt;?</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="na">get</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">uri</span><span class="p">(</span><span class="s">&#34;/mock/delivery/{orderId}&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">orderId</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">retrieve</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
@@ -162,11 +171,11 @@ WARN[0207] Request Failed
 <h3 id="3-1-해결방안-1-타임아웃만으로는-무너지는-속도를-늦출-뿐이다">3-1. 해결방안 1: 타임아웃만으로는 무너지는 속도를 늦출 뿐이다</h3>
 <p>가장 먼저 떠오르는 건 타임아웃이다. 택배사를 2초까지만 기다리고, 넘으면 &ldquo;결제 후 2~3일 (예상)&ldquo;이라는 기본 예정일로 응답하게 했다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 연결 1초, 응답 2초</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">HttpClient</span><span class="w"> </span><span class="n">withConnectTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">HttpClient</span><span class="w"> </span><span class="n">withConnectTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">connectTimeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="n">1</span><span class="p">))</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">JdkClientHttpRequestFactory</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JdkClientHttpRequestFactory</span><span class="p">(</span><span class="n">withConnectTimeout</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">factory</span><span class="p">.</span><span class="na">setReadTimeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="n">2</span><span class="p">));</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">JdkClientHttpRequestFactory</span><span class="w"> </span><span class="n">factory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">JdkClientHttpRequestFactory</span><span class="p">(</span><span class="n">withConnectTimeout</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">factory</span><span class="p">.</span><span class="na">setReadTimeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="n">2</span><span class="p">));</span><span class="w">
 </span></span></span></code></pre></div><p><img src="/images/2026/load-05-timeout.png" alt="타임아웃 2초일 때 응답 시간" width="1600" height="800" loading="lazy" decoding="async"><br>
 <small><em>그림 5. 타임아웃 2초일 때 응답 시간 중앙값. 무너지는 속도는 느려졌지만 줄은 여전히 길어졌다.</em></small></p>
 <p>실패는 0건이었다. 하지만 응답 시간은 20초마다 약 2초씩 꾸준히 늘어서, 장애 3분 동안 배송 조회는 중앙값 최대 17.0초, <code>/api/ping</code>은 15.3초까지 갔다.</p>
@@ -176,14 +185,14 @@ WARN[0207] Request Failed
 <h3 id="3-2-해결방안-2-동시-호출을-제한하면-나머지가-산다">3-2. 해결방안 2: 동시 호출을 제한하면 나머지가 산다</h3>
 <p>타임아웃이 시간에 상한을 건다면, bulkhead는 <strong>동시에 기다리는 수</strong>에 상한을 건다. 택배사 호출을 동시에 20개까지만 허용하고, 자리가 없으면 기다리지 않고 바로 기본 예정일을 준다. 타임아웃 2초는 그대로 둔다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 자리가 없으면 기다리지 않고 바로 기본값</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">bulkhead</span><span class="p">.</span><span class="na">tryAcquire</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// new Semaphore(20)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">bulkhead</span><span class="p">.</span><span class="na">tryAcquire</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// new Semaphore(20)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">fallback</span><span class="p">(</span><span class="s">&#34;bulkhead_full&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">callOrFallback</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">   </span><span class="c1">// 타임아웃 2초</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">bulkhead</span><span class="p">.</span><span class="na">release</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p><img src="/images/2026/load-06-bulkhead.png" alt="bulkhead일 때 배송 조회 응답 비율" width="1600" height="800" loading="lazy" decoding="async"><br>
 <small><em>그림 6. bulkhead일 때 배송 조회 응답 비율. 장애 구간 82.0%는 10ms 안에 기본 예정일을 받았다.</em></small></p>
 <p>장애 구간에 보낸 배송 조회 중 82.0%는 10ms 안에 응답을 받았다. 택배사는 5초 걸리던 때라, 이렇게 빨리 돌아온 응답은 자리가 없어 곧바로 내준 기본 예정일이다. 16.5%는 자리를 얻었지만 2초 타임아웃에 걸려 역시 기본 예정일을 받았다. 실패는 0건이었다.</p>
@@ -230,6 +239,6 @@ WARN[0207] Request Failed
   </div>
 </footer>
 
-<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.bcc8c1ae1481b92f3aae59196a01e0784d5216db39c8b1774588a64303c4a70a.js" integrity="sha256-vMjBrhSBuS86rlkZagHgeE1SFts5yLF3RYimQwPEpwo=" data-index="/index.json" defer></script>
 </body>
 </html>

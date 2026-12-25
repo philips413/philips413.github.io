@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>트랜잭션 on 슬기로운 .dev생활</title>
-		<link>https://philips413.github.io/tags/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98/</link>
-		<description>Recent content in 트랜잭션 on 슬기로운 .dev생활</description>
-		<generator>Hugo</generator>
-		<language>ko</language>
-		
-		
-		
-			<copyright>Philips413</copyright>
-		
-		
-			<lastBuildDate>Fri, 11 Dec 2026 17:00:00 +0900</lastBuildDate>
-		
-			<atom:link href="https://philips413.github.io/tags/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>Java 트러블슈팅 #4: DB Lock</title>
-				<link>https://philips413.github.io/post/dev/dev_2026121102/</link>
-				<pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/post/dev/dev_2026121102/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;3편에서는 인덱스 하나가 없어서 커넥션 풀이 바닥나는 장애를 봤다. 이번에는 같은 DB에서 조금 다른 문제인 잠금을 다룬다. 선착순 이벤트처럼 모두가 같은 데이터를 노리는 순간 DB는 순서를 지키려고 잠금을 걸고, 그 잠금이 길어지면 상관없는 요청까지 줄을 서게 된다. 잠금이 어디서 걸리고 무엇을 막는지 직접 보고, 어떻게 풀 수 있는지 실험해 보기로 했다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-장애-시뮬레이션-만들기&#34;&gt;1. 장애 시뮬레이션 만들기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/lock-01-architecture.png&#34; alt=&#34;시뮬레이션 서버 구성&#34; width=&#34;1520&#34; height=&#34;680&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 시뮬레이션 서버 구성&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;1-1-상황-한정판-300개를-선착순으로-판다&#34;&gt;1-1. 상황: 한정판 300개를 선착순으로 판다&lt;/h3&gt;&#xA;&lt;p&gt;쇼핑몰이 한정판 스니커즈 300개를 선착순으로 파는 이벤트를 연다고 가정했다. 이벤트가 열리면 사람들이 한꺼번에 같은 상품의 주문 버튼을 누르고, 그 사이에도 다른 사람들은 평소처럼 상품 목록을 보고 다른 상품을 주문한다.&lt;/p&gt;</description>
-			</item>
-	</channel>
+  <channel>
+    <title>트랜잭션 on 슬기로운 .dev생활</title>
+    <link>https://philips413.github.io/tags/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98/</link>
+    <description>Recent content in 트랜잭션 on 슬기로운 .dev생활</description>
+    <generator>Hugo</generator>
+    <language>ko</language>
+    <copyright>Philips413</copyright>
+    <lastBuildDate>Fri, 11 Dec 2026 17:00:00 +0900</lastBuildDate>
+    <atom:link href="https://philips413.github.io/tags/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Java 트러블슈팅 #4: DB Lock</title>
+      <link>https://philips413.github.io/post/dev/dev_2026121102/</link>
+      <pubDate>Fri, 11 Dec 2026 17:00:00 +0900</pubDate>
+      <guid>https://philips413.github.io/post/dev/dev_2026121102/</guid>
+      <description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;3편에서는 인덱스 하나가 없어서 커넥션 풀이 바닥나는 장애를 봤다. 이번에는 같은 DB에서 조금 다른 문제인 잠금을 다룬다. 선착순 이벤트처럼 모두가 같은 데이터를 노리는 순간 DB는 순서를 지키려고 잠금을 걸고, 그 잠금이 길어지면 상관없는 요청까지 줄을 서게 된다. 잠금이 어디서 걸리고 무엇을 막는지 직접 보고, 어떻게 풀 수 있는지 실험해 보기로 했다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-장애-시뮬레이션-만들기&#34;&gt;1. 장애 시뮬레이션 만들기&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/lock-01-architecture.png&#34; alt=&#34;시뮬레이션 서버 구성&#34; width=&#34;1520&#34; height=&#34;680&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 시뮬레이션 서버 구성&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;1-1-상황-한정판-300개를-선착순으로-판다&#34;&gt;1-1. 상황: 한정판 300개를 선착순으로 판다&lt;/h3&gt;&#xA;&lt;p&gt;쇼핑몰이 한정판 스니커즈 300개를 선착순으로 파는 이벤트를 연다고 가정했다. 이벤트가 열리면 사람들이 한꺼번에 같은 상품의 주문 버튼을 누르고, 그 사이에도 다른 사람들은 평소처럼 상품 목록을 보고 다른 상품을 주문한다.&lt;/p&gt;</description>
+    </item>
+  </channel>
 </rss>

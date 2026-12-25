@@ -7,19 +7,24 @@
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122403/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122403/">
-	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)">
-	<meta property="og:description" content="모놀리식을 서비스로 나눈 뒤, EKS로 옮기기 전에 물리 서버와 DB에서 무엇이 돌고 무엇에 기대는지 어떤 명령으로 찾아 적고, 그 결과로 무엇을 정하는지 정리했다.">
-	<meta property="og:locale" content="ko">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-12-24T14:00:00+09:00">
-		<meta property="article:modified_time" content="2026-12-24T14:00:00+09:00">
-		<meta property="article:tag" content="개발">
-		<meta property="article:tag" content="Kubernetes">
-		<meta property="article:tag" content="AWS">
-		<meta property="article:tag" content="EKS">
-		<meta property="article:tag" content="마이그레이션">
+  <meta property="og:site_name" content="슬기로운 .dev생활">
+  <meta property="og:title" content="온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)">
+  <meta property="og:description" content="모놀리식을 서비스로 나눈 뒤, EKS로 옮기기 전에 물리 서버와 DB에서 무엇이 돌고 무엇에 기대는지 어떤 명령으로 찾아 적고, 그 결과로 무엇을 정하는지 정리했다.">
+  <meta property="og:locale" content="ko">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-24T14:00:00+09:00">
+    <meta property="article:modified_time" content="2026-12-24T14:00:00+09:00">
+    <meta property="article:tag" content="개발">
+    <meta property="article:tag" content="Kubernetes">
+    <meta property="article:tag" content="AWS">
+    <meta property="article:tag" content="EKS">
+    <meta property="article:tag" content="마이그레이션">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122402/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122401/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122201/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122102/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122101/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,7 +35,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
+<link rel="stylesheet" href="/css/workbench.min.5ece223bd2f7b36ab64085ae68b27eb750e028adc551cb6cdcd9b7f960f30319.css" integrity="sha256-Xs4iO9L3s2q2QIWuaLJ&#43;t1DgKK3FUcts3Nm3&#43;WDzAxk=">
 
 </head>
 <body>
@@ -62,8 +67,19 @@
   <h1>온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</h1>
   <p class="a-meta">
     <time datetime="2026-12-24">2026.12.24</time>
-    <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a>
+    <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · AWS EKS 이관</a>
   </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>6/6</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026122101/">온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</a></li>
+      <li><a href="/post/dev/dev_2026122102/">온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</a></li>
+      <li><a href="/post/dev/dev_2026122201/">온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</a></li>
+      <li><a href="/post/dev/dev_2026122401/">온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</a></li>
+      <li><a href="/post/dev/dev_2026122402/">온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</a></li>
+      <li><b aria-current="page">온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</b></li>
+    </ol>
+  </details>
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
@@ -102,30 +118,30 @@
 <small><em>그림 1. 인벤토리에 적는 것과 그 내용이 쓰이는 이관 단계.</em></small></p>
 <p><strong>나중에 쓸 곳이 있는 것만</strong> 적는다. 양식은 서비스 하나에 파일 하나(<code>member.yaml</code>, <code>catalog.yaml</code>, <code>order.yaml</code>)로 두고 Git에 넣는다. 아래는 테스트 서버를 조사해서 채운 order의 예시다. <code>owner</code>부터 <code>rto</code>까지는 서버에서 알 수 없으니 담당자에게 물어야 하고, 여기서는 임의로 넣었다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c"># inventory/order.yaml</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">order              </span><span class="w"> </span><span class="c"># 나누고 남은 모놀리식</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l">주문팀           </span><span class="w"> </span><span class="c"># 물어볼 사람</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">criticality</span><span class="p">:</span><span class="w"> </span><span class="l">high</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">downtime_allowed</span><span class="p">:</span><span class="w"> </span><span class="l">10m   </span><span class="w"> </span><span class="c"># 전환 때 멈춰도 되는 시간</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">rpo</span><span class="p">:</span><span class="w"> </span><span class="l">0m                 </span><span class="w"> </span><span class="c"># 잃어도 되는 데이터</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">rto</span><span class="p">:</span><span class="w"> </span><span class="l">30m                </span><span class="w"> </span><span class="c"># 복구까지 걸려도 되는 시간</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">order              </span><span class="w"> </span><span class="c"># 나누고 남은 모놀리식</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l">주문팀           </span><span class="w"> </span><span class="c"># 물어볼 사람</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">criticality</span><span class="p">:</span><span class="w"> </span><span class="l">high</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">downtime_allowed</span><span class="p">:</span><span class="w"> </span><span class="l">10m   </span><span class="w"> </span><span class="c"># 전환 때 멈춰도 되는 시간</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">rpo</span><span class="p">:</span><span class="w"> </span><span class="l">0m                 </span><span class="w"> </span><span class="c"># 잃어도 되는 데이터</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">rto</span><span class="p">:</span><span class="w"> </span><span class="l">30m                </span><span class="w"> </span><span class="c"># 복구까지 걸려도 되는 시간</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">runs_on</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">web01, web02]</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">runtime</span><span class="p">:</span><span class="w"> </span><span class="l">java 21 (Spring Boot 4.2)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l">systemd order-api.service</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="m">8080</span><span class="p">]</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">entry</span><span class="p">:</span><span class="w"> </span><span class="l">nginx:80 -&gt; 8080</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">depends_on</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">runs_on</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">web01, web02]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">runtime</span><span class="p">:</span><span class="w"> </span><span class="l">java 21 (Spring Boot 4.2)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l">systemd order-api.service</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="m">8080</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">entry</span><span class="p">:</span><span class="w"> </span><span class="l">nginx:80 -&gt; 8080</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">depends_on</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- {<span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;10.10.0.21:3306&#34;</span><span class="nt">, what</span><span class="p">:</span><span class="w"> </span><span class="l">orders DB}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- {<span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;10.10.0.31:9022&#34;</span><span class="nt">, what</span><span class="p">:</span><span class="w"> </span><span class="nt">정산 서버, when</span><span class="p">:</span><span class="w"> </span><span class="l">cron}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="l">/opt/order-api/application.properties</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">secrets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">spring.datasource.password]  </span><span class="w"> </span><span class="c"># 이름만. 값은 적지 않는다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">files</span><span class="p">:</span><span class="w"> </span><span class="l">/data/uploads    </span><span class="w"> </span><span class="c"># nas01 NFS, 업로드 원본</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">jobs</span><span class="p">:</span><span class="w">                    </span><span class="c"># web01에만 있음</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- {<span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;10.10.0.31:9022&#34;</span><span class="nt">, what: 정산 서버, when</span><span class="p">:</span><span class="w"> </span><span class="l">cron}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="l">/opt/order-api/application.properties</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">secrets</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="l">spring.datasource.password]  </span><span class="w"> </span><span class="c"># 이름만. 값은 적지 않는다</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">files</span><span class="p">:</span><span class="w"> </span><span class="l">/data/uploads    </span><span class="w"> </span><span class="c"># nas01 NFS, 업로드 원본</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">jobs</span><span class="p">:</span><span class="w">                    </span><span class="c"># web01에만 있음</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="s2">&#34;*/3 * * * * settle.sh&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">usage</span><span class="p">:</span><span class="w"> </span>{<span class="nt">cpu_peak</span><span class="p">:</span><span class="w"> </span><span class="nt">확인 필요, mem_peak</span><span class="p">:</span><span class="w"> </span><span class="l">확인 필요}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">usage</span><span class="p">:</span><span class="w"> </span>{<span class="nt">cpu_peak: 확인 필요, mem_peak</span><span class="p">:</span><span class="w"> </span><span class="l">확인 필요}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l">확인 필요     </span><span class="w"> </span><span class="c"># 3장에서 정한다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">blockers</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l">확인 필요     </span><span class="w"> </span><span class="c"># 3장에서 정한다</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">blockers</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">설정에 DB와 정산 서버 IP가 박혀 있음</span><span class="w">
 </span></span></span></code></pre></div><p>모르는 칸은 비우지 말고 <code>확인 필요</code>라고 적는다. 비어 있으면 해당 없음인지 안 본 것인지, 석 달 뒤의 나도 구분하지 못한다.</p>
 <h2 id="2-서버-조사하기">2. 서버 조사하기</h2>
@@ -154,7 +170,7 @@
 <small><em>그림 2. 정산 cron처럼 잠깐 붙었다 끊는 연결은 한 번 찍어서는 보이지 않는다(개념도).</em></small></p>
 <p>DB 연결만 보이는 이유가 그림 2다. 정산 cron은 <strong>한 번 찍어서는 보이지 않으니</strong> 1분마다 찍어 쌓는 스크립트를 걸었다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#!/usr/bin/env bash
-</span></span></span><span class="line"><span class="cl"><span class="c1"># 이 서버에서 밖으로 나가는 TCP 연결을 한 줄씩 남긴다</span>
+</span></span></span><span class="line"><span class="cl"><span class="cp"></span><span class="c1"># 이 서버에서 밖으로 나가는 TCP 연결을 한 줄씩 남긴다</span>
 </span></span><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">LC_ALL</span><span class="o">=</span>C
 </span></span><span class="line"><span class="cl"><span class="nv">OUT</span><span class="o">=</span>/var/tmp/conn-<span class="k">$(</span>hostname<span class="k">)</span>.csv
 </span></span><span class="line"><span class="cl"><span class="nv">NOW</span><span class="o">=</span><span class="k">$(</span>date +%FT%T<span class="k">)</span>
@@ -174,7 +190,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="s1">  }&#39;</span> &gt;&gt; <span class="s2">&#34;</span><span class="nv">$OUT</span><span class="s2">&#34;</span>
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo install -m <span class="m">755</span> conn-sample.sh /usr/local/sbin/
 </span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s1">&#39;* * * * * root /usr/local/sbin/conn-sample.sh&#39;</span> <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="p">|</span> sudo tee /etc/cron.d/conn-sample
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  <span class="p">|</span> sudo tee /etc/cron.d/conn-sample
 </span></span><span class="line"><span class="cl">sudo chmod <span class="m">644</span> /etc/cron.d/conn-sample
 </span></span></code></pre></div><p><code>/etc/cron.d</code> 파일에 다른 사용자 쓰기 권한이 있으면 cron이 <code>INSECURE MODE</code> 로그 한 줄만 남기고 조용히 건너뛴다. 테스트에서 한 번 걸려서 <code>chmod</code>를 넣었다. 며칠 뒤 상대별로 묶어 본다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cut -d, -f3 /var/tmp/conn-*.csv <span class="p">|</span> sort <span class="p">|</span> uniq -c <span class="p">|</span> sort -rn
@@ -186,12 +202,12 @@
 <h3 id="2-3-설정과-비밀-값">2-3. 설정과 비밀 값</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># IP가 박혀 있는 설정</span>
 </span></span><span class="line"><span class="cl">sudo grep -rnoE <span class="s1">&#39;([0-9]{1,3}\.){3}[0-9]{1,3}&#39;</span> <span class="se">\
-</span></span></span><span class="line"><span class="cl">  /opt/order-api /etc/nginx /etc/default
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  /opt/order-api /etc/nginx /etc/default
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 비밀 값의 위치와 이름만 (값은 출력하지 않는다)</span>
 </span></span><span class="line"><span class="cl">sudo grep -rnoiE <span class="se">\
-</span></span></span><span class="line"><span class="cl">  <span class="s1">&#39;^[^#=:]*(password|secret|token|api[_-]?key)[^=:]*[=:]&#39;</span> <span class="se">\
-</span></span></span><span class="line"><span class="cl">  /opt/order-api /etc/default
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  <span class="s1">&#39;^[^#=:]*(password|secret|token|api[_-]?key)[^=:]*[=:]&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  /opt/order-api /etc/default
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">/opt/order-api/settle.sh:3:10.10.0.11
 </span></span><span class="line"><span class="cl">/opt/order-api/settle.sh:3:10.10.0.31
 </span></span><span class="line"><span class="cl">/opt/order-api/application.properties:3:10.10.0.21
@@ -212,7 +228,7 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 최근 하루 동안 바뀐 파일</span>
 </span></span><span class="line"><span class="cl">sudo find / -xdev -type f -mtime -1 <span class="se">\
-</span></span></span><span class="line"><span class="cl">  -not -path <span class="s1">&#39;/proc/*&#39;</span> -not -path <span class="s1">&#39;/sys/*&#39;</span>
+</span></span></span><span class="line"><span class="cl"><span class="se"></span>  -not -path <span class="s1">&#39;/proc/*&#39;</span> -not -path <span class="s1">&#39;/sys/*&#39;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 모든 계정의 crontab</span>
 </span></span><span class="line"><span class="cl"><span class="k">for</span> u in <span class="k">$(</span>cut -d: -f1 /etc/passwd<span class="k">)</span><span class="p">;</span> <span class="k">do</span>
@@ -231,43 +247,43 @@
 <h3 id="2-6-db">2-6. DB</h3>
 <p>MySQL을 RDS로 옮긴다고 보고, DMS로 복제할 수 있는지까지 한 번에 확인한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="c1">-- 버전과 바이너리 로그 설정 (8.0 기준)
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="k">VERSION</span><span class="p">(),</span><span class="w"> </span><span class="o">@@</span><span class="n">log_bin</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">binlog_format</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="k">VERSION</span><span class="p">(),</span><span class="w"> </span><span class="o">@@</span><span class="n">log_bin</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">binlog_format</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="o">@@</span><span class="n">binlog_row_image</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">binlog_expire_logs_seconds</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">-- 스키마별 크기
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">table_schema</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- 스키마별 크기
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="n">table_schema</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">data_length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">index_length</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">             </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mb</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">tables</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">table_schema</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">tables</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">table_schema</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">-- 기본 키도 유니크 키도 없는 테이블
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">table_schema</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="k">table_name</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">tables</span><span class="w"> </span><span class="n">t</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">table_constraints</span><span class="w"> </span><span class="k">c</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- 기본 키도 유니크 키도 없는 테이블
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">table_schema</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="k">table_name</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">tables</span><span class="w"> </span><span class="n">t</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">table_constraints</span><span class="w"> </span><span class="k">c</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">table_schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">table_schema</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="k">table_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="k">table_name</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">constraint_type</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;PRIMARY KEY&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;UNIQUE&#39;</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">table_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;BASE TABLE&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">WHERE</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">table_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;BASE TABLE&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="k">constraint_name</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">table_schema</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;mysql&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;sys&#39;</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="s1">&#39;information_schema&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;performance_schema&#39;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">-- InnoDB가 아닌 테이블
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">table_schema</span><span class="p">,</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">engine</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">tables</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="n">table_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;BASE TABLE&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">&#39;InnoDB&#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- InnoDB가 아닌 테이블
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="n">table_schema</span><span class="p">,</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">engine</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">tables</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">WHERE</span><span class="w"> </span><span class="n">table_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;BASE TABLE&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">&#39;InnoDB&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">table_schema</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;mysql&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;sys&#39;</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="s1">&#39;information_schema&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;performance_schema&#39;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">-- DB 안에서 도는 작업
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="n">event_schema</span><span class="p">,</span><span class="w"> </span><span class="n">event_name</span><span class="p">,</span><span class="w"> </span><span class="k">definer</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">events</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- DB 안에서 도는 작업
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="n">event_schema</span><span class="p">,</span><span class="w"> </span><span class="n">event_name</span><span class="p">,</span><span class="w"> </span><span class="k">definer</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="p">.</span><span class="n">events</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">-- DB가 켜진 뒤로 접속한 계정과 서버
-</span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="k">user</span><span class="p">,</span><span class="w"> </span><span class="k">host</span><span class="p">,</span><span class="w"> </span><span class="n">total_connections</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">performance_schema</span><span class="p">.</span><span class="n">accounts</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="k">host</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- DB가 켜진 뒤로 접속한 계정과 서버
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">SELECT</span><span class="w"> </span><span class="k">user</span><span class="p">,</span><span class="w"> </span><span class="k">host</span><span class="p">,</span><span class="w"> </span><span class="n">total_connections</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">FROM</span><span class="w"> </span><span class="n">performance_schema</span><span class="p">.</span><span class="n">accounts</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">WHERE</span><span class="w"> </span><span class="k">host</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span><span class="w">
 </span></span></span></code></pre></div><p>테스트 DB에는 일부러 문제를 심어 뒀다. 정답을 아는 숨은그림찾기였지만, 쿼리는 하나도 빠짐없이 찾아냈다. 결과만 추리면 이렇다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">키 없는 테이블: orders.order_log
 </span></span><span class="line"><span class="cl">InnoDB 아님: orders.legacy_code (MyISAM)
@@ -331,6 +347,6 @@
   </div>
 </footer>
 
-<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.bcc8c1ae1481b92f3aae59196a01e0784d5216db39c8b1774588a64303c4a70a.js" integrity="sha256-vMjBrhSBuS86rlkZagHgeE1SFts5yLF3RYimQwPEpwo=" data-index="/index.json" defer></script>
 </body>
 </html>

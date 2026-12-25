@@ -7,22 +7,22 @@
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026120801/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026120801/">
-	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="Java 트러블슈팅 #1: 메모리 누수">
-	<meta property="og:description" content="검색 결과를 힙에 무한정 쌓는 서버로 메모리 누수 장애를 시뮬레이션하고, 그 현상을 어떻게 관찰하는지와 어떻게 해소할 수 있는지 실험으로 확인했다.">
-	<meta property="og:locale" content="ko">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="post">
-		<meta property="article:published_time" content="2026-12-08T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-12-08T00:00:00+00:00">
-		<meta property="article:tag" content="개발">
-		<meta property="article:tag" content="Java">
-		<meta property="article:tag" content="Spring Boot">
-		<meta property="article:tag" content="트러블슈팅">
-		<meta property="article:tag" content="Grafana">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
-			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
+  <meta property="og:site_name" content="슬기로운 .dev생활">
+  <meta property="og:title" content="Java 트러블슈팅 #1: 메모리 누수">
+  <meta property="og:description" content="검색 결과를 힙에 무한정 쌓는 서버로 메모리 누수 장애를 시뮬레이션하고, 그 현상을 어떻게 관찰하는지와 어떻게 해소할 수 있는지 실험으로 확인했다.">
+  <meta property="og:locale" content="ko">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-08T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-08T00:00:00+00:00">
+    <meta property="article:tag" content="개발">
+    <meta property="article:tag" content="Java">
+    <meta property="article:tag" content="Spring Boot">
+    <meta property="article:tag" content="트러블슈팅">
+    <meta property="article:tag" content="Grafana">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121102/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121101/">
+      <meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026121001/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.42f0b4db3f3a369dc59e04db92b6b5cfbe10a0714fa4baf09e12db17c88a2f62.css" integrity="sha256-QvC02z86Np3FngTbkra1z74QoHFPpLrwnhLbF8iKL2I=">
+<link rel="stylesheet" href="/css/workbench.min.5ece223bd2f7b36ab64085ae68b27eb750e028adc551cb6cdcd9b7f960f30319.css" integrity="sha256-Xs4iO9L3s2q2QIWuaLJ&#43;t1DgKK3FUcts3Nm3&#43;WDzAxk=">
 
 </head>
 <body>
@@ -67,6 +67,15 @@
     <time datetime="2026-12-08">2026.12.08</time>
     <span>약 6분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/java/">Java</a><a href="/series/%EB%82%98%EC%9D%98-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EA%B0%9C%EC%84%A0%EA%B8%B0/">시리즈 · 나의 트러블슈팅 개선기</a>
   </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>1/4</span></summary>
+    <ol>
+      <li><b aria-current="page">Java 트러블슈팅 #1: 메모리 누수</b></li>
+      <li><a href="/post/dev/dev_2026121001/">Java 트러블슈팅 #2: 외부API 지연영향</a></li>
+      <li><a href="/post/dev/dev_2026121101/">Java 트러블슈팅 #3: DB인덱싱</a></li>
+      <li><a href="/post/dev/dev_2026121102/">Java 트러블슈팅 #4: DB Lock</a></li>
+    </ol>
+  </details>
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
@@ -100,13 +109,13 @@
 <p><img src="/images/2026/memleak-01-architecture.png" alt="서비스 구성" width="2400" height="1040" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 시뮬레이션 서버 구성</em></small></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 지우는 코드가 없는 static 캐시</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]&gt;</span><span class="w"> </span><span class="n">CACHE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ConcurrentHashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]&gt;</span><span class="w"> </span><span class="n">CACHE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ConcurrentHashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="c1">// 검색어마다 새 키로 100KB씩 쌓인다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">cacheKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&#34;|&#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">page</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CACHE</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">cacheKey</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 검색어마다 새 키로 100KB씩 쌓인다</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">cacheKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&#34;|&#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">page</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CACHE</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">cacheKey</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">CACHE</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">cacheKey</span><span class="p">,</span><span class="w"> </span><span class="n">Payloads</span><span class="p">.</span><span class="na">randomBytes</span><span class="p">(</span><span class="n">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">1024</span><span class="p">));</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>일부러 검색 결과를 힙에 쌓아 두는 서버를 만들어서 장애를 일으켜 보기로 했다.</p>
 <p>구조는 단순하다. 검색 API가 들어오면 결과(100KB)를 static Map에 캐시해 둔다. 그런데 이 캐시에는 크기 제한도, 만료 시간도, 지우는 코드도 없다. 검색어가 새로 들어올 때마다 항목이 하나씩 쌓이기만 한다.</p>
 <p>서버는 Java 21, Spring Boot 3.5.8로 만들어 Docker로 띄웠다. 최대 힙은 빨리 터지도록 일부러 <code>-Xmx256m</code>으로 작게 잡았고, 이때 JVM이 보고한 힙 최대치는 248MiB다. 검색어를 매번 바꿔 가며 요청을 10개씩 동시에 계속 보내고, 5초 안에 응답이 없으면 실패로 기록했다.</p>
@@ -169,7 +178,7 @@ java.lang.OutOfMemoryError: Java heap space
 <h3 id="3-2-해결방안-2-바이트-상한을-걸면-같은-트래픽에도-버틴다">3-2. 해결방안 2: 바이트 상한을 걸면 같은 트래픽에도 버틴다</h3>
 <p>원인 1번(상한 없음)을 정면으로 막는 방법이다. 개수가 아니라 실제 바이트로 제한해야 메모리를 보장할 수 있어서, Caffeine으로 예산을 64MiB로 잡았다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// Caffeine: 예산 64MiB, 10분 미사용 시 제거</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="n">Cache</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]&gt;</span><span class="w"> </span><span class="n">cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Caffeine</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Cache</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]&gt;</span><span class="w"> </span><span class="n">cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Caffeine</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">maximumWeight</span><span class="p">(</span><span class="n">64L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">1024</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">weigher</span><span class="p">((</span><span class="n">String</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="na">length</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">expireAfterAccess</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofMinutes</span><span class="p">(</span><span class="n">10</span><span class="p">))</span><span class="w">
@@ -206,6 +215,6 @@ java.lang.OutOfMemoryError: Java heap space
   </div>
 </footer>
 
-<script src="/js/workbench.min.4c1b35bbaa8898d264f4fffa8294d4539d767b8c3fa9d2bee128519eacd3314d.js" integrity="sha256-TBs1u6qImNJk9P/6gpTUU512e4w/qdK&#43;4ShRnqzTMU0=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.bcc8c1ae1481b92f3aae59196a01e0784d5216db39c8b1774588a64303c4a70a.js" integrity="sha256-vMjBrhSBuS86rlkZagHgeE1SFts5yLF3RYimQwPEpwo=" data-index="/index.json" defer></script>
 </body>
 </html>
