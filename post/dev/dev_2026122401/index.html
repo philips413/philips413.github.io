@@ -2,14 +2,14 @@
 <html lang="ko">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기 · 슬기로운 .dev생활</title>
-<meta name="description" content="Spring Boot 모놀리식에서 Spring Modulith로 모듈 경계를 선언하고 검사해 남의 Repository 참조를 Api로 바꾼 뒤, catalog를 별도 서비스로 만들어 띄우기까지 따라 했다.">
+<title>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 분리하기 · 슬기로운 .dev생활</title>
+<meta name="description" content="Spring Boot 모놀리식에서 Spring Modulith로 모듈 경계를 선언하고 검사해 다른 모듈의 Repository 참조를 Api 호출로 바꾼 뒤, catalog를 별도 서비스로 만들어 기동하기까지 실습했다.">
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122401/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122401/">
 	<meta property="og:site_name" content="슬기로운 .dev생활">
-	<meta property="og:title" content="온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기">
-	<meta property="og:description" content="Spring Boot 모놀리식에서 Spring Modulith로 모듈 경계를 선언하고 검사해 남의 Repository 참조를 Api로 바꾼 뒤, catalog를 별도 서비스로 만들어 띄우기까지 따라 했다.">
+	<meta property="og:title" content="온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 분리하기">
+	<meta property="og:description" content="Spring Boot 모놀리식에서 Spring Modulith로 모듈 경계를 선언하고 검사해 다른 모듈의 Repository 참조를 Api 호출로 바꾼 뒤, catalog를 별도 서비스로 만들어 기동하기까지 실습했다.">
 	<meta property="og:locale" content="ko">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
@@ -21,6 +21,7 @@
 		<meta property="article:tag" content="EKS">
 		<meta property="article:tag" content="마이그레이션">
 		<meta property="article:tag" content="MSA">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122801/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122403/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122402/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122201/">
@@ -65,20 +66,21 @@
 
 <main id="main" class="wrap narrow"><article class="article">
   <a class="back" href="/post/">← 모든 글</a>
-  <h1>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</h1>
+  <h1>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 분리하기</h1>
   <p class="a-meta">
     <time datetime="2026-12-24">2026.12.24</time>
-    <span>약 5분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · AWS EKS 이관</a>
+    <span>약 6분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/%EC%98%A8%ED%94%84%EB%A0%88%EB%AF%B8%EC%8A%A4--aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · 온프레미스 → AWS EKS 이관</a>
   </p>
   <details class="series">
-    <summary>시리즈의 다른 글 <span>4/6</span></summary>
+    <summary>시리즈의 다른 글 <span>4/7</span></summary>
     <ol>
       <li><a href="/post/dev/dev_2026122101/">온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</a></li>
       <li><a href="/post/dev/dev_2026122102/">온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</a></li>
-      <li><a href="/post/dev/dev_2026122201/">온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</a></li>
-      <li><b aria-current="page">온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</b></li>
-      <li><a href="/post/dev/dev_2026122402/">온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</a></li>
+      <li><a href="/post/dev/dev_2026122201/">온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 분리하는 방법</a></li>
+      <li><b aria-current="page">온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 분리하기</b></li>
+      <li><a href="/post/dev/dev_2026122402/">온프레미스 → AWS EKS 이관: 2단계 트래픽 전환과 장애 대비</a></li>
       <li><a href="/post/dev/dev_2026122403/">온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</a></li>
+      <li><a href="/post/dev/dev_2026122801/">온프레미스 → AWS EKS 이관: 4단계 대상 환경 구축하기</a></li>
     </ol>
   </details>
   
@@ -86,16 +88,16 @@
   <ul>
     <li><a href="#0-배경">0. 배경</a></li>
     <li><a href="#1-출발점">1. 출발점</a></li>
-    <li><a href="#2-t1-경계를-선언하고-검사한다">2. T1 경계를 선언하고 검사한다</a>
+    <li><a href="#2-t1-모듈-경계를-선언하고-검사한다">2. T1 모듈 경계를 선언하고 검사한다</a>
       <ul>
-        <li><a href="#2-1-spring-modulith-넣기">2-1. Spring Modulith 넣기</a></li>
-        <li><a href="#2-2-숨길-것을-internal로-옮긴다">2-2. 숨길 것을 internal로 옮긴다</a></li>
+        <li><a href="#2-1-spring-modulith-의존성-추가">2-1. Spring Modulith 의존성 추가</a></li>
+        <li><a href="#2-2-내부-구현을-internal-패키지로-캡슐화한다">2-2. 내부 구현을 internal 패키지로 캡슐화한다</a></li>
       </ul>
     </li>
-    <li><a href="#3-t2-남의-것은-api로-부른다">3. T2 남의 것은 Api로 부른다</a></li>
+    <li><a href="#3-t2-다른-모듈은-api로-호출한다">3. T2 다른 모듈은 Api로 호출한다</a></li>
     <li><a href="#4-t3-catalog-전용-db-계정을-만든다">4. T3 catalog 전용 DB 계정을 만든다</a></li>
-    <li><a href="#5-t4-catalog-서비스를-만들어-띄운다">5. T4 catalog 서비스를 만들어 띄운다</a></li>
-    <li><a href="#6-끝-조건-확인">6. 끝 조건 확인</a></li>
+    <li><a href="#5-t4-catalog-서비스를-만들어-기동한다">5. T4 catalog 서비스를 만들어 기동한다</a></li>
+    <li><a href="#6-완료-조건-확인">6. 완료 조건 확인</a></li>
     <li><a href="#7-결론">7. 결론</a></li>
     <li><a href="#reference">Reference</a></li>
   </ul>
@@ -103,8 +105,8 @@
   
   <div class="prose">
     <h2 id="0-배경">0. 배경</h2>
-<p>지난 글의 작업 계획에서 T1–T4를 catalog로 해 본다. 경계를 선언하고 검사하고(T1), 남의 것은 Api로 부르게 바꾸고(T2), 전용 DB 계정을 만들고(T3), catalog 서비스를 띄운다(T4). 요청을 옮기는 T5–T7은 다음 글에서 한다.</p>
-<p>예시 시스템의 <code>order-api</code>를 흉내 낸 테스트 코드로 따라 했다. Java 21, Spring Boot 4.2, Maven, Spring Data JPA, 경계 검사는 Spring Modulith 2.2, DB는 MySQL 8.0이다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다. 코드는 줄여서 옮겼다.</p>
+<p>지난 글의 작업 계획에서 T1–T4를 catalog로 해 본다. 모듈 경계를 선언하고 검사하고(T1), 다른 모듈은 Api로 호출하게 바꾸고(T2), 전용 DB 계정을 만들고(T3), catalog 서비스를 기동한다(T4). 트래픽을 전환하는 T5–T7은 다음 글에서 한다.</p>
+<p>예시 시스템의 <code>order-api</code>를 재현한 테스트 코드로 실습했다. Java 21, Spring Boot 4.2, Maven, Spring Data JPA, 경계 검사는 Spring Modulith 2.2, DB는 MySQL 8.0이다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다. 코드는 줄여서 옮겼다.</p>
 <h2 id="1-출발점">1. 출발점</h2>
 <p><code>order-api</code>는 패키지 다섯 개짜리 Spring Boot 애플리케이션이다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">com/example/orderapi
@@ -114,27 +116,27 @@
 </span></span><span class="line"><span class="cl">├── order     Order, OrderItem, OrderRepository, OrderService, OrderController
 </span></span><span class="line"><span class="cl">├── settle    SettleJob        (cron이 부르는 정산)
 </span></span><span class="line"><span class="cl">└── upload    UploadService    (/data/uploads, NAS)
-</span></span></code></pre></div><p>문제는 주문 코드다. 주문할 때 회원과 상품을 남의 Repository로 직접 읽고, 재고도 직접 깎는다.</p>
+</span></span></code></pre></div><p>문제는 주문 코드의 결합도다. 주문할 때 회원과 상품을 다른 모듈의 Repository로 직접 읽고, 재고도 직접 차감한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// order/OrderService.java (전)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">PlacedOrder</span><span class="w"> </span><span class="nf">placeOrder</span><span class="p">(</span><span class="n">Integer</span><span class="w"> </span><span class="n">memberId</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">qty</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Member</span><span class="w"> </span><span class="n">member</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">members</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="n">memberId</span><span class="p">).</span><span class="na">orElseThrow</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Product</span><span class="w"> </span><span class="n">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">products</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="n">productId</span><span class="p">).</span><span class="na">orElseThrow</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">products</span><span class="p">.</span><span class="na">decreaseStock</span><span class="p">(</span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">);</span><span class="w">          </span><span class="c1">// 재고를 직접 깎는다</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">products</span><span class="p">.</span><span class="na">decreaseStock</span><span class="p">(</span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">);</span><span class="w">          </span><span class="c1">// 재고를 직접 차감한다</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">orders</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Order</span><span class="p">(</span><span class="n">memberId</span><span class="p">,</span><span class="w"> </span><span class="n">product</span><span class="p">.</span><span class="na">getPrice</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">qty</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;PAID&#34;</span><span class="p">));</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">items</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">OrderItem</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="na">getId</span><span class="p">(),</span><span class="w"> </span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">,</span><span class="w"> </span><span class="n">product</span><span class="p">.</span><span class="na">getPrice</span><span class="p">()));</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlacedOrder</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="na">getId</span><span class="p">(),</span><span class="w"> </span><span class="n">member</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><p>이 상태로 catalog를 떼어 내면 order는 컴파일부터 안 된다. 그래서 떼어 내기 전에 한 프로세스 안에서 경계부터 정리한다. 고치기 전에 동작을 기록해 두려고, 주문 두 번(두 번째는 재고보다 많이)과 이력, 재고를 확인하는 스크립트를 돌렸다.</p>
+</span></span></span></code></pre></div><p>이 상태로 catalog를 분리하면 order는 컴파일부터 안 된다. 그래서 분리하기 전에 한 프로세스 안에서 모듈 경계부터 정리한다. 모놀리식을 유지한 채 내부를 모듈로 나누는 <code>모듈러 모놀리스(modular monolith)</code> 단계다. 리팩터링 전후의 동작을 비교할 기준을 남기려고, 주문 두 번(두 번째는 재고보다 많이)과 이력, 재고를 확인하는 스모크 테스트 스크립트를 실행했다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ ./smoke.sh
 </span></span><span class="line"><span class="cl">주문: {&#34;orderId&#34;:1,&#34;memberName&#34;:&#34;김예시&#34;}
 </span></span><span class="line"><span class="cl">주문: {&#34;orderId&#34;:2,&#34;memberName&#34;:&#34;김예시&#34;}
 </span></span><span class="line"><span class="cl">이력: [{&#34;orderId&#34;:1,&#34;total&#34;:24000,&#34;memberName&#34;:&#34;김예시&#34;},{&#34;orderId&#34;:2,&#34;total&#34;:108000,&#34;memberName&#34;:&#34;김예시&#34;}]
 </span></span><span class="line"><span class="cl">재고: {&#34;id&#34;:10,&#34;name&#34;:&#34;머그컵&#34;,&#34;price&#34;:12000,&#34;stock&#34;:-6}
-</span></span></code></pre></div><h2 id="2-t1-경계를-선언하고-검사한다">2. T1 경계를 선언하고 검사한다</h2>
+</span></span></code></pre></div><h2 id="2-t1-모듈-경계를-선언하고-검사한다">2. T1 모듈 경계를 선언하고 검사한다</h2>
 <p><img src="/images/2026/eks-03-packages.png" alt="패키지 구조 전후" width="1500" height="1215" loading="lazy" decoding="async"><br>
-<small><em>그림 1. T1·T2에서 바꾸는 구조. 패키지 다섯 개를 모듈 셋으로 묶고, 남의 모듈은 Api로만 부른다.</em></small></p>
-<h3 id="2-1-spring-modulith-넣기">2-1. Spring Modulith 넣기</h3>
-<p><code>Spring Modulith</code>는 메인 클래스가 있는 패키지의 바로 아래 패키지 하나하나를 모듈로 본다. 모듈 안의 하위 패키지(예: <code>catalog.internal</code>)는 내부로 취급해서, 다른 모듈이 거기 있는 타입을 참조하면 검사에서 실패한다. 테스트 의존성 하나와 테스트 한 개면 된다.</p>
+<small><em>그림 1. T1·T2에서 바꾸는 구조. 패키지 다섯 개를 모듈 셋으로 묶고, 다른 모듈은 Api로만 호출한다.</em></small></p>
+<h3 id="2-1-spring-modulith-의존성-추가">2-1. Spring Modulith 의존성 추가</h3>
+<p><code>Spring Modulith</code>는 메인 클래스가 있는 패키지의 바로 아래 패키지 하나하나를 모듈로 본다. 모듈 안의 하위 패키지(예: <code>catalog.internal</code>)는 내부 구현으로 취급해서, 다른 모듈이 거기 있는 타입을 참조하면 검사에서 실패한다. 테스트 의존성 하나와 테스트 한 개면 된다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;dependency&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;groupId&gt;</span>org.springframework.modulith<span class="nt">&lt;/groupId&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;artifactId&gt;</span>spring-modulith-starter-test<span class="nt">&lt;/artifactId&gt;</span>
@@ -147,17 +149,17 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>지금은 이 테스트가 통과한다. 모든 클래스가 모듈 바로 아래에 있어서 전부 공개된 것으로 보기 때문이다. 경계는 우리가 선언해야 생긴다.</p>
-<h3 id="2-2-숨길-것을-internal로-옮긴다">2-2. 숨길 것을 internal로 옮긴다</h3>
-<p>catalog와 member는 Entity와 Repository를 <code>internal</code> 패키지로 옮겼다. settle과 upload는 지난 글에서 정한 경계대로 order 아래로 넣었다. 옮기고 검사를 돌리면 바로 빨간불이 들어온다.</p>
+<h3 id="2-2-내부-구현을-internal-패키지로-캡슐화한다">2-2. 내부 구현을 internal 패키지로 캡슐화한다</h3>
+<p>catalog와 member는 Entity와 Repository를 <code>internal</code> 패키지로 옮겼다. settle과 upload는 지난 글에서 정한 경계대로 order 아래로 넣었다. 옮기고 검사를 실행하면 바로 실패한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ mvn test -Dtest=ModularityTests
 </span></span><span class="line"><span class="cl">org.springframework.modulith.core.Violations:
 </span></span><span class="line"><span class="cl">- Module &#39;order&#39; depends on non-exposed type ...catalog.internal.ProductRepository within module &#39;catalog&#39;!
 </span></span><span class="line"><span class="cl">- Module &#39;order&#39; depends on non-exposed type ...member.internal.MemberRepository within module &#39;member&#39;!
 </span></span><span class="line"><span class="cl">- Module &#39;order&#39; depends on non-exposed type ...catalog.internal.Product within module &#39;catalog&#39;!
 </span></span><span class="line"><span class="cl">- Module &#39;order&#39; depends on non-exposed type ...member.internal.Member within module &#39;member&#39;!
-</span></span></code></pre></div><p>같은 줄이 참조한 곳 수만큼 반복돼서 23줄이 나왔고, 종류로 묶으면 위 넷이다. 패키지 이름은 줄여 옮겼다. 이 넷이 order를 catalog, member와 묶고 있는 매듭이다.</p>
-<h2 id="3-t2-남의-것은-api로-부른다">3. T2 남의 것은 Api로 부른다</h2>
-<p>catalog가 다른 모듈에 해 줄 수 있는 일을 인터페이스로 꺼내고, 구현은 internal에 둔다.</p>
+</span></span></code></pre></div><p>같은 줄이 참조한 곳 수만큼 반복돼서 23줄이 나왔고, 종류로 묶으면 위 넷이다. 패키지 이름은 줄여 옮겼다. 이 넷이 order와 catalog, member 사이의 강한 결합이다.</p>
+<h2 id="3-t2-다른-모듈은-api로-호출한다">3. T2 다른 모듈은 Api로 호출한다</h2>
+<p>catalog가 다른 모듈에 제공하는 기능을 인터페이스로 공개하고, 구현은 internal에 둔다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// catalog/CatalogApi.java</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">CatalogApi</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">getPrice</span><span class="p">(</span><span class="n">Integer</span><span class="w"> </span><span class="n">productId</span><span class="p">);</span><span class="w">
@@ -177,12 +179,12 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">products</span><span class="p">.</span><span class="na">decreaseStock</span><span class="p">(</span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><p>member도 같은 모양으로 <code>MemberApi</code>(<code>getName</code>, <code>getNames</code>)를 만들었다. order는 이제 인터페이스만 안다. 주문 이력에서 회원 이름을 JOIN으로 가져오던 쿼리는 끊고, 주문을 먼저 읽은 다음 회원 이름을 한 번에 묻는다.</p>
+</span></span></span></code></pre></div><p>member도 같은 모양으로 <code>MemberApi</code>(<code>getName</code>, <code>getNames</code>)를 만들었다. order는 이제 인터페이스에만 의존한다. 주문 이력에서 회원 이름을 JOIN으로 가져오던 쿼리는 제거하고, 주문을 먼저 읽은 다음 회원 이름을 한 번에 일괄 조회한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// order/OrderService.java (후)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">PlacedOrder</span><span class="w"> </span><span class="nf">placeOrder</span><span class="p">(</span><span class="n">Integer</span><span class="w"> </span><span class="n">memberId</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">qty</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">members</span><span class="p">.</span><span class="na">getName</span><span class="p">(</span><span class="n">memberId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">catalog</span><span class="p">.</span><span class="na">getPrice</span><span class="p">(</span><span class="n">productId</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">catalog</span><span class="p">.</span><span class="na">decreaseStock</span><span class="p">(</span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">);</span><span class="w">           </span><span class="c1">// 재고는 catalog에 부탁한다</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">catalog</span><span class="p">.</span><span class="na">decreaseStock</span><span class="p">(</span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">);</span><span class="w">           </span><span class="c1">// 재고 차감은 catalog에 위임한다</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Order</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">orders</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Order</span><span class="p">(</span><span class="n">memberId</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">qty</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;PAID&#34;</span><span class="p">));</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">items</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">OrderItem</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="na">getId</span><span class="p">(),</span><span class="w"> </span><span class="n">productId</span><span class="p">,</span><span class="w"> </span><span class="n">qty</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">));</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PlacedOrder</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="na">getId</span><span class="p">(),</span><span class="w"> </span><span class="n">name</span><span class="p">);</span><span class="w">
@@ -202,8 +204,8 @@
 </span></span><span class="line"><span class="cl">$ ./smoke.sh &gt; out_smoke_after.txt
 </span></span><span class="line"><span class="cl">$ diff out_smoke_before.txt out_smoke_after.txt &amp;&amp; echo SAME
 </span></span><span class="line"><span class="cl">SAME
-</span></span></code></pre></div><p>검사는 통과했고 결과는 한 글자도 다르지 않다. 재고가 -6이 되는 것까지 똑같다. 원래 코드에 재고 검사가 없다는 뜻인데, 계획의 규칙대로 적어만 두고 고치지 않았다. 대신 이제 재고를 깎는 곳이 <code>CatalogApi</code> 하나라서, 나중에 고칠 곳도 하나다.</p>
-<p>다만 Modulith는 클래스 참조만 본다. JPQL 문자열 안의 엔티티 이름이나 <code>JdbcTemplate</code>의 SQL이 남의 테이블을 만지는 건 잡지 못한다. 그래서 다음 걸음에서 DB 쪽에도 담을 친다.</p>
+</span></span></code></pre></div><p>검사는 통과했고 출력은 완전히 같다. 재고가 -6이 되는 것까지 똑같다. 원래 코드에 재고 검사가 없다는 뜻인데, 계획의 규칙대로 기록만 하고 고치지 않았다. 대신 이제 재고를 차감하는 진입점이 <code>CatalogApi</code> 하나라서, 나중에 수정할 곳도 하나다.</p>
+<p>다만 Modulith는 클래스 참조만 본다. JPQL 문자열 안의 엔티티 이름이나 <code>JdbcTemplate</code>의 SQL이 다른 모듈의 테이블에 접근하는 건 탐지하지 못한다. 그래서 다음 단계에서 DB 계정 권한으로도 접근을 제한한다.</p>
 <h2 id="4-t3-catalog-전용-db-계정을-만든다">4. T3 catalog 전용 DB 계정을 만든다</h2>
 <p>catalog 서비스가 쓸 계정을 따로 만들고, catalog 테이블 두 개에만 권한을 준다. 스키마는 아직 하나(<code>orders</code>)이고 테이블 단위로 나눈다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;catalog_app&#39;</span><span class="o">@</span><span class="s1">&#39;%&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;...&#39;</span><span class="p">;</span><span class="w">
@@ -215,8 +217,8 @@
 </span></span><span class="line"><span class="cl">$ mysql -u catalog_app -p -e &#34;SELECT id, stock FROM orders.product;&#34;
 </span></span><span class="line"><span class="cl">id	stock
 </span></span><span class="line"><span class="cl">10	-6
-</span></span></code></pre></div><p>catalog 서비스는 이제 주문 테이블을 읽고 싶어도 읽을 수 없다. 반대로 모놀리식의 <code>order_app</code> 계정은 아직 product를 만질 수 있다. 모놀리식 안에 catalog 코드가 남아 있기 때문이다. 이 권한은 T8에서 모놀리식의 catalog 코드를 지울 때 회수한다.</p>
-<h2 id="5-t4-catalog-서비스를-만들어-띄운다">5. T4 catalog 서비스를 만들어 띄운다</h2>
+</span></span></code></pre></div><p>catalog 서비스는 이제 주문 테이블을 읽고 싶어도 읽을 수 없다. 반대로 모놀리식의 <code>order_app</code> 계정은 아직 product에 접근할 수 있다. 모놀리식 안에 catalog 코드가 남아 있기 때문이다. 이 권한은 T8에서 모놀리식의 catalog 코드를 제거할 때 회수한다.</p>
+<h2 id="5-t4-catalog-서비스를-만들어-기동한다">5. T4 catalog 서비스를 만들어 기동한다</h2>
 <p>새 Spring Boot 프로젝트를 만들고, 모놀리식의 <code>catalog.internal</code>에서 Entity와 Repository를 옮겨 왔다. 의존성은 모놀리식과 같다(web, data-jpa, mysql).</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">catalog-service/src/main/java/com/example/catalog
 </span></span><span class="line"><span class="cl">├── CatalogServiceApplication.java
@@ -247,7 +249,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">products</span><span class="p">.</span><span class="na">decreaseStock</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">req</span><span class="p">.</span><span class="na">qty</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><p>엔드포인트는 <code>CatalogApi</code>의 두 메서드와 짝을 맞췄다. 다음 글에서 모놀리식이 이 둘을 HTTP로 부르게 된다. 테스트 서버에서는 DB 주소만 <code>127.0.0.1</code>로 바꿔 띄웠다.</p>
+</span></span></span></code></pre></div><p>엔드포인트는 <code>CatalogApi</code>의 두 메서드와 일대일로 대응한다. 다음 글에서 모놀리식이 이 둘을 HTTP로 호출하게 된다. 테스트 서버에서는 DB 주소만 <code>127.0.0.1</code>로 바꿔 기동했다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ mvn -q package &amp;&amp; java -jar target/catalog-service-1.0.jar
 </span></span><span class="line"><span class="cl">... Started CatalogServiceApplication in 4.246 seconds
 </span></span><span class="line"><span class="cl">
@@ -262,17 +264,17 @@
 </span></span><span class="line"><span class="cl">$ ss -tlnp | grep java
 </span></span><span class="line"><span class="cl">LISTEN 0.0.0.0:8081 users:((&#34;java&#34;,pid=2071,fd=19))
 </span></span><span class="line"><span class="cl">LISTEN 0.0.0.0:8080 users:((&#34;java&#34;,pid=1716,fd=19))
-</span></span></code></pre></div><p>같은 상품을 모놀리식(:8080)과 catalog 서비스(:8081)가 똑같이 돌려준다. 다만 아직 아무도 8081을 부르지 않는다. 사용자 요청은 여전히 모놀리식으로 가고, 모놀리식 안의 order도 프로세스 안의 <code>LocalCatalogApi</code>를 부른다. 새 서비스는 무대 옆에서 대기 중인 셈이다.</p>
-<h2 id="6-끝-조건-확인">6. 끝 조건 확인</h2>
+</span></span></code></pre></div><p>같은 상품을 모놀리식(:8080)과 catalog 서비스(:8081)가 똑같이 응답한다. 다만 8081로 들어오는 트래픽은 아직 없다. 사용자 요청은 여전히 모놀리식으로 가고, 모놀리식 안의 order도 같은 프로세스의 <code>LocalCatalogApi</code>를 호출한다. 새 서비스는 기동만 된 유휴 상태다.</p>
+<h2 id="6-완료-조건-확인">6. 완료 조건 확인</h2>
 <ul>
 <li><strong>T1</strong>: Modulith 검사가 위반 23줄(네 종류)에서 0건이 됐다.</li>
-<li><strong>T2</strong>: 고치기 전후의 <code>smoke.sh</code> 결과가 같다(<code>SAME</code>). 재고 -6 버그는 따로 적어 뒀다.</li>
+<li><strong>T2</strong>: 리팩터링 전후의 <code>smoke.sh</code> 결과가 같다(<code>SAME</code>). 재고 -6 버그는 따로 기록해 뒀다.</li>
 <li><strong>T3</strong>: <code>catalog_app</code>으로 <code>orders.orders</code>를 읽으면 <code>ERROR 1142</code>로 거부된다.</li>
-<li><strong>T4</strong>: :8080과 :8081이 같은 상품에 같은 응답을 준다. 아직 아무도 :8081을 부르지 않는다.</li>
+<li><strong>T4</strong>: :8080과 :8081이 같은 상품에 같은 응답을 준다. :8081로 들어오는 트래픽은 아직 없다.</li>
 </ul>
 <h2 id="7-결론">7. 결론</h2>
-<p>경계를 먼저 선언하고 검사하게 만들자, order가 남의 Repository와 Entity를 직접 쓰는 참조 넷이 드러났다. 이를 Api 호출로 바꾼 뒤에는 Entity와 Repository를 그대로 옮기기만 해도 catalog 서비스가 떴다. 옮긴 코드에 고칠 곳이 없었다.</p>
-<p>남은 건 요청을 이 서비스로 옮기는 T5–T7이다. 같은 프로세스 안에서는 공짜였던 <code>getPrice()</code>가 HTTP를 타면 느려지고, 실패할 수도 있다.</p>
+<p>모듈 경계를 먼저 선언하고 검사하게 만들자, order가 다른 모듈의 Repository와 Entity를 직접 쓰는 참조 넷이 드러났다. 이를 Api 호출로 바꾼 뒤에는 Entity와 Repository를 그대로 옮기기만 해도 catalog 서비스가 정상 기동했다. 옮긴 코드에 고칠 곳이 없었다.</p>
+<p>남은 건 트래픽을 이 서비스로 전환하는 T5–T7이다. 같은 프로세스 안의 메서드 호출이던 <code>getPrice()</code>가 HTTP 호출로 바뀌면 네트워크 지연이 생기고, 실패할 수도 있다.</p>
 <h2 id="reference">Reference</h2>
 <ul>
 <li><a href="https://docs.spring.io/spring-modulith/reference/fundamentals.html">https://docs.spring.io/spring-modulith/reference/fundamentals.html</a></li>
@@ -284,7 +286,7 @@
   
   
   <nav class="a-nav" aria-label="이전·다음 글">
-    <a class="prev" href="/post/dev/dev_2026122201/"><small>← 이전 글</small>온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</a>
+    <a class="prev" href="/post/dev/dev_2026122201/"><small>← 이전 글</small>온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 분리하는 방법</a>
     <a class="next" href="/post/book/book_2026122401/"><small>다음 글 →</small>[독서록] 발굴한 신의 흔적들: 고고학으로 보는 고대근동의 성경이야기</a>
   </nav>
   

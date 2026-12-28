@@ -12,14 +12,91 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Fri, 25 Dec 2026 23:30:00 +0900</lastBuildDate>
+			<lastBuildDate>Mon, 28 Dec 2026 11:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>Go</title>
+				<link>https://philips413.github.io/tags/go/</link>
+				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/go/</guid>
+				<description></description>
+			</item>
+			<item>
 				<title>Java</title>
 				<link>https://philips413.github.io/tags/java/</link>
-				<pubDate>Fri, 25 Dec 2026 23:30:00 +0900</pubDate>
+				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/java/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Python</title>
+				<link>https://philips413.github.io/tags/python/</link>
+				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/python/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>가상 스레드</title>
+				<link>https://philips413.github.io/tags/%EA%B0%80%EC%83%81-%EC%8A%A4%EB%A0%88%EB%93%9C/</link>
+				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EA%B0%80%EC%83%81-%EC%8A%A4%EB%A0%88%EB%93%9C/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>개발</title>
+				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
+				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>동시성</title>
+				<link>https://philips413.github.io/tags/%EB%8F%99%EC%8B%9C%EC%84%B1/</link>
+				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EB%8F%99%EC%8B%9C%EC%84%B1/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AWS</title>
+				<link>https://philips413.github.io/tags/aws/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/aws/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>EKS</title>
+				<link>https://philips413.github.io/tags/eks/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/eks/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Eksctl</title>
+				<link>https://philips413.github.io/tags/eksctl/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/eksctl/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Kubernetes</title>
+				<link>https://philips413.github.io/tags/kubernetes/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/kubernetes/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>VPC</title>
+				<link>https://philips413.github.io/tags/vpc/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/vpc/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>마이그레이션</title>
+				<link>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -34,13 +111,6 @@
 				<link>https://philips413.github.io/tags/spring-boot/</link>
 				<pubDate>Fri, 25 Dec 2026 23:30:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/spring-boot/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>개발</title>
-				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Fri, 25 Dec 2026 23:30:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -90,34 +160,6 @@
 				<link>https://philips413.github.io/tags/valkey/</link>
 				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/valkey/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AWS</title>
-				<link>https://philips413.github.io/tags/aws/</link>
-				<pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/aws/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>EKS</title>
-				<link>https://philips413.github.io/tags/eks/</link>
-				<pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/eks/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Kubernetes</title>
-				<link>https://philips413.github.io/tags/kubernetes/</link>
-				<pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/kubernetes/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>마이그레이션</title>
-				<link>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</link>
-				<pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</guid>
 				<description></description>
 			</item>
 			<item>

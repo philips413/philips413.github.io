@@ -3,13 +3,13 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리) · 슬기로운 .dev생활</title>
-<meta name="description" content="모놀리식을 서비스로 나눈 뒤, EKS로 옮기기 전에 물리 서버와 DB에서 무엇이 돌고 무엇에 기대는지 어떤 명령으로 찾아 적고, 그 결과로 무엇을 정하는지 정리했다.">
+<meta name="description" content="모놀리식을 서비스로 분리한 뒤, EKS로 이관하기 전에 물리 서버와 DB의 프로세스와 의존성을 어떤 명령으로 수집하고, 그 결과로 무엇을 정하는지 정리했다.">
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122403/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122403/">
 	<meta property="og:site_name" content="슬기로운 .dev생활">
 	<meta property="og:title" content="온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)">
-	<meta property="og:description" content="모놀리식을 서비스로 나눈 뒤, EKS로 옮기기 전에 물리 서버와 DB에서 무엇이 돌고 무엇에 기대는지 어떤 명령으로 찾아 적고, 그 결과로 무엇을 정하는지 정리했다.">
+	<meta property="og:description" content="모놀리식을 서비스로 분리한 뒤, EKS로 이관하기 전에 물리 서버와 DB의 프로세스와 의존성을 어떤 명령으로 수집하고, 그 결과로 무엇을 정하는지 정리했다.">
 	<meta property="og:locale" content="ko">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
@@ -20,6 +20,7 @@
 		<meta property="article:tag" content="AWS">
 		<meta property="article:tag" content="EKS">
 		<meta property="article:tag" content="마이그레이션">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122801/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122402/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122401/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122201/">
@@ -67,38 +68,39 @@
   <h1>온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</h1>
   <p class="a-meta">
     <time datetime="2026-12-24">2026.12.24</time>
-    <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · AWS EKS 이관</a>
+    <span>약 8분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/%EC%98%A8%ED%94%84%EB%A0%88%EB%AF%B8%EC%8A%A4--aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · 온프레미스 → AWS EKS 이관</a>
   </p>
   <details class="series">
-    <summary>시리즈의 다른 글 <span>6/6</span></summary>
+    <summary>시리즈의 다른 글 <span>6/7</span></summary>
     <ol>
       <li><a href="/post/dev/dev_2026122101/">온프레미스 → AWS EKS 이관: 모놀리식의 한계와 EKS를 고른 이유</a></li>
       <li><a href="/post/dev/dev_2026122102/">온프레미스 → AWS EKS 이관: 전체 구성과 이관 지도</a></li>
-      <li><a href="/post/dev/dev_2026122201/">온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 나누는 방법</a></li>
-      <li><a href="/post/dev/dev_2026122401/">온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 떼어 내기</a></li>
-      <li><a href="/post/dev/dev_2026122402/">온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</a></li>
+      <li><a href="/post/dev/dev_2026122201/">온프레미스 → AWS EKS 이관: 모놀리식을 안전하게 분리하는 방법</a></li>
+      <li><a href="/post/dev/dev_2026122401/">온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 분리하기</a></li>
+      <li><a href="/post/dev/dev_2026122402/">온프레미스 → AWS EKS 이관: 2단계 트래픽 전환과 장애 대비</a></li>
       <li><b aria-current="page">온프레미스 → AWS EKS 이관: 3단계 현재 시스템 파악하기(인벤토리)</b></li>
+      <li><a href="/post/dev/dev_2026122801/">온프레미스 → AWS EKS 이관: 4단계 대상 환경 구축하기</a></li>
     </ol>
   </details>
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
     <li><a href="#0-배경">0. 배경</a></li>
-    <li><a href="#1-무엇을-적어야-하나">1. 무엇을 적어야 하나</a></li>
+    <li><a href="#1-인벤토리-항목과-양식">1. 인벤토리 항목과 양식</a></li>
     <li><a href="#2-서버-조사하기">2. 서버 조사하기</a>
       <ul>
-        <li><a href="#2-1-서버에서-도는-것과-열린-포트">2-1. 서버에서 도는 것과 열린 포트</a></li>
-        <li><a href="#2-2-밖으로-나가는-연결">2-2. 밖으로 나가는 연결</a></li>
+        <li><a href="#2-1-실행-중인-프로세스와-리스닝-포트">2-1. 실행 중인 프로세스와 리스닝 포트</a></li>
+        <li><a href="#2-2-아웃바운드-연결">2-2. 아웃바운드 연결</a></li>
         <li><a href="#2-3-설정과-비밀-값">2-3. 설정과 비밀 값</a></li>
-        <li><a href="#2-4-로컬-파일과-정기-작업">2-4. 로컬 파일과 정기 작업</a></li>
-        <li><a href="#2-5-사용량">2-5. 사용량</a></li>
+        <li><a href="#2-4-로컬-파일과-배치-작업">2-4. 로컬 파일과 배치 작업</a></li>
+        <li><a href="#2-5-리소스-사용량">2-5. 리소스 사용량</a></li>
         <li><a href="#2-6-db">2-6. DB</a></li>
       </ul>
     </li>
-    <li><a href="#3-적은-것으로-무엇을-정하나">3. 적은 것으로 무엇을 정하나</a>
+    <li><a href="#3-인벤토리로-정하는-이관-전략">3. 인벤토리로 정하는 이관 전략</a>
       <ul>
         <li><a href="#3-1-서비스마다-이관-방식-고르기">3-1. 서비스마다 이관 방식 고르기</a></li>
-        <li><a href="#3-2-같이-옮길-묶음과-순서">3-2. 같이 옮길 묶음과 순서</a></li>
+        <li><a href="#3-2-이관-그룹과-순서">3-2. 이관 그룹과 순서</a></li>
         <li><a href="#3-3-다음-단계로-넘어가는-기준">3-3. 다음 단계로 넘어가는 기준</a></li>
       </ul>
     </li>
@@ -109,11 +111,11 @@
   
   <div class="prose">
     <h2 id="0-배경">0. 배경</h2>
-<p>지난 두 글에서 모놀리식 <code>order-api</code>를 member, catalog, order 세 서비스로 나눴다. 서비스는 아직 물리 서버 위에서 돌고, 이제 EKS로 옮길 차례다. 그 전에 할 일이 <code>인벤토리</code> 만들기다.</p>
-<p>인벤토리는 지금 시스템에 무엇이 있는지 적은 목록이다. 어느 서버에서 어떤 프로그램이 돌고, 그 프로그램이 무엇을 부르고(DB, NAS, 정산 서버), 언제 무엇이 실행되는지(cron)를 빠짐없이 적는다. 이사 전에 짐 목록을 적는 것과 같다. 목록에서 빠진 짐은 새집에 도착하지 않고, 빠진 cron은 옮긴 뒤에 &ldquo;정산 누가 돌려요?&ldquo;로 돌아온다.</p>
-<p>나누기 전이 아니라 나눈 뒤에 하는 이유는 옮길 단위가 서비스이기 때문이다. 나누는 동안 포트, systemd 유닛, DB 계정이 서비스마다 바뀌었으니, 옮기기 직전의 모습을 서비스 단위로 적어야 4단계부터 쓸 수 있다. 나누기에 필요했던 코드 안의 조사(기능과 테이블의 관계, 누가 무엇을 부르는지)는 1단계 글에서 이미 했다. 이번에는 코드 밖, 서버와 DB를 본다.</p>
-<p>실제 회사 시스템을 조사한 기록은 아니다. 명령은 예시 시스템의 <code>web01</code>과 <code>db01</code>을 흉내 낸 작은 테스트 환경(Ubuntu 24.04 서버, MySQL 8.0)에서 돌려 봤고, 글에 나오는 출력은 그 결과를 줄여 옮긴 것이다. 테스트 서버에는 2단계까지 마친 Spring Boot <code>order-api</code>(Java 21)를 <code>/opt/order-api</code>에 두고 띄웠고, catalog-service는 띄우지 않았다. 그래서 출력에는 catalog와 member가 보이지 않지만, 나눈 뒤 남은 모놀리식이 그대로 order 서비스가 되므로 order를 조사하는 방법은 같다. DB 점검(2-6)의 출력은 같은 테스트 DB에 문제를 심어 두고 따로 돌린 결과다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.</p>
-<h2 id="1-무엇을-적어야-하나">1. 무엇을 적어야 하나</h2>
+<p>지난 두 글에서 모놀리식 <code>order-api</code>를 member, catalog, order 세 서비스로 분리했다. 서비스는 아직 물리 서버 위에서 실행되고, 이제 EKS로 이관할 차례다. 그 전에 할 일이 <code>인벤토리</code> 만들기다.</p>
+<p>인벤토리는 현재 시스템의 구성 요소와 의존성을 정리한 자산 목록이다. 어느 서버에서 어떤 프로세스가 실행되고, 그 프로세스가 무엇에 의존하고(DB, NAS, 정산 서버), 언제 무엇이 실행되는지(cron)를 빠짐없이 적는다. 목록에서 빠진 cron은 이관 대상에서도 빠져, 이관한 뒤에 &ldquo;정산 누가 돌려요?&ldquo;라는 장애 문의로 돌아온다.</p>
+<p>서비스 분리 전이 아니라 분리한 뒤에 하는 이유는 이관 단위가 서비스이기 때문이다. 분리하는 동안 포트, systemd 유닛, DB 계정이 서비스마다 바뀌었으니, 이관 직전의 상태를 서비스 단위로 적어야 4단계부터 쓸 수 있다. 서비스 분리에 필요했던 코드 수준의 의존성 분석(기능과 테이블의 관계, 모듈 간 호출 관계)은 1단계 글에서 이미 했다. 이번에는 인프라 수준, 서버와 DB를 본다.</p>
+<p>실제 회사 시스템을 조사한 기록은 아니다. 명령은 예시 시스템의 <code>web01</code>과 <code>db01</code>을 재현한 작은 테스트 환경(Ubuntu 24.04 서버, MySQL 8.0)에서 실행해 봤고, 글에 나오는 출력은 그 결과를 줄여 옮긴 것이다. 테스트 서버에는 2단계까지 마친 Spring Boot <code>order-api</code>(Java 21)를 <code>/opt/order-api</code>에 두고 기동했고, catalog-service는 기동하지 않았다. 그래서 출력에는 catalog와 member가 보이지 않지만, 분리한 뒤 남은 모놀리식이 그대로 order 서비스가 되므로 order를 조사하는 방법은 같다. DB 점검(2-6)의 출력은 같은 테스트 DB에 문제를 일부러 만들어 두고 따로 실행한 결과다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.</p>
+<h2 id="1-인벤토리-항목과-양식">1. 인벤토리 항목과 양식</h2>
 <p><img src="/images/2026/eks-02-inventory.png" alt="인벤토리 항목과 이관 단계의 관계" width="1200" height="1460" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 인벤토리에 적는 것과 그 내용이 쓰이는 이관 단계.</em></small></p>
 <p><strong>나중에 쓸 곳이 있는 것만</strong> 적는다. 양식은 서비스 하나에 파일 하나(<code>member.yaml</code>, <code>catalog.yaml</code>, <code>order.yaml</code>)로 두고 Git에 넣는다. 아래는 테스트 서버를 조사해서 채운 order의 예시다. <code>owner</code>부터 <code>rto</code>까지는 서버에서 알 수 없으니 담당자에게 물어야 하고, 여기서는 임의로 넣었다.</p>
@@ -142,11 +144,11 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l">확인 필요     </span><span class="w"> </span><span class="c"># 3장에서 정한다</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">blockers</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">설정에 DB와 정산 서버 IP가 박혀 있음</span><span class="w">
-</span></span></span></code></pre></div><p>모르는 칸은 비우지 말고 <code>확인 필요</code>라고 적는다. 비어 있으면 해당 없음인지 안 본 것인지, 석 달 뒤의 나도 구분하지 못한다.</p>
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">설정에 DB와 정산 서버 IP가 하드코딩돼 있음</span><span class="w">
+</span></span></span></code></pre></div><p>모르는 항목은 비우지 말고 <code>확인 필요</code>라고 적는다. 비어 있으면 해당 없음인지 안 본 것인지, 석 달 뒤의 나도 구분하지 못한다.</p>
 <h2 id="2-서버-조사하기">2. 서버 조사하기</h2>
-<p>예시 시스템이면 <code>web01</code>, <code>web02</code>, <code>nas01</code>, <code>db01</code>마다 같은 명령을 돌린다. 두 서버가 똑같아 보여도 결과는 꼭 나란히 놓고 비교한다. 정산 cron이 <code>web01</code>에만 있는 것처럼, 차이는 대개 그런 데 숨어 있다.</p>
-<h3 id="2-1-서버에서-도는-것과-열린-포트">2-1. 서버에서 도는 것과 열린 포트</h3>
+<p>예시 시스템이면 <code>web01</code>, <code>web02</code>, <code>nas01</code>, <code>db01</code>마다 같은 명령을 실행한다. 두 서버가 똑같아 보여도 결과는 꼭 diff로 비교한다. 정산 cron이 <code>web01</code>에만 있는 것 같은 <code>구성 드리프트(configuration drift)</code>, 즉 같아야 할 서버끼리 설정이 달라진 곳을 찾기 위해서다.</p>
+<h3 id="2-1-실행-중인-프로세스와-리스닝-포트">2-1. 실행 중인 프로세스와 리스닝 포트</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 실행 중인 서비스</span>
 </span></span><span class="line"><span class="cl">systemctl list-units --type<span class="o">=</span>service --state<span class="o">=</span>running
 </span></span><span class="line"><span class="cl">
@@ -157,18 +159,18 @@
 </span></span><span class="line"><span class="cl">systemctl cat order-api
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">LISTEN 0.0.0.0:80    users:((&#34;nginx&#34;,pid=2842,fd=5),...)
 </span></span><span class="line"><span class="cl">LISTEN 0.0.0.0:8080  users:((&#34;java&#34;,pid=4314,fd=19))
-</span></span></code></pre></div><p>포트마다 주인을 찾아 <code>옮길 것</code>, <code>AWS가 대신할 것</code>, <code>버릴 것</code>으로 나눈다. 위에서는 8080이 옮길 애플리케이션이고, 앞단의 80은 ALB가 대신할 수 있다. 테스트 서버에는 DB와 관리용 포트도 함께 떠 있어서, web01에 해당하는 줄만 남겼다. NAS를 NFS로 붙인 실제 서버라면 rpcbind(111) 같은 포트도 보일 텐데, 업로드를 S3로 옮기면 함께 필요 없어진다.</p>
-<p><code>systemctl cat</code>의 <code>User</code>, <code>EnvironmentFile</code>, <code>ExecStart</code>는 5단계(이미지)와 8단계(배포)에서 Dockerfile과 매니페스트를 쓸 때 그대로 재료가 된다. systemd에 없는데 포트를 열고 있는 프로세스가 있으면 누군가 손으로 띄운 것이다. 그 누군가가 아직 회사에 있기를 바라며 기동 방법부터 알아낸다.</p>
-<h3 id="2-2-밖으로-나가는-연결">2-2. 밖으로 나가는 연결</h3>
-<p>여기서 빠뜨린 연결은 조용히 있다가 전환한 다음에 장애로 나타난다. 지금 맺어진 연결은 이렇게 본다.</p>
+</span></span></code></pre></div><p>포트마다 점유한 프로세스를 찾아 <code>이관 대상</code>, <code>AWS 서비스로 대체</code>, <code>폐기</code>로 분류한다. 위에서는 8080이 이관할 애플리케이션이고, 리버스 프록시의 80은 ALB로 대체할 수 있다. 테스트 서버에는 DB와 관리용 포트도 함께 열려 있어서, web01에 해당하는 줄만 남겼다. NAS를 NFS로 붙인 실제 서버라면 rpcbind(111) 같은 포트도 보일 텐데, 업로드를 S3로 이관하면 함께 필요 없어진다.</p>
+<p><code>systemctl cat</code>의 <code>User</code>, <code>EnvironmentFile</code>, <code>ExecStart</code>는 5단계(이미지)와 8단계(배포)에서 Dockerfile과 매니페스트를 작성할 때 그대로 입력값이 된다. systemd 유닛이 없는데 포트를 리스닝하는 프로세스가 있으면 누군가 수동으로 기동한 것이다. 그 누군가가 아직 회사에 있기를 바라며 기동 방법부터 알아낸다.</p>
+<h3 id="2-2-아웃바운드-연결">2-2. 아웃바운드 연결</h3>
+<p>여기서 누락한 의존성은 전환(cutover)한 다음에 장애로 나타난다. 현재 <code>ESTABLISHED</code> 상태인 TCP 연결은 이렇게 본다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo ss -tnp state established
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">10.10.0.11:51133  10.10.0.21:3306  users:((&#34;java&#34;,pid=4314,fd=10))
 </span></span><span class="line"><span class="cl">10.10.0.11:53197  10.10.0.21:3306  users:((&#34;java&#34;,pid=4314,fd=17))
 </span></span><span class="line"><span class="cl">...
-</span></span></code></pre></div><p>Spring Boot의 커넥션 풀(HikariCP)이 연결을 열 개 열어 두고 있어서 같은 상대가 열 줄 나온다. 두 줄만 옮겼다.</p>
-<p><img src="/images/2026/eks-02-sampling.png" alt="한 번 찍기와 1분마다 쌓기의 차이" width="1500" height="635" loading="lazy" decoding="async"><br>
-<small><em>그림 2. 정산 cron처럼 잠깐 붙었다 끊는 연결은 한 번 찍어서는 보이지 않는다(개념도).</em></small></p>
-<p>DB 연결만 보이는 이유가 그림 2다. 정산 cron은 <strong>한 번 찍어서는 보이지 않으니</strong> 1분마다 찍어 쌓는 스크립트를 걸었다.</p>
+</span></span></code></pre></div><p>Spring Boot의 커넥션 풀(HikariCP)이 커넥션을 열 개 유지하고 있어서 같은 목적지가 열 줄 나온다. 두 줄만 옮겼다.</p>
+<p><img src="/images/2026/eks-02-sampling.png" alt="단발성 조회와 1분 간격 샘플링의 차이" width="1500" height="635" loading="lazy" decoding="async"><br>
+<small><em>그림 2. 정산 cron 같은 단기 연결(short-lived connection)은 한 번 조회해서는 보이지 않는다(개념도).</em></small></p>
+<p>DB 연결만 보이는 이유가 그림 2다. 정산 cron의 연결은 <strong>한 번 조회해서는 보이지 않으니</strong> 1분 간격으로 샘플링해 누적하는 스크립트를 cron에 등록했다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#!/usr/bin/env bash
 </span></span></span><span class="line"><span class="cl"><span class="c1"># 이 서버에서 밖으로 나가는 TCP 연결을 한 줄씩 남긴다</span>
 </span></span><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">LC_ALL</span><span class="o">=</span>C
@@ -192,15 +194,15 @@
 </span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s1">&#39;* * * * * root /usr/local/sbin/conn-sample.sh&#39;</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">  <span class="p">|</span> sudo tee /etc/cron.d/conn-sample
 </span></span><span class="line"><span class="cl">sudo chmod <span class="m">644</span> /etc/cron.d/conn-sample
-</span></span></code></pre></div><p><code>/etc/cron.d</code> 파일에 다른 사용자 쓰기 권한이 있으면 cron이 <code>INSECURE MODE</code> 로그 한 줄만 남기고 조용히 건너뛴다. 테스트에서 한 번 걸려서 <code>chmod</code>를 넣었다. 며칠 뒤 상대별로 묶어 본다.</p>
+</span></span></code></pre></div><p><code>/etc/cron.d</code> 파일에 다른 사용자 쓰기 권한이 있으면 cron이 <code>INSECURE MODE</code> 로그 한 줄만 남기고 실행하지 않는다. 테스트에서 이 문제를 겪어서 <code>chmod</code>를 넣었다. 며칠 뒤 목적지별로 집계한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cut -d, -f3 /var/tmp/conn-*.csv <span class="p">|</span> sort <span class="p">|</span> uniq -c <span class="p">|</span> sort -rn
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">     60 10.10.0.21:3306
 </span></span><span class="line"><span class="cl">      4 10.10.0.31:9022
-</span></span></code></pre></div><p>정산을 3분마다 돌게 하고 6분 동안 모은 결과다. 테스트 서버 자체의 관리용 연결(443)은 뺐다. 정산 서버 <code>10.10.0.31:9022</code>가 잡혔다. 숫자는 찍힌 횟수라 실제 호출 수와 다르고(DB는 풀의 연결 10개 × 6번), <code>TIME-WAIT</code>에는 프로세스 이름이 없어 cron 시간과 맞춰 찾는다. 상대가 먼저 끊는 연결과 UDP는 놓치니 2-3의 설정 파일과 방화벽 로그로 한 번 더 맞춘다.</p>
-<p>AWS 가이드는 쓸 만한 데이터가 모이는 데 보통 2–4주가 걸린다고 본다. 월말 정산처럼 한 달에 한 번 도는 작업이 있으면 그날을 기간에 넣는다.</p>
+</span></span></code></pre></div><p>정산을 3분마다 실행하고 6분 동안 수집한 결과다. 테스트 서버 자체의 관리용 연결(443)은 뺐다. 정산 서버 <code>10.10.0.31:9022</code>가 잡혔다. 숫자는 샘플링된 횟수라 실제 호출 수와 다르고(DB는 풀의 커넥션 10개 × 6번), <code>TIME-WAIT</code>에는 프로세스 이름이 없어 cron 실행 시각과 대조해 찾는다. 상대가 먼저 종료하는 연결과 UDP는 수집되지 않으니 <a href="/post/dev/dev_2026122403/#2-3-%EC%84%A4%EC%A0%95%EA%B3%BC-%EB%B9%84%EB%B0%80-%EA%B0%92">2-3. 설정과 비밀 값</a>의 설정 파일과 방화벽 로그로 교차 검증한다.</p>
+<p>AWS 가이드는 유의미한 데이터가 쌓이는 데 보통 2–4주가 걸린다고 본다. 월말 정산처럼 한 달에 한 번 실행되는 배치가 있으면 그날을 수집 기간에 넣는다.</p>
 <p>서버가 수십 대를 넘고 VMware를 쓴다면 vCenter에 올리는 <code>AWS Transform discovery tool</code>이 서버 목록과 연결을 모아 준다. 예전 글의 Application Discovery Service는 2025년 11월 7일부터 신규 고객을 받지 않는다.</p>
 <h3 id="2-3-설정과-비밀-값">2-3. 설정과 비밀 값</h3>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># IP가 박혀 있는 설정</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># IP가 하드코딩된 설정</span>
 </span></span><span class="line"><span class="cl">sudo grep -rnoE <span class="s1">&#39;([0-9]{1,3}\.){3}[0-9]{1,3}&#39;</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">  /opt/order-api /etc/nginx /etc/default
 </span></span><span class="line"><span class="cl">
@@ -215,10 +217,10 @@
 </span></span><span class="line"><span class="cl">/opt/order-api/application.properties:6:10.10.0.31
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">/opt/order-api/application.properties:5:spring.datasource.password=
-</span></span></code></pre></div><p>위는 첫 명령, 아래 한 줄은 두 번째 명령의 결과다. 테스트 서버의 다른 설정 파일 줄은 뺐다. <code>10.10.0.11</code>은 web01 자신의 주소로, 테스트에서 나가는 연결의 출발 주소를 고정하려고 넣은 것이다. 정산 서버 주소가 설정 파일과 cron 스크립트 두 곳에 박혀 있다는 게 보인다.</p>
-<p>박힌 IP는 전환 때마다 재배포를 부르니 도메인이나 환경 변수로 빼도록 <code>blockers</code>에 적는다. 연결 기록에 없고 설정에만 있는 주소는 담당자에게 묻는다.</p>
-<p>비밀 값은 <strong>이름과 위치만</strong> 적는다. 값까지 옮겨 적으면 인벤토리가 가장 친절한 유출 경로가 된다.</p>
-<h3 id="2-4-로컬-파일과-정기-작업">2-4. 로컬 파일과 정기 작업</h3>
+</span></span></code></pre></div><p>위는 첫 명령, 아래 한 줄은 두 번째 명령의 결과다. 테스트 서버의 다른 설정 파일 줄은 뺐다. <code>10.10.0.11</code>은 web01 자신의 주소로, 테스트에서 아웃바운드 연결의 소스 IP를 고정하려고 넣은 것이다. 정산 서버 주소가 설정 파일과 cron 스크립트 두 곳에 하드코딩돼 있다는 게 보인다.</p>
+<p>하드코딩된 IP는 전환할 때마다 재배포가 필요하니 도메인이나 환경 변수로 외부화하도록 <code>blockers</code>에 적는다. 연결 기록에 없고 설정에만 있는 주소는 담당자에게 묻는다.</p>
+<p>비밀 값(secret)은 <strong>이름과 위치만</strong> 적는다. 값까지 평문으로 적으면 인벤토리가 비밀 정보 유출 경로가 된다.</p>
+<h3 id="2-4-로컬-파일과-배치-작업">2-4. 로컬 파일과 배치 작업</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># NAS 같은 네트워크 마운트</span>
 </span></span><span class="line"><span class="cl">findmnt -t nfs,nfs4,cifs
 </span></span><span class="line"><span class="cl">
@@ -236,16 +238,16 @@
 </span></span><span class="line"><span class="cl"><span class="k">done</span>
 </span></span><span class="line"><span class="cl">ls /etc/cron.d /etc/cron.daily
 </span></span><span class="line"><span class="cl">systemctl list-timers --all
-</span></span></code></pre></div><p><img src="/images/2026/eks-02-files.png" alt="서버에 쓰던 파일이 EKS에서 갈 곳" width="1200" height="800" loading="lazy" decoding="async"><br>
-<small><em>그림 3. 컨테이너 안에 쓴 파일은 파드가 바뀌면 사라지므로, 찾은 파일마다 갈 곳을 정한다.</em></small></p>
-<p>디렉터리별 용량은 <code>du -sh</code>로 재 두면 7단계(데이터 복제)에서 복사 시간을 가늠할 수 있다. 정기 작업은 <code>CronJob</code>으로 옮기는데, 전환 기간에는 양쪽에서 돌 수 있으니 <strong>두 번 돌아도 되는 작업인지</strong> 함께 적는다.</p>
-<h3 id="2-5-사용량">2-5. 사용량</h3>
+</span></span></code></pre></div><p><img src="/images/2026/eks-02-files.png" alt="로컬 파일별 EKS 대상 스토리지" width="1200" height="800" loading="lazy" decoding="async"><br>
+<small><em>그림 3. 컨테이너 파일 시스템은 휘발성(ephemeral)이라 파드가 교체되면 사라지므로, 찾은 파일마다 대상 스토리지를 정한다.</em></small></p>
+<p>디렉터리별 용량은 <code>du -sh</code>로 측정해 두면 7단계(데이터 복제)에서 복사 시간을 추정할 수 있다. 배치 작업은 <code>CronJob</code>으로 이관하는데, 전환 기간에는 양쪽에서 중복 실행될 수 있으니 <strong>멱등한 작업인지(두 번 실행해도 결과가 같은지)</strong> 함께 적는다.</p>
+<h3 id="2-5-리소스-사용량">2-5. 리소스 사용량</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">nproc<span class="p">;</span> free -h<span class="p">;</span> df -hT      <span class="c1"># 할당된 크기</span>
 </span></span><span class="line"><span class="cl">sar -u                      <span class="c1"># CPU 추이 (sysstat 필요)</span>
 </span></span><span class="line"><span class="cl">sar -r                      <span class="c1"># 메모리 추이</span>
-</span></span></code></pre></div><p>사양이 아니라 실제 사용량을 적는다. 4코어 중 10%만 쓰는데 4코어를 요청하면 쿠버네티스는 안 쓰는 코어까지 예약한다. 놀고 있는 코어에도 EC2 요금은 꼬박꼬박 나온다. 평소 값은 <code>requests</code>의 출발점, 피크 값은 6단계 리허설의 부하 테스트 목표가 된다.</p>
+</span></span></code></pre></div><p>사양이 아니라 실제 사용량을 적는다. 4코어 중 10%만 쓰는데 4코어를 요청하면 쿠버네티스는 안 쓰는 코어까지 예약한다. 이런 과다 할당(over-provisioning)으로 생긴 유휴 코어에도 EC2 요금은 그대로 나온다. 평소 값은 <code>requests</code>의 초깃값, 피크 값은 6단계 리허설의 부하 테스트 목표가 된다.</p>
 <h3 id="2-6-db">2-6. DB</h3>
-<p>MySQL을 RDS로 옮긴다고 보고, DMS로 복제할 수 있는지까지 한 번에 확인한다.</p>
+<p>MySQL을 RDS로 이관한다고 보고, DMS로 복제할 수 있는지까지 한 번에 확인한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="c1">-- 버전과 바이너리 로그 설정 (8.0 기준)
 </span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="k">VERSION</span><span class="p">(),</span><span class="w"> </span><span class="o">@@</span><span class="n">log_bin</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">binlog_format</span><span class="p">,</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">       </span><span class="o">@@</span><span class="n">binlog_row_image</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">binlog_expire_logs_seconds</span><span class="p">;</span><span class="w">
@@ -284,38 +286,38 @@
 </span></span></span><span class="line"><span class="cl"><span class="k">SELECT</span><span class="w"> </span><span class="k">user</span><span class="p">,</span><span class="w"> </span><span class="k">host</span><span class="p">,</span><span class="w"> </span><span class="n">total_connections</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="n">performance_schema</span><span class="p">.</span><span class="n">accounts</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="k">WHERE</span><span class="w"> </span><span class="k">host</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span><span class="w">
-</span></span></span></code></pre></div><p>테스트 DB에는 일부러 문제를 심어 뒀다. 정답을 아는 숨은그림찾기였지만, 쿼리는 하나도 빠짐없이 찾아냈다. 결과만 추리면 이렇다.</p>
+</span></span></span></code></pre></div><p>테스트 DB에는 일부러 문제를 만들어 뒀고, 쿼리는 이를 하나도 빠짐없이 찾아냈다. 결과만 추리면 이렇다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">키 없는 테이블: orders.order_log
 </span></span><span class="line"><span class="cl">InnoDB 아님: orders.legacy_code (MyISAM)
 </span></span><span class="line"><span class="cl">이벤트: orders.purge_log (root@localhost)
 </span></span><span class="line"><span class="cl">접속한 서버: order_app @ web01.onprem
-</span></span></code></pre></div><p><img src="/images/2026/eks-02-db.png" alt="DB 점검 결과와 옮기기 전에 할 일" width="1200" height="1130" loading="lazy" decoding="async"><br>
-<small><em>그림 4. 테스트 DB에서 찾은 것과 옮기기 전에 할 일.</em></small></p>
-<p>마지막 쿼리는 2-2를 반대쪽에서 확인한다. 여기 나온 서버가 인벤토리에 없으면 아직 모르는 서비스가 이 DB를 쓰고 있다.</p>
-<h2 id="3-적은-것으로-무엇을-정하나">3. 적은 것으로 무엇을 정하나</h2>
+</span></span></code></pre></div><p><img src="/images/2026/eks-02-db.png" alt="DB 점검 결과와 이관 전 조치" width="1200" height="1130" loading="lazy" decoding="async"><br>
+<small><em>그림 4. 테스트 DB의 점검 결과와 이관 전 조치.</em></small></p>
+<p>마지막 쿼리는 <a href="/post/dev/dev_2026122403/#2-2-%EC%95%84%EC%9B%83%EB%B0%94%EC%9A%B4%EB%93%9C-%EC%97%B0%EA%B2%B0">2-2. 아웃바운드 연결</a>을 DB 쪽 인바운드 연결로 교차 검증한다. 여기 나온 서버가 인벤토리에 없으면 식별하지 못한 서비스가 이 DB에 의존하고 있다.</p>
+<h2 id="3-인벤토리로-정하는-이관-전략">3. 인벤토리로 정하는 이관 전략</h2>
 <p>인벤토리를 보고 세 가지를 정한다.</p>
 <h3 id="3-1-서비스마다-이관-방식-고르기">3-1. 서비스마다 이관 방식 고르기</h3>
 <p><img src="/images/2026/eks-02-decision.png" alt="서비스마다 이관 방식을 고르는 순서" width="1500" height="1240" loading="lazy" decoding="async"><br>
-<small><em>그림 5. 위에서부터 묻고 처음 &lsquo;예&rsquo;인 곳에서 멈춘다. 폐기가 맨 위인 건 옮기지 않는 게 가장 싸기 때문이다.</em></small></p>
-<h3 id="3-2-같이-옮길-묶음과-순서">3-2. 같이 옮길 묶음과 순서</h3>
-<p><img src="/images/2026/eks-02-group.png" alt="따로 옮길 때와 같은 묶음으로 옮길 때" width="1500" height="1050" loading="lazy" decoding="async"><br>
-<small><em>그림 6. 자주 부르는 것끼리 같은 쪽에 둔다. 위 수치는 설명을 위한 예시다.</em></small></p>
-<p>순서는 덜 중요하고 단순한 것부터다. AWS도 처음 두 차례에는 중요하지 않고 단순한 애플리케이션을 넣으라고 권한다. 나누기에서 catalog를 먼저 떼어 내고 order를 마지막에 남긴 것도 같은 이유다.</p>
+<small><em>그림 5. 위에서부터 묻고 처음 &lsquo;예&rsquo;인 곳에서 멈춘다. 폐기가 맨 위인 건 이관하지 않는 게 비용이 가장 적기 때문이다.</em></small></p>
+<h3 id="3-2-이관-그룹과-순서">3-2. 이관 그룹과 순서</h3>
+<p><img src="/images/2026/eks-02-group.png" alt="따로 이관할 때와 같은 그룹으로 이관할 때" width="1500" height="1050" loading="lazy" decoding="async"><br>
+<small><em>그림 6. 호출 빈도가 높은 서비스와 DB는 같은 네트워크에 둔다. 위 수치는 설명을 위한 예시다.</em></small></p>
+<p>순서는 덜 중요하고 단순한 것부터다. AWS도 처음 두 차례에는 중요하지 않고 단순한 애플리케이션을 넣으라고 권한다. 서비스 분리에서 catalog를 먼저 분리하고 order를 마지막에 남긴 것도 같은 이유다.</p>
 <h3 id="3-3-다음-단계로-넘어가는-기준">3-3. 다음 단계로 넘어가는 기준</h3>
-<p>아래가 모두 맞으면 인벤토리를 닫고 대상 환경을 만들러 간다.</p>
+<p>아래 조건을 모두 충족하면 인벤토리를 마감하고 대상 환경 구축으로 넘어간다.</p>
 <ul>
 <li>모든 서비스에 담당자와 이관 방식이 적혀 있다.</li>
-<li>연결 기록에 나온 상대가 전부 인벤토리에 있거나, 외부 서비스로 확인됐다.</li>
+<li>연결 기록에 나온 목적지가 전부 인벤토리에 있거나, 외부 서비스로 확인됐다.</li>
 <li>DB에 접속한 서버가 전부 인벤토리에 있다.</li>
-<li>비밀 값, 로컬 파일, 정기 작업마다 옮겨 갈 곳이 정해져 있다.</li>
+<li>비밀 값, 로컬 파일, 배치 작업마다 대상 서비스가 정해져 있다.</li>
 <li><code>blockers</code>마다 고칠 사람과 날짜가 있다.</li>
 <li>남은 <code>확인 필요</code>가 VPC 대역, 노드 방식, DB 이관 방식을 바꿀 만한 것이 아니다.</li>
 </ul>
-<p>100%를 기다리지는 않는다. 인벤토리는 기다린다고 완성되지 않고, 기다리는 동안 낡는다. 다만 마지막 조건에 걸리는 항목은 나중에 바꾸기 어려우니 여기서 끝낸다.</p>
+<p>100%를 기다리지는 않는다. 인벤토리는 기다린다고 완성되지 않고, 기다리는 동안 실제 구성과 달라진다. 다만 마지막 조건에 걸리는 항목은 나중에 바꾸기 어려우니 여기서 끝낸다.</p>
 <h2 id="4-결론">4. 결론</h2>
-<p>인벤토리는 서버 목록이 아니라 의존성 목록이다. 서버마다 포트, 연결, 설정, 파일, 정기 작업을 찾고, DB에서는 DMS로 옮길 때 걸리는 테이블과 접속한 서버를 찾는다.</p>
-<p>테스트에서도 정산 서버 연결은 쌓아야 보였다. 그래서 연결 수집은 <strong>가장 먼저 걸어 두고</strong>, 나머지를 조사하는 동안 기록이 쌓이게 한다.</p>
-<p>다음 글은 4단계 대상 환경이다. 이 인벤토리를 들고, 나눈 서비스들을 받을 VPC 대역과 사내망 연결을 정하고 EKS 클러스터를 코드로 만든다.</p>
+<p>인벤토리는 서버 목록이 아니라 의존성 목록이다. 서버마다 포트, 연결, 설정, 파일, 배치 작업을 찾고, DB에서는 DMS 복제에 문제가 되는 테이블과 접속한 서버를 찾는다.</p>
+<p>테스트에서도 정산 서버 연결은 샘플링을 누적해야 보였다. 그래서 연결 수집은 <strong>가장 먼저 등록해 두고</strong>, 나머지를 조사하는 동안 기록이 쌓이게 한다.</p>
+<p>다음 글은 4단계 대상 환경이다. 이 인벤토리를 바탕으로, 분리한 서비스들을 배포할 VPC CIDR 대역과 사내망 연결을 정하고 EKS 클러스터를 코드형 인프라(IaC)로 정의한다.</p>
 <h2 id="reference">Reference</h2>
 <ul>
 <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/understanding-detailed-assessment-data-requirements.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/understanding-detailed-assessment-data-requirements.html</a></li>
@@ -334,8 +336,8 @@
   
   
   <nav class="a-nav" aria-label="이전·다음 글">
-    <a class="prev" href="/post/dev/dev_2026122402/"><small>← 이전 글</small>온프레미스 → AWS EKS 이관: 2단계 요청 옮기기와 장애 대비</a>
-    <a class="next" href="/post/dev/dev_2026122501/"><small>다음 글 →</small>DB 한 바퀴: DB의 종류, 무엇을 물어볼지로 나눈다</a>
+    <a class="prev" href="/post/dev/dev_2026122402/"><small>← 이전 글</small>온프레미스 → AWS EKS 이관: 2단계 트래픽 전환과 장애 대비</a>
+    <a class="next" href="/post/dev/dev_2026122501/"><small>다음 글 →</small>DB 한 바퀴: DB의 종류, 쿼리 패턴으로 나눈다</a>
   </nav>
   
 </article>

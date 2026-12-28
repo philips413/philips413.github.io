@@ -3,13 +3,13 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>결제 결과를 모를 때 주문을 취소해도 될까? · 슬기로운 .dev생활</title>
-<meta name="description" content="결제 타임아웃과 서버 중단을 일부러 만들고, 바로 취소·시간이 지나면 취소·PG에 물어보고 결정하는 세 방법을 같은 주문 100건으로 비교했다. 돈만 나간 주문은 17건, 17건, 0건이었다.">
+<meta name="description" content="결제 타임아웃과 서버 중단을 일부러 만들고, 즉시 취소·일정 시간 뒤 취소·PG 조회 후 확정하는 세 방법을 같은 주문 100건으로 비교했다. 결제만 승인되고 주문은 확정되지 않은 데이터 불일치는 17건, 17건, 0건이었다.">
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122502/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122502/">
 	<meta property="og:site_name" content="슬기로운 .dev생활">
 	<meta property="og:title" content="결제 결과를 모를 때 주문을 취소해도 될까?">
-	<meta property="og:description" content="결제 타임아웃과 서버 중단을 일부러 만들고, 바로 취소·시간이 지나면 취소·PG에 물어보고 결정하는 세 방법을 같은 주문 100건으로 비교했다. 돈만 나간 주문은 17건, 17건, 0건이었다.">
+	<meta property="og:description" content="결제 타임아웃과 서버 중단을 일부러 만들고, 즉시 취소·일정 시간 뒤 취소·PG 조회 후 확정하는 세 방법을 같은 주문 100건으로 비교했다. 결제만 승인되고 주문은 확정되지 않은 데이터 불일치는 17건, 17건, 0건이었다.">
 	<meta property="og:locale" content="ko">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="post">
@@ -69,18 +69,18 @@
     <li><a href="#1-결제-장애-시뮬레이션-만들기">1. 결제 장애 시뮬레이션 만들기</a></li>
     <li><a href="#2-현상-관찰">2. 현상 관찰</a>
       <ul>
-        <li><a href="#2-1-로그-다른-사고인데-같은-예외로-보인다">2-1. 로그: 다른 사고인데 같은 예외로 보인다</a></li>
-        <li><a href="#2-2-데이터-돈은-나갔는데-주문이-없다">2-2. 데이터: 돈은 나갔는데 주문이 없다</a></li>
-        <li><a href="#2-3-직접-골라-보기">2-3. 직접 골라 보기</a></li>
+        <li><a href="#2-1-로그-원인이-다른-장애가-같은-예외로-보인다">2-1. 로그: 원인이 다른 장애가 같은 예외로 보인다</a></li>
+        <li><a href="#2-2-데이터-결제와-주문의-정합성이-깨졌다">2-2. 데이터: 결제와 주문의 정합성이 깨졌다</a></li>
+        <li><a href="#2-3-제약-조건과-의사결정">2-3. 제약 조건과 의사결정</a></li>
       </ul>
     </li>
     <li><a href="#3-이렇게-해결할-수-있지-않을까">3. 이렇게 해결할 수 있지 않을까</a>
       <ul>
-        <li><a href="#3-1-해결방안-1-시간이-지나면-취소하자-재고만-풀렸다">3-1. 해결방안 1: 시간이 지나면 취소하자 재고만 풀렸다</a></li>
-        <li><a href="#3-2-해결방안-2-pg에-물어보고-정하자-어긋난-주문이-사라졌다">3-2. 해결방안 2: PG에 물어보고 정하자 어긋난 주문이 사라졌다</a></li>
+        <li><a href="#3-1-해결방안-1-타임아웃-배치로-취소하자-재고-선점만-해제됐다">3-1. 해결방안 1: 타임아웃 배치로 취소하자 재고 선점만 해제됐다</a></li>
+        <li><a href="#3-2-해결방안-2-pg-조회-후-확정하자-데이터-불일치가-사라졌다">3-2. 해결방안 2: PG 조회 후 확정하자 데이터 불일치가 사라졌다</a></li>
       </ul>
     </li>
-    <li><a href="#4-결정-정리하기">4. 결정 정리하기</a></li>
+    <li><a href="#4-결정-기록adr">4. 결정 기록(ADR)</a></li>
     <li><a href="#5-결론">5. 결론</a></li>
     <li><a href="#reference">Reference</a></li>
   </ul>
@@ -97,89 +97,89 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&#34;FAILED&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="n">confirm</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// PAID</span><span class="w">
-</span></span></span></code></pre></div><p>주문은 재고를 잡은 <code>RESERVED</code>로 시작해, 결제가 끝나면 <code>PAID</code>, 취소되면 <code>CANCELLED</code>가 된다. 결제는 진짜 PG(결제 대행사)가 아니라 직접 만든 가짜 PG 서버가 받는다. 보통은 0.5초 만에 승인하지만, 주문 열 건에 세 건은 일부러 다르게 행동한다.</p>
+</span></span></span></code></pre></div><p>주문은 재고를 선점한 <code>RESERVED</code>로 시작해, 결제가 끝나면 <code>PAID</code>, 취소되면 <code>CANCELLED</code>가 된다. 결제는 진짜 PG(결제 대행사)가 아니라 직접 만든 모의(mock) PG 서버가 받는다. 보통은 0.5초 만에 승인하지만, 주문 열 건에 세 건은 일부러 다르게 응답한다.</p>
 <ul>
 <li>한 건은 거절한다.</li>
 <li>한 건은 0.5초에 승인하고, 응답은 3초 뒤에 준다.</li>
 <li>한 건은 요청을 처리하기 전에 연결을 끊는다.</li>
 </ul>
-<p>재고 100개에 주문 100건을 초당 20건씩 넣었다. 60건을 보낸 직후에는 주문 서버를 <code>kill -9</code>로 죽이고, 다시 띄운 뒤 나머지 40건을 보냈다. 서버는 Java 21, Spring Boot 3.5, DB는 MySQL 8.0이다.</p>
+<p>재고 100개에 주문 100건을 초당 20건씩 넣었다. 60건을 보낸 직후에는 주문 서버를 <code>kill -9</code>로 강제 종료하고, 재기동한 뒤 나머지 40건을 보냈다. 서버는 Java 21, Spring Boot 3.5, DB는 MySQL 8.0이다.</p>
 <h2 id="2-현상-관찰">2. 현상 관찰</h2>
-<h3 id="2-1-로그-다른-사고인데-같은-예외로-보인다">2-1. 로그: 다른 사고인데 같은 예외로 보인다</h3>
+<h3 id="2-1-로그-원인이-다른-장애가-같은-예외로-보인다">2-1. 로그: 원인이 다른 장애가 같은 예외로 보인다</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">order 8  ResourceAccessException: ... Request cancelled
 </span></span><span class="line"><span class="cl">order 10 ResourceAccessException: ...
 </span></span><span class="line"><span class="cl">         HTTP/1.1 header parser received no bytes
-</span></span></code></pre></div><p>8번은 PG가 승인했지만 응답이 늦은 주문이고, 10번은 PG가 처리하지 않은 주문이다. 한쪽은 돈이 나갔고 한쪽은 나가지 않았는데, 코드에는 둘 다 <code>ResourceAccessException</code>으로 온다.</p>
+</span></span></code></pre></div><p>8번은 PG가 승인했지만 응답이 늦은 주문이고, 10번은 PG가 처리하지 않은 주문이다. 한쪽은 결제가 승인됐고 한쪽은 승인되지 않았는데, 코드에서는 둘 다 <code>ResourceAccessException</code>으로 발생한다.</p>
 <p><img src="/images/2026/pay-01-unknown.png" alt="결제 호출에서 일어난 일과 주문 서버가 아는 것" width="1500" height="675" loading="lazy" decoding="async"><br>
-<small><em>그림 1. 결제 호출이 끝나는 네 가지 모습. 실패가 확실한 건 거절 응답을 받은 첫 줄뿐이다.</em></small></p>
-<h3 id="2-2-데이터-돈은-나갔는데-주문이-없다">2-2. 데이터: 돈은 나갔는데 주문이 없다</h3>
-<p>PG의 승인 목록과 주문 테이블을 맞춰 봤다. PG가 승인한 결제는 80건인데 <code>PAID</code> 주문은 63건이었다. 나머지 <strong>17건은 돈만 나간 주문</strong>이다.</p>
+<small><em>그림 1. 결제 호출이 끝나는 네 가지 경우. 실패가 확실한 건 거절 응답을 받은 첫 줄뿐이다.</em></small></p>
+<h3 id="2-2-데이터-결제와-주문의-정합성이-깨졌다">2-2. 데이터: 결제와 주문의 정합성이 깨졌다</h3>
+<p>PG의 승인 내역과 주문 테이블을 대사(reconciliation, 두 시스템의 데이터 대조)했다. PG가 승인한 결제는 80건인데 <code>PAID</code> 주문은 63건이었다. 나머지 <strong>17건은 결제만 승인된 주문</strong>이다. 고객 돈은 나갔는데 확정된 주문이 없는 데이터 불일치다.</p>
 <ul>
-<li>8건은 타임아웃 뒤에 <code>CANCELLED</code>가 됐다. 재고도 돌아가서 다른 사람에게 또 팔 수 있다.</li>
-<li>9건은 서버가 죽을 때 <code>RESERVED</code>에 멈췄다. <code>catch</code>를 실행할 서버가 없었으니 취소도 확정도 되지 않았다.</li>
+<li>8건은 타임아웃 뒤에 <code>CANCELLED</code>가 됐다. 재고도 복원돼서 다른 고객에게 또 판매될 수 있다.</li>
+<li>9건은 서버가 강제 종료될 때 <code>RESERVED</code> 상태로 남았다. <code>catch</code>를 실행할 서버가 없었으니 취소도 확정도 되지 않았다.</li>
 </ul>
-<p>멈춘 주문은 거절된 1건까지 모두 10건이고, 재고 10개가 그대로 묶였다.</p>
-<h3 id="2-3-직접-골라-보기">2-3. 직접 골라 보기</h3>
+<p>미확정 주문은 거절된 1건까지 모두 10건이고, 재고 10개가 선점된 채 남았다.</p>
+<h3 id="2-3-제약-조건과-의사결정">2-3. 제약 조건과 의사결정</h3>
 <p>이 쇼핑몰의 제약은 이렇다고 하자.</p>
 <ul>
-<li>돈만 나간 주문은 한 건도 없어야 한다.</li>
-<li>한정판이라 묶인 재고는 1분 안에 풀려야 한다.</li>
+<li>결제만 승인된 주문은 한 건도 없어야 한다.</li>
+<li>한정판이라 선점된 재고는 1분 안에 해제돼야 한다.</li>
 <li>고객에게 &ldquo;결제 확인 중&quot;을 잠깐 보여 주는 것은 괜찮다.</li>
 <li>PG는 주문 번호로 결제를 조회하는 API를 준다.</li>
 </ul>
-<p>어떤 방법을 고르고, 그 대신 무엇을 감수하겠는가? 한 줄로 적어 두고 바로 아래 <a href="/post/dev/dev_2026122502/#3-%EC%9D%B4%EB%A0%87%EA%B2%8C-%ED%95%B4%EA%B2%B0%ED%95%A0-%EC%88%98-%EC%9E%88%EC%A7%80-%EC%95%8A%EC%9D%84%EA%B9%8C">3. 이렇게 해결할 수 있지 않을까</a>와 비교해 보자.</p>
+<p>어떤 방법을 고르고, 그 대신 어떤 트레이드오프를 감수하겠는가? 한 줄로 적어 두고 바로 아래 <a href="/post/dev/dev_2026122502/#3-%EC%9D%B4%EB%A0%87%EA%B2%8C-%ED%95%B4%EA%B2%B0%ED%95%A0-%EC%88%98-%EC%9E%88%EC%A7%80-%EC%95%8A%EC%9D%84%EA%B9%8C">3. 이렇게 해결할 수 있지 않을까</a>와 비교해 보자.</p>
 <h2 id="3-이렇게-해결할-수-있지-않을까">3. 이렇게 해결할 수 있지 않을까</h2>
 <ul>
-<li><strong>모르면 바로 취소</strong>: 코드가 가장 짧고 고객도 바로 답을 받는다. 하지만 <a href="/post/dev/dev_2026122502/#2-2-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%8F%88%EC%9D%80-%EB%82%98%EA%B0%94%EB%8A%94%EB%8D%B0-%EC%A3%BC%EB%AC%B8%EC%9D%B4-%EC%97%86%EB%8B%A4">2-2. 데이터: 돈은 나갔는데 주문이 없다</a>에서 본 대로 승인된 결제까지 취소로 적는다.</li>
-<li><strong>시간이 지나면 취소</strong>: 서버가 죽어 멈춘 주문도 정리된다. 다만 결제가 됐는지는 여전히 모른 채 취소한다.</li>
-<li><strong>PG에 물어보고 결정</strong>: 사실을 확인한 뒤 확정하거나 취소한다. 대신 고객은 잠시 &ldquo;확인 중&quot;을 보고, 조회 작업을 운영해야 한다.</li>
-<li><strong>같은 <code>멱등키</code>로 다시 결제 요청</strong>: 응답을 못 받은 결제를 안전하게 다시 물을 수 있다. 하지만 서버가 죽으면 다시 요청할 주체가 없어서, 결국 멈춘 주문을 찾는 작업이 따로 필요하다. (이번에 실험하지 않음)</li>
+<li><strong>즉시 취소</strong>: 결과를 모르면 바로 취소한다. 코드가 가장 짧고 고객도 바로 답을 받는다. 하지만 <a href="/post/dev/dev_2026122502/#2-2-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EA%B2%B0%EC%A0%9C%EC%99%80-%EC%A3%BC%EB%AC%B8%EC%9D%98-%EC%A0%95%ED%95%A9%EC%84%B1%EC%9D%B4-%EA%B9%A8%EC%A1%8C%EB%8B%A4">2-2. 데이터: 결제와 주문의 정합성이 깨졌다</a>에서 본 대로 승인된 결제의 주문까지 취소로 기록한다.</li>
+<li><strong>타임아웃 배치로 취소</strong>: 일정 시간이 지난 주문을 배치가 취소한다. 서버 중단으로 남은 미확정 주문도 정리된다. 다만 결제가 됐는지는 여전히 모른 채 취소한다.</li>
+<li><strong>PG 조회 후 확정</strong>: PG의 실제 결제 상태를 조회한 뒤 확정하거나 취소한다. 대신 고객은 잠시 &ldquo;확인 중&quot;을 보고, 조회 배치를 운영해야 한다.</li>
+<li><strong>같은 <code>멱등키</code>로 다시 결제 요청</strong>: 응답을 못 받은 결제를 중복 승인 없이 재시도할 수 있다. 하지만 서버가 중단되면 재시도할 주체가 없어서, 결국 미확정 주문을 찾는 배치가 따로 필요하다. (이번에 실험하지 않음)</li>
 </ul>
 <p>첫 번째 방법의 결과는 <a href="/post/dev/dev_2026122502/#2-%ED%98%84%EC%83%81-%EA%B4%80%EC%B0%B0">2. 현상 관찰</a>에서 본 17건이다. 두 번째와 세 번째에도 똑같은 주문 100건을 넣었다.</p>
-<h3 id="3-1-해결방안-1-시간이-지나면-취소하자-재고만-풀렸다">3-1. 해결방안 1: 시간이 지나면 취소하자 재고만 풀렸다</h3>
-<p>1초마다 도는 작업이 5초 넘게 <code>RESERVED</code>인 주문을 취소하게 했다.</p>
-<p>멈춘 주문 10건이 정리되면서 묶인 재고는 0개가 됐다. 하지만 돈만 나간 주문은 <strong>17건 그대로</strong>였다. 멈춰 있던 9건이 <code>CANCELLED</code>로 옮겨 갔을 뿐이다. 팔린 물건의 재고까지 되돌렸으니, 남은 재고도 20개여야 하는데 37개로 나왔다.</p>
-<p>겉으로는 더 나빠졌다. 멈춘 주문은 눈에 띄기라도 하지만, 취소된 주문은 정상처럼 보인다.</p>
-<h3 id="3-2-해결방안-2-pg에-물어보고-정하자-어긋난-주문이-사라졌다">3-2. 해결방안 2: PG에 물어보고 정하자 어긋난 주문이 사라졌다</h3>
-<p><img src="/images/2026/pay-02-states.png" alt="주문 상태가 바뀌는 조건" width="1500" height="625" loading="lazy" decoding="async"><br>
-<small><em>그림 2. 해결방안 2의 주문 상태. 모르는 동안에는 RESERVED를 벗어나지 않는다.</em></small></p>
-<p>바꾼 곳은 두 군데다. 거절 응답을 받았을 때만 바로 취소하고, 그 밖의 예외는 <code>RESERVED</code>로 둔 채 고객에게 &ldquo;확인 중&quot;이라고 답한다. 그리고 1초마다 도는 작업이 5초 넘은 주문을 PG에 물어본다.</p>
+<h3 id="3-1-해결방안-1-타임아웃-배치로-취소하자-재고-선점만-해제됐다">3-1. 해결방안 1: 타임아웃 배치로 취소하자 재고 선점만 해제됐다</h3>
+<p>1초마다 실행되는 배치가 5초 넘게 <code>RESERVED</code>인 주문을 취소하게 했다.</p>
+<p>미확정 주문 10건이 정리되면서 선점된 재고는 0개가 됐다. 하지만 결제만 승인된 주문은 <strong>17건 그대로</strong>였다. <code>RESERVED</code>로 남아 있던 9건이 <code>CANCELLED</code>로 상태만 바뀌었을 뿐이다. 결제가 승인된 주문의 재고까지 복원했으니, 남은 재고도 20개여야 하는데 37개로 나왔다.</p>
+<p>모니터링 관점에서는 더 나빠졌다. 미확정 주문은 상태로 탐지할 수 있지만, 취소된 주문은 정상 취소와 구분되지 않는다.</p>
+<h3 id="3-2-해결방안-2-pg-조회-후-확정하자-데이터-불일치가-사라졌다">3-2. 해결방안 2: PG 조회 후 확정하자 데이터 불일치가 사라졌다</h3>
+<p><img src="/images/2026/pay-02-states.png" alt="주문 상태 전이 조건" width="1500" height="625" loading="lazy" decoding="async"><br>
+<small>**그림 2. 해결방안 2의 주문 상태 전이(state transition). 결제 결과를 확인하기 전에는 RESERVED에서 전이하지 않는다.*</small></p>
+<p>바꾼 곳은 두 군데다. 거절 응답을 받았을 때만 바로 취소하고, 그 밖의 예외는 <code>RESERVED</code>로 둔 채 고객에게 &ldquo;확인 중&quot;이라고 답한다. 그리고 1초마다 실행되는 배치가 5초 넘은 주문의 결제 상태를 PG에 조회한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 5초 넘게 RESERVED인 주문마다</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">payment</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">orderId</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">&#34;APPROVED&#34;</span><span class="w">              </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">confirm</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">&#34;DECLINED&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;NOT_FOUND&#34;</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">cancel</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">               </span><span class="c1">// 처리 중이면 다음에 다시</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><p>PG가 승인한 80건이 모두 <code>PAID</code>가 됐고 돈만 나간 주문은 0건이었다. 재고도 정확히 20개가 남았다. 고객 18명은 바로 결과를 받는 대신 &ldquo;확인 중&quot;을 봤다.</p>
-<p>뒤늦은 응답과 확인 작업이 같은 주문을 동시에 바꿀 수도 있다. 그래서 상태는 <code>RESERVED</code>일 때만 바꾸고, 실제로 바꾼 쪽만 재고를 되돌린다.</p>
+</span></span></span></code></pre></div><p>PG가 승인한 80건이 모두 <code>PAID</code>가 됐고 결제만 승인된 주문은 0건이었다. 재고도 정확히 20개가 남았다. 고객 18명은 바로 결과를 받는 대신 &ldquo;확인 중&quot;을 봤다.</p>
+<p>지연된 응답과 조회 배치가 같은 주문을 동시에 변경하는 <code>경쟁 상태(race condition)</code>도 생길 수 있다. 그래서 상태는 <code>RESERVED</code>일 때만 조건부 <code>UPDATE</code>로 바꾸고, 실제로 변경에 성공한 쪽만 재고를 복원한다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CANCELLED&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;RESERVED&#39;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="c1">-- 바뀐 행이 1건일 때만 같은 트랜잭션에서 재고 +1
-</span></span></span></code></pre></div><p>주문 서버를 두 대 띄워 확인 작업이 양쪽에서 돌게 해도 결과는 같았다. 세 방법은 각각 세 번씩, 두 대 실험은 한 번 돌렸고 같은 방법에서는 매번 같은 숫자가 나왔다.</p>
-<p>한계도 있다. PG가 &ldquo;없음&quot;이라고 답한 직후에 늦은 승인이 들어오면 여전히 어긋난다. 5초는 실험용 값이고, 실제로는 PG가 결제를 끝낼 수 있는 가장 긴 시간보다 길게 잡아야 한다. 이 틈은 하루에 한 번 PG 거래 내역과 주문을 맞춰 보는 <code>대사</code>로 잡는 게 맞다고 본다. PG가 오래 멈춰서 조회도 안 되는 경우는 실험하지 않았다.</p>
-<h2 id="4-결정-정리하기">4. 결정 정리하기</h2>
-<p><a href="/post/dev/dev_2026122502/#2-3-%EC%A7%81%EC%A0%91-%EA%B3%A8%EB%9D%BC-%EB%B3%B4%EA%B8%B0">2-3. 직접 골라 보기</a>의 제약이라면 답은 해결방안 2다. 결정 기록으로 남긴다면 이 정도면 된다.</p>
+</span></span></span></code></pre></div><p>주문 서버를 두 대 기동해 조회 배치가 양쪽에서 동시에 실행되게 해도 결과는 같았다. 세 방법은 각각 세 번씩, 두 대 실험은 한 번 돌렸고 같은 방법에서는 매번 같은 숫자가 나왔다.</p>
+<p>한계도 있다. PG가 &ldquo;없음&quot;이라고 답한 직후에 늦은 승인이 들어오면 여전히 불일치가 생긴다. 5초는 실험용 값이고, 실제로는 PG가 결제를 끝낼 수 있는 가장 긴 시간보다 길게 잡아야 한다. 이런 경우는 하루에 한 번 PG 거래 내역과 주문을 대조하는 <code>대사</code> 배치로 탐지하는 게 맞다고 본다. PG 장애가 길어져서 조회도 안 되는 경우는 실험하지 않았다.</p>
+<h2 id="4-결정-기록adr">4. 결정 기록(ADR)</h2>
+<p><a href="/post/dev/dev_2026122502/#2-3-%EC%A0%9C%EC%95%BD-%EC%A1%B0%EA%B1%B4%EA%B3%BC-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95">2-3. 제약 조건과 의사결정</a>의 제약이라면 답은 해결방안 2다. 아키텍처 결정 기록(ADR)으로 남긴다면 이 정도면 된다.</p>
 <ul>
 <li><strong>상황</strong>: 외부 결제의 타임아웃과 서버 중단 때문에 결과를 모르는 주문이 생긴다.</li>
-<li><strong>선택</strong>: 모르면 상태를 유지하고, PG에 확인한 뒤에만 확정하거나 취소한다.</li>
-<li><strong>버린 것</strong>: 바로 취소와 시간 지난 뒤 취소. 둘 다 돈만 나간 주문이 17건 생겼다.</li>
-<li><strong>감수한 것</strong>: 고객의 &ldquo;확인 중&rdquo; 화면, 확인 작업의 운영, 그동안 묶이는 재고.</li>
-<li><strong>다시 볼 조건</strong>: PG의 조회가 자주 실패하거나, 확인 중인 주문이 재고를 눈에 띄게 묶을 때.</li>
+<li><strong>선택</strong>: 결과를 모르면 상태를 유지하고, PG에 조회한 뒤에만 확정하거나 취소한다.</li>
+<li><strong>기각한 대안</strong>: 즉시 취소와 타임아웃 배치 취소. 둘 다 결제만 승인된 주문이 17건 생겼다.</li>
+<li><strong>트레이드오프</strong>: 고객의 &ldquo;확인 중&rdquo; 화면, 조회 배치의 운영, 그동안 선점되는 재고.</li>
+<li><strong>재검토 조건</strong>: PG의 조회가 자주 실패하거나, 확인 중인 주문의 재고 선점이 눈에 띄게 늘 때.</li>
 </ul>
 <p>제약이 바뀌면 답도 바뀔 수 있다. 다음 경우라면 무엇을 고르겠는가?</p>
 <ol>
 <li>PG에 조회 API가 없다.</li>
 <li>무료 쿠폰 발급이라 돈은 나가지 않지만, 고객이 바로 답을 받아야 한다.</li>
-<li>결제, 쿠폰, 포인트 세 곳을 차례로 불러야 하고 어디서든 결과를 모를 수 있다.</li>
+<li>결제, 쿠폰, 포인트 세 곳을 차례로 호출해야 하고 어디서든 결과를 모를 수 있다.</li>
 </ol>
-<p>3번처럼 되돌릴 곳이 늘어나면, 단계마다 되돌리는 작업을 짝지어 관리하는 <code>사가(saga)</code> 패턴을 검토할 때다. AWS 가이드도 되돌리는 작업과 재시도가 코드를 복잡하게 만든다고 경고하니, 부르는 곳이 하나뿐인 지금은 상태 하나와 확인 작업 하나로 충분하다고 본다.</p>
-<p>실제 PG에서도 같은 재료를 찾을 수 있다. 예를 들어 토스페이먼츠는 주문 번호로 승인된 결제를 조회하는 API와, 응답을 받지 못했을 때 같은 요청을 안전하게 다시 보내는 멱등키를 제공한다.</p>
+<p>3번처럼 분산 트랜잭션에 참여하는 시스템이 늘어나면, 단계마다 보상 트랜잭션을 짝지어 관리하는 <code>사가(saga)</code> 패턴을 검토할 때다. AWS 가이드도 보상 트랜잭션과 재시도가 코드를 복잡하게 만든다고 경고하니, 외부 호출이 하나뿐인 지금은 상태 하나와 조회 배치 하나로 충분하다고 본다.</p>
+<p>실제 PG도 같은 기능을 제공한다. 예를 들어 토스페이먼츠는 주문 번호로 승인된 결제를 조회하는 API와, 응답을 받지 못했을 때 같은 요청을 안전하게 재시도하는 멱등키를 제공한다.</p>
 <h2 id="5-결론">5. 결론</h2>
 <p><img src="/images/2026/pay-03-results.png" alt="세 방법의 결과 비교" width="1500" height="595" loading="lazy" decoding="async"><br>
-<small><em>그림 3. 같은 주문 100건을 넣은 결과. 돈만 나간 주문은 PG는 승인했지만 PAID가 아닌 주문이다.</em></small></p>
-<p>결제 타임아웃은 실패가 아니라 <strong>결과를 모르는 상태</strong>다. 모르는 것을 실패로 적는 순간 돈만 나간 주문이 생겼고, 시간이 지난 뒤에 취소해도 숫자는 줄지 않았다.</p>
-<p>모르는 주문을 그대로 두고 PG에 물어본 뒤 정하자 어긋난 주문은 0건이 됐다. 대신 고객에게 &ldquo;확인 중&quot;이라고 말해야 하고, 멈춘 주문을 계속 확인하는 작업을 책임져야 한다.</p>
-<p>외부 시스템을 부르는 코드를 볼 때 남길 질문은 하나다. <strong>&ldquo;이 호출의 결과를 모르면, 누가 언제 확인하지?&rdquo;</strong></p>
+<small><em>그림 3. 같은 주문 100건을 넣은 결과. 결제만 승인된 주문은 PG는 승인했지만 PAID가 아닌 주문이다.</em></small></p>
+<p>결제 타임아웃은 실패가 아니라 <strong>결과를 모르는 상태</strong>다. 미확정 결과를 실패로 처리하는 순간 결제만 승인된 주문이 생겼고, 시간이 지난 뒤에 취소해도 숫자는 줄지 않았다.</p>
+<p>미확정 주문의 상태를 유지하고 PG에 조회한 뒤 확정하자 데이터 불일치는 0건이 됐다. 대신 고객에게 &ldquo;확인 중&quot;이라고 안내해야 하고, 미확정 주문을 계속 조회하는 배치를 운영해야 한다.</p>
+<p>외부 시스템을 호출하는 코드를 볼 때 남길 질문은 하나다. <strong>&ldquo;이 호출의 결과를 모르면, 누가 언제 확인하지?&rdquo;</strong></p>
 <h2 id="reference">Reference</h2>
 <ul>
 <li><a href="https://docs.tosspayments.com/reference">https://docs.tosspayments.com/reference</a></li>
@@ -192,7 +192,7 @@
   
   
   <nav class="a-nav" aria-label="이전·다음 글">
-    <a class="prev" href="/post/dev/dev_2026122501/"><small>← 이전 글</small>DB 한 바퀴: DB의 종류, 무엇을 물어볼지로 나눈다</a>
+    <a class="prev" href="/post/dev/dev_2026122501/"><small>← 이전 글</small>DB 한 바퀴: DB의 종류, 쿼리 패턴으로 나눈다</a>
     <a class="next" href="/post/dev/dev_2026122503/"><small>다음 글 →</small>이벤트 날, 서버는 몇 대가 필요할까?</a>
   </nav>
   

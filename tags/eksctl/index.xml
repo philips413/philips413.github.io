@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Eksctl on 슬기로운 .dev생활</title>
+		<link>https://philips413.github.io/tags/eksctl/</link>
+		<description>Recent content in Eksctl on 슬기로운 .dev생활</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+			<copyright>Philips413</copyright>
+		
+		
+			<lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://philips413.github.io/tags/eksctl/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>온프레미스 → AWS EKS 이관: 4단계 대상 환경 구축하기</title>
+				<link>https://philips413.github.io/post/dev/dev_2026122801/</link>
+				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026122801/</guid>
+				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://philips413.github.io/post/dev/dev_2026122403/&#34;&gt;3단계 현재 시스템 파악하기(인벤토리)&lt;/a&gt;는 &lt;code&gt;확인 필요&lt;/code&gt;가 VPC CIDR 대역이나 노드 방식을 바꿀 만한 것이 아닐 때 끝난다고 했다. 이번 글은 그 두 가지를 정하고, 분리한 서비스들을 배포할 AWS 인프라를 설계한다.&lt;/p&gt;&#xA;&lt;p&gt;먼저 밝혀 둘 것이 있다. 나는 이 글을 쓰면서 AWS 계정에서 아무것도 만들지 않았다. CIDR 대역 계산과 클러스터 설정 파일 검사는 직접 실행한 결과이고, VPN과 접근 권한은 공식 문서로만 확인했다. 어느 쪽인지는 절마다 적었다.&lt;/p&gt;&#xA;&lt;h2 id=&#34;target&#34;&gt;1. 이번 단계에서 만드는 것&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-06-target.png&#34; alt=&#34;4단계에서 만드는 대상 환경&#34; width=&#34;1500&#34; height=&#34;1230&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 4단계가 끝났을 때의 아키텍처(예시 설계). 서비스는 아직 하나도 배포되지 않았고, 사내망의 정산 서버와 db01은 VPN 너머에 그대로 있다.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
