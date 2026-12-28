@@ -7,18 +7,18 @@
 <link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122502/">
 
 <meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122502/">
-  <meta property="og:site_name" content="슬기로운 .dev생활">
-  <meta property="og:title" content="결제 결과를 모를 때 주문을 취소해도 될까?">
-  <meta property="og:description" content="결제 타임아웃과 서버 중단을 일부러 만들고, 바로 취소·시간이 지나면 취소·PG에 물어보고 결정하는 세 방법을 같은 주문 100건으로 비교했다. 돈만 나간 주문은 17건, 17건, 0건이었다.">
-  <meta property="og:locale" content="ko">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="post">
-    <meta property="article:published_time" content="2026-12-25T12:00:00+09:00">
-    <meta property="article:modified_time" content="2026-12-25T12:00:00+09:00">
-    <meta property="article:tag" content="개발">
-    <meta property="article:tag" content="Java">
-    <meta property="article:tag" content="Spring Boot">
-    <meta property="article:tag" content="트랜잭션">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="결제 결과를 모를 때 주문을 취소해도 될까?">
+	<meta property="og:description" content="결제 타임아웃과 서버 중단을 일부러 만들고, 바로 취소·시간이 지나면 취소·PG에 물어보고 결정하는 세 방법을 같은 주문 100건으로 비교했다. 돈만 나간 주문은 17건, 17건, 0건이었다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-25T12:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-25T12:00:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="Java">
+		<meta property="article:tag" content="Spring Boot">
+		<meta property="article:tag" content="트랜잭션">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="/css/workbench.min.5ece223bd2f7b36ab64085ae68b27eb750e028adc551cb6cdcd9b7f960f30319.css" integrity="sha256-Xs4iO9L3s2q2QIWuaLJ&#43;t1DgKK3FUcts3Nm3&#43;WDzAxk=">
+<link rel="stylesheet" href="/css/workbench.min.6520965cfadb9c18c988cb61fa53f05aae6faa12e943b2cb1010963444301d04.css" integrity="sha256-ZSCWXPrbnBjJiMth&#43;lPwWq5vqhLpQ7LLEBCWNEQwHQQ=">
 
 </head>
 <body>
@@ -66,7 +66,6 @@
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
-    <li><a href="#0-배경">0. 배경</a></li>
     <li><a href="#1-결제-장애-시뮬레이션-만들기">1. 결제 장애 시뮬레이션 만들기</a></li>
     <li><a href="#2-현상-관찰">2. 현상 관찰</a>
       <ul>
@@ -88,20 +87,16 @@
 </nav></nav>
   
   <div class="prose">
-    <h2 id="0-배경">0. 배경</h2>
-<p><code>DB Lock</code> 편에서는 결제를 트랜잭션 밖으로 빼서 멈춘 사이트를 살렸다. 대신 숙제가 하나 남았다. 결제가 실패하거나 서버가 결제 도중 죽으면, 미리 깎아 둔 재고는 누가 되돌릴까?</p>
-<p>&ldquo;실패하면 취소하고 재고를 되돌리면 되지&quot;가 먼저 떠오른다. 그런데 타임아웃이 났을 때, 그 결제는 정말 실패한 걸까?</p>
-<p>2장 끝에 직접 골라 보는 칸이 있으니, 3장을 읽기 전에 자기 답을 정해 보면 좋겠다.</p>
-<h2 id="1-결제-장애-시뮬레이션-만들기">1. 결제 장애 시뮬레이션 만들기</h2>
+    <h2 id="1-결제-장애-시뮬레이션-만들기">1. 결제 장애 시뮬레이션 만들기</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 재고를 먼저 잡고, 결제는 트랜잭션 밖에서</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Long</span><span class="w"> </span><span class="n">orderId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="na">execute</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">reserve</span><span class="p">(</span><span class="n">userId</span><span class="p">));</span><span class="w">  </span><span class="c1">// 재고 -1, RESERVED</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Long</span><span class="w"> </span><span class="n">orderId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="na">execute</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">reserve</span><span class="p">(</span><span class="n">userId</span><span class="p">));</span><span class="w">  </span><span class="c1">// 재고 -1, RESERVED</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">payment</span><span class="p">.</span><span class="na">pay</span><span class="p">(</span><span class="n">orderId</span><span class="p">,</span><span class="w"> </span><span class="n">userId</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 1초까지만 기다린다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">RuntimeException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">RuntimeException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">cancel</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">                              </span><span class="c1">// 재고 +1, CANCELLED</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&#34;FAILED&#34;</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">confirm</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// PAID</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">confirm</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// PAID</span><span class="w">
 </span></span></span></code></pre></div><p>주문은 재고를 잡은 <code>RESERVED</code>로 시작해, 결제가 끝나면 <code>PAID</code>, 취소되면 <code>CANCELLED</code>가 된다. 결제는 진짜 PG(결제 대행사)가 아니라 직접 만든 가짜 PG 서버가 받는다. 보통은 0.5초 만에 승인하지만, 주문 열 건에 세 건은 일부러 다르게 행동한다.</p>
 <ul>
 <li>한 건은 거절한다.</li>
@@ -132,15 +127,15 @@
 <li>고객에게 &ldquo;결제 확인 중&quot;을 잠깐 보여 주는 것은 괜찮다.</li>
 <li>PG는 주문 번호로 결제를 조회하는 API를 준다.</li>
 </ul>
-<p>어떤 방법을 고르고, 그 대신 무엇을 감수하겠는가? 한 줄로 적어 두고 3장과 비교해 보자.</p>
+<p>어떤 방법을 고르고, 그 대신 무엇을 감수하겠는가? 한 줄로 적어 두고 바로 아래 <a href="/post/dev/dev_2026122502/#3-%EC%9D%B4%EB%A0%87%EA%B2%8C-%ED%95%B4%EA%B2%B0%ED%95%A0-%EC%88%98-%EC%9E%88%EC%A7%80-%EC%95%8A%EC%9D%84%EA%B9%8C">3. 이렇게 해결할 수 있지 않을까</a>와 비교해 보자.</p>
 <h2 id="3-이렇게-해결할-수-있지-않을까">3. 이렇게 해결할 수 있지 않을까</h2>
 <ul>
-<li><strong>모르면 바로 취소</strong>: 코드가 가장 짧고 고객도 바로 답을 받는다. 하지만 2장에서 본 대로 승인된 결제까지 취소로 적는다.</li>
+<li><strong>모르면 바로 취소</strong>: 코드가 가장 짧고 고객도 바로 답을 받는다. 하지만 <a href="/post/dev/dev_2026122502/#2-2-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%8F%88%EC%9D%80-%EB%82%98%EA%B0%94%EB%8A%94%EB%8D%B0-%EC%A3%BC%EB%AC%B8%EC%9D%B4-%EC%97%86%EB%8B%A4">2-2. 데이터: 돈은 나갔는데 주문이 없다</a>에서 본 대로 승인된 결제까지 취소로 적는다.</li>
 <li><strong>시간이 지나면 취소</strong>: 서버가 죽어 멈춘 주문도 정리된다. 다만 결제가 됐는지는 여전히 모른 채 취소한다.</li>
 <li><strong>PG에 물어보고 결정</strong>: 사실을 확인한 뒤 확정하거나 취소한다. 대신 고객은 잠시 &ldquo;확인 중&quot;을 보고, 조회 작업을 운영해야 한다.</li>
 <li><strong>같은 <code>멱등키</code>로 다시 결제 요청</strong>: 응답을 못 받은 결제를 안전하게 다시 물을 수 있다. 하지만 서버가 죽으면 다시 요청할 주체가 없어서, 결국 멈춘 주문을 찾는 작업이 따로 필요하다. (이번에 실험하지 않음)</li>
 </ul>
-<p>첫 번째 방법의 결과가 2장이다. 두 번째와 세 번째에도 똑같은 주문 100건을 넣었다.</p>
+<p>첫 번째 방법의 결과는 <a href="/post/dev/dev_2026122502/#2-%ED%98%84%EC%83%81-%EA%B4%80%EC%B0%B0">2. 현상 관찰</a>에서 본 17건이다. 두 번째와 세 번째에도 똑같은 주문 100건을 넣었다.</p>
 <h3 id="3-1-해결방안-1-시간이-지나면-취소하자-재고만-풀렸다">3-1. 해결방안 1: 시간이 지나면 취소하자 재고만 풀렸다</h3>
 <p>1초마다 도는 작업이 5초 넘게 <code>RESERVED</code>인 주문을 취소하게 했다.</p>
 <p>멈춘 주문 10건이 정리되면서 묶인 재고는 0개가 됐다. 하지만 돈만 나간 주문은 <strong>17건 그대로</strong>였다. 멈춰 있던 9건이 <code>CANCELLED</code>로 옮겨 갔을 뿐이다. 팔린 물건의 재고까지 되돌렸으니, 남은 재고도 20개여야 하는데 37개로 나왔다.</p>
@@ -150,20 +145,20 @@
 <small><em>그림 2. 해결방안 2의 주문 상태. 모르는 동안에는 RESERVED를 벗어나지 않는다.</em></small></p>
 <p>바꾼 곳은 두 군데다. 거절 응답을 받았을 때만 바로 취소하고, 그 밖의 예외는 <code>RESERVED</code>로 둔 채 고객에게 &ldquo;확인 중&quot;이라고 답한다. 그리고 1초마다 도는 작업이 5초 넘은 주문을 PG에 물어본다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// (핵심만 줄인 코드) 5초 넘게 RESERVED인 주문마다</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">payment</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">orderId</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">payment</span><span class="p">.</span><span class="na">find</span><span class="p">(</span><span class="n">orderId</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">&#34;APPROVED&#34;</span><span class="w">              </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">confirm</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">&#34;DECLINED&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;NOT_FOUND&#34;</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">cancel</span><span class="p">(</span><span class="n">orderId</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">               </span><span class="c1">// 처리 중이면 다음에 다시</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>PG가 승인한 80건이 모두 <code>PAID</code>가 됐고 돈만 나간 주문은 0건이었다. 재고도 정확히 20개가 남았다. 고객 18명은 바로 결과를 받는 대신 &ldquo;확인 중&quot;을 봤다.</p>
 <p>뒤늦은 응답과 확인 작업이 같은 주문을 동시에 바꿀 수도 있다. 그래서 상태는 <code>RESERVED</code>일 때만 바꾸고, 실제로 바꾼 쪽만 재고를 되돌린다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">UPDATE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;CANCELLED&#39;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;RESERVED&#39;</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">-- 바뀐 행이 1건일 때만 같은 트랜잭션에서 재고 +1
+</span></span></span><span class="line"><span class="cl"><span class="c1">-- 바뀐 행이 1건일 때만 같은 트랜잭션에서 재고 +1
 </span></span></span></code></pre></div><p>주문 서버를 두 대 띄워 확인 작업이 양쪽에서 돌게 해도 결과는 같았다. 세 방법은 각각 세 번씩, 두 대 실험은 한 번 돌렸고 같은 방법에서는 매번 같은 숫자가 나왔다.</p>
 <p>한계도 있다. PG가 &ldquo;없음&quot;이라고 답한 직후에 늦은 승인이 들어오면 여전히 어긋난다. 5초는 실험용 값이고, 실제로는 PG가 결제를 끝낼 수 있는 가장 긴 시간보다 길게 잡아야 한다. 이 틈은 하루에 한 번 PG 거래 내역과 주문을 맞춰 보는 <code>대사</code>로 잡는 게 맞다고 본다. PG가 오래 멈춰서 조회도 안 되는 경우는 실험하지 않았다.</p>
 <h2 id="4-결정-정리하기">4. 결정 정리하기</h2>
-<p>2-3의 제약이라면 답은 해결방안 2다. 결정 기록으로 남긴다면 이 정도면 된다.</p>
+<p><a href="/post/dev/dev_2026122502/#2-3-%EC%A7%81%EC%A0%91-%EA%B3%A8%EB%9D%BC-%EB%B3%B4%EA%B8%B0">2-3. 직접 골라 보기</a>의 제약이라면 답은 해결방안 2다. 결정 기록으로 남긴다면 이 정도면 된다.</p>
 <ul>
 <li><strong>상황</strong>: 외부 결제의 타임아웃과 서버 중단 때문에 결과를 모르는 주문이 생긴다.</li>
 <li><strong>선택</strong>: 모르면 상태를 유지하고, PG에 확인한 뒤에만 확정하거나 취소한다.</li>
@@ -210,6 +205,6 @@
   </div>
 </footer>
 
-<script src="/js/workbench.min.bcc8c1ae1481b92f3aae59196a01e0784d5216db39c8b1774588a64303c4a70a.js" integrity="sha256-vMjBrhSBuS86rlkZagHgeE1SFts5yLF3RYimQwPEpwo=" data-index="/index.json" defer></script>
+<script src="/js/workbench.min.0df2f30a41fc3e651bb7dcb17ff1bcda0619321cc701aa8cb76c1017541bc617.js" integrity="sha256-DfLzCkH8PmUbt9yxf/G82gYZMhzHAaqMt2wQF1Qbxhc=" data-index="/index.json" defer></script>
 </body>
 </html>
