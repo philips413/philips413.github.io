@@ -12,9 +12,51 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Mon, 28 Dec 2026 11:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Tue, 29 Dec 2026 17:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AWS</title>
+				<link>https://philips413.github.io/tags/aws/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/aws/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Azure</title>
+				<link>https://philips413.github.io/tags/azure/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/azure/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>DB</title>
+				<link>https://philips413.github.io/tags/db/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/db/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>MariaDB</title>
+				<link>https://philips413.github.io/tags/mariadb/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/mariadb/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>MySQL</title>
+				<link>https://philips413.github.io/tags/mysql/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/mysql/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>개발</title>
+				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
+				<pubDate>Tue, 29 Dec 2026 17:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Go</title>
 				<link>https://philips413.github.io/tags/go/</link>
@@ -44,24 +86,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>개발</title>
-				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>동시성</title>
 				<link>https://philips413.github.io/tags/%EB%8F%99%EC%8B%9C%EC%84%B1/</link>
 				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/%EB%8F%99%EC%8B%9C%EC%84%B1/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>AWS</title>
-				<link>https://philips413.github.io/tags/aws/</link>
-				<pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/aws/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -128,10 +156,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>DB</title>
-				<link>https://philips413.github.io/tags/db/</link>
+				<title>DBMS</title>
+				<link>https://philips413.github.io/tags/dbms/</link>
 				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/db/</guid>
+				<guid>https://philips413.github.io/tags/dbms/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -142,10 +170,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>NoSQL</title>
-				<link>https://philips413.github.io/tags/nosql/</link>
+				<title>Oracle</title>
+				<link>https://philips413.github.io/tags/oracle/</link>
 				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/nosql/</guid>
+				<guid>https://philips413.github.io/tags/oracle/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -156,10 +184,24 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Valkey</title>
-				<link>https://philips413.github.io/tags/valkey/</link>
+				<title>Redis</title>
+				<link>https://philips413.github.io/tags/redis/</link>
 				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/valkey/</guid>
+				<guid>https://philips413.github.io/tags/redis/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SQL Server</title>
+				<link>https://philips413.github.io/tags/sql-server/</link>
+				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/sql-server/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SQLite</title>
+				<link>https://philips413.github.io/tags/sqlite/</link>
+				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/sqlite/</guid>
 				<description></description>
 			</item>
 			<item>

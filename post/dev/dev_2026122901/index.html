@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까? · 슬기로운 .dev생활</title>
+<meta name="description" content="MySQL과 MariaDB는 창시자의 두 딸 이름에서 왔다. 돌고래와 바다사자 로고의 유래, 10억 달러에 팔린 회사를 떠난 창시자, Oracle의 인수, 그리고 클라우드가 MySQL부터 시작한 과정을 당사자의 글과 공식 문서로 따라갔다.">
+<link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026122901/">
+
+<meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026122901/">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까?">
+	<meta property="og:description" content="MySQL과 MariaDB는 창시자의 두 딸 이름에서 왔다. 돌고래와 바다사자 로고의 유래, 10억 달러에 팔린 회사를 떠난 창시자, Oracle의 인수, 그리고 클라우드가 MySQL부터 시작한 과정을 당사자의 글과 공식 문서로 따라갔다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-29T17:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-29T17:00:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="DB">
+		<meta property="article:tag" content="MySQL">
+		<meta property="article:tag" content="MariaDB">
+		<meta property="article:tag" content="AWS">
+		<meta property="article:tag" content="Azure">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122501/">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="/css/workbench.min.6520965cfadb9c18c988cb61fa53f05aae6faa12e943b2cb1010963444301d04.css" integrity="sha256-ZSCWXPrbnBjJiMth&#43;lPwWq5vqhLpQ7LLEBCWNEQwHQQ=">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">슬기로운 <code>.dev</code>생활</a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="/post/" aria-current="page">글</a>
+      <a href="/categories/%EB%8F%85%EC%84%9C/">독서</a>
+      <a href="/about/">소개</a>
+    </nav>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="글 검색" autocomplete="off" aria-controls="results">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="results" id="results" role="region" aria-live="polite" hidden></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="다크 모드 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow"><article class="article">
+  <a class="back" href="/post/">← 모든 글</a>
+  <h1>두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까?</h1>
+  <p class="a-meta">
+    <time datetime="2026-12-29">2026.12.29</time>
+    <span>약 7분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/db/">DB</a><a href="/series/database/">시리즈 · Database</a>
+  </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>2/2</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026122501/">DBMS는 왜 생겼을까? 가장 많이 쓰는 DB 7개의 탄생 이야기</a></li>
+      <li><b aria-current="page">두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까?</b></li>
+    </ol>
+  </details>
+  
+  <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-mysql의-my는-딸의-이름이다">1. MySQL의 My는 딸의 이름이다</a>
+      <ul>
+        <li><a href="#1-1-다른-db에-연결하려다-직접-만들었다">1-1. 다른 DB에 연결하려다 직접 만들었다</a></li>
+        <li><a href="#1-2-돌고래의-이름은-사용자가-지었다">1-2. 돌고래의 이름은 사용자가 지었다</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-10억-달러에-팔린-회사를-창시자가-떠났다">2. 10억 달러에 팔린 회사를 창시자가 떠났다</a>
+      <ul>
+        <li><a href="#2-1-매출을-걸고-gpl을-택했다">2-1. 매출을 걸고 GPL을 택했다</a></li>
+        <li><a href="#2-2-oracle이-오기-두-달-전에-떠났다">2-2. Oracle이 오기 두 달 전에 떠났다</a></li>
+        <li><a href="#2-3-인터넷을-자유롭게-지켜-달라">2-3. &ldquo;인터넷을 자유롭게 지켜 달라&rdquo;</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-둘째-딸의-이름과-바다사자">3. 둘째 딸의 이름과 바다사자</a></li>
+    <li><a href="#4-클라우드는-왜-mysql부터-시작했을까">4. 클라우드는 왜 MySQL부터 시작했을까</a>
+      <ul>
+        <li><a href="#4-1-aws-같은-달에-나온-rds와-mariadb">4-1. AWS: 같은 달에 나온 RDS와 MariaDB</a></li>
+        <li><a href="#4-2-azure-늦게-시작하고-먼저-정리했다">4-2. Azure: 늦게 시작하고, 먼저 정리했다</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-같은-아버지-이제는-다른-제품">5. 같은 아버지, 이제는 다른 제품</a></li>
+    <li><a href="#6-결론">6. 결론</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav></nav>
+  
+  <div class="prose">
+    <h2 id="1-mysql의-my는-딸의-이름이다">1. MySQL의 My는 딸의 이름이다</h2>
+<p>MySQL의 My를 &ldquo;나의&quot;라는 뜻으로 읽기 쉽다. 사실은 사람 이름이다. <a href="https://dev.mysql.com/doc/refman/9.7/en/history.html">MySQL 공식 문서</a>는 공동 창시자 Michael &ldquo;Monty&rdquo; Widenius의 딸 <strong>My</strong>의 이름을 땄다고 설명한다. 나중에 나온 MariaDB도 <a href="https://mariadb.com/docs/general-resources/community/community/faq/general-questions/why-is-the-software-called-mariadb">둘째 딸 <strong>Maria</strong></a>의 이름이다.</p>
+<p>아버지 한 명이 두 딸의 이름을 붙인 두 데이터베이스가 지금은 서로 다른 제품으로 경쟁한다. 어쩌다 이렇게 됐을까?</p>
+<h3 id="1-1-다른-db에-연결하려다-직접-만들었다">1-1. 다른 DB에 연결하려다 직접 만들었다</h3>
+<p>이야기는 1980년대 초에 시작된다. Monty는 <a href="https://mariadb.org/wp-content/uploads/2019/11/MySQL-MariaDB-story.pdf">UNIREG</a>라는 데이터 관리 프로그램을 만들었다. 처음에는 BASIC으로 작성했고, 나중에 C로 다시 썼다. 이때는 SQL이 없었다.</p>
+<p>1994년 그가 일하던 스웨덴 회사 TcX가 웹 애플리케이션을 만들기 시작했는데, UNIREG는 <a href="https://cybercultural.com/p/1995-mysql-lamp-stack/">웹에 맞지 않았다</a>. Monty는 당시 가벼운 SQL 데이터베이스로 쓰이던 <code>mSQL</code>을 UNIREG의 저장 계층에 연결하려고 개발자 David Hughes에게 연락했다. 그런데 Hughes는 이미 자체 인덱스를 넣은 다음 버전을 만들고 있었다.</p>
+<p>연결할 수 없으니 SQL 계층을 직접 만들었다. 공식 문서도 mSQL이 충분히 빠르거나 유연하지 않아서 새 SQL 인터페이스를 만들었다고 적는다. 대신 API는 mSQL과 거의 같게 했다. mSQL용으로 만든 외부 프로그램을 쉽게 이식하게 하려는 것이었다. 그렇게 1995년 MySQL의 첫 버전이 나왔다.</p>
+<h3 id="1-2-돌고래의-이름은-사용자가-지었다">1-2. 돌고래의 이름은 사용자가 지었다</h3>
+<p>처음부터 돌고래가 있었던 것은 아니다. 초기 로고는 빨간색과 검은색 글자였고, 돌고래는 <a href="https://blogs.oracle.com/mysql/post/mysql-retrospective-the-logo">2001년 7월</a> 웹사이트에 처음 등장했다. 돌고래를 제안한 사람은 Erik Granström이다. Oracle의 MySQL 블로그는 돌고래가 회사의 생존과 오픈 소스 기여라는 가치를 상징하고, 뛰어오르는 모습은 지능과 팀워크를 나타낸다고 설명한다.</p>
+<p>돌고래에게는 <code>Sakila</code>라는 이름도 있다. <a href="https://blogs.oracle.com/mysql/post/mysql-retrospective-the-early-years">2002년</a> 이름 공모전에서 뽑혔고, 제안한 사람은 아프리카 에스와티니의 오픈 소스 개발자 Ambrose Twebaze다. 그의 설명에 따르면 Sakila는 에스와티니의 언어인 시스와티어에 뿌리를 둔 여성 이름이다. MySQL을 배울 때 한 번쯤 만나는 예제 데이터베이스 <code>sakila</code>가 바로 이 이름이다.</p>
+<h2 id="2-10억-달러에-팔린-회사를-창시자가-떠났다">2. 10억 달러에 팔린 회사를 창시자가 떠났다</h2>
+<p><img src="/images/2026/myma-01-timeline.png" alt="MySQL과 MariaDB의 분리 과정" width="1500" height="1875" loading="lazy" decoding="async"><br>
+<small><em>그림 1. MySQL과 MariaDB의 주요 사건. 분리의 시작점은 2009년 2월이고, Oracle의 Sun 인수 발표는 두 달 뒤다.</em></small></p>
+<h3 id="2-1-매출을-걸고-gpl을-택했다">2-1. 매출을 걸고 GPL을 택했다</h3>
+<p>초기 MySQL은 소스가 공개돼 있어도 라이선스에 제약이 있었다. 이 점에 불만이 이어지자 회사는 2000년에 라이선스를 <a href="https://blogs.oracle.com/mysql/post/mysql-retrospective-the-early-years">GPL로 바꿨다</a>. 누구나 소스 코드를 수정하고 같은 라이선스로 재배포할 수 있게 한 것이다.</p>
+<p>대가는 컸다. Monty는 <a href="https://techradar.com/news/software/how-the-co-creator-of-mysql-came-to-love-databases-1130829/2">2013년 인터뷰</a>에서 수입이 절반 아래로 떨어졌고, 사용자가 늘면서 두 달 만에 회복했다고 말했다. <a href="https://dri.es/the-history-of-mysql-ab">80%가 줄었고 회복에 1년이 걸렸다</a>는 기록도 있다. 숫자는 달라도 위험한 결정이었다는 점은 같다. 그리고 이 결정이 9년 뒤 Monty 자신에게 돌아온다.</p>
+<h3 id="2-2-oracle이-오기-두-달-전에-떠났다">2-2. Oracle이 오기 두 달 전에 떠났다</h3>
+<p>2008년 Sun Microsystems가 MySQL의 개발사 MySQL AB를 <a href="https://www.zawya.com/en/press-release/sun-microsystems-announces-agreement-to-acquire-mysql-developer-of-the-worlds-most-popular-open-source-u9dc6dv4">약 10억 달러에 인수</a>했다. 창업 이야기라면 여기서 끝나도 될 장면이다. 그런데 Monty는 2009년 2월 5일 <a href="http://monty-says.blogspot.com/2009/02/time-to-move-on.html">블로그</a>에 Sun을 떠났다고 썼다.</p>
+<blockquote>
+<p>The main reason for leaving was that I am not satisfied with the way the MySQL server has been developed.
+(떠나는 주된 이유는 MySQL 서버가 개발되어 온 방식에 만족하지 못해서다.)</p>
+</blockquote>
+<p>그는 5.1 버전이 준비되지 않은 채 출시됐다고 봤고, 외부 개발자가 참여하는 개방형 개발을 원했다. 새 회사 Monty Program Ab는 직원 10–30명 규모의 가족 같은 회사로 만들겠다고 적었다.</p>
+<p>&ldquo;Oracle이 MySQL을 인수해서 MariaDB가 나왔다&quot;는 설명을 자주 보지만 순서가 다르다. <a href="https://lwn.net/Articles/329626/">LWN의 당시 기사</a>에 따르면 MariaDB는 그의 퇴사와 함께 2009년 2월에 시작됐다. <strong>Oracle의 Sun 인수 발표는 그 두 달 뒤다.</strong></p>
+<h3 id="2-3-인터넷을-자유롭게-지켜-달라">2-3. &ldquo;인터넷을 자유롭게 지켜 달라&rdquo;</h3>
+<p>2009년 4월 20일 Oracle이 <a href="https://techcrunch.com/2009/04/20/oracle-to-buy-sun-hold-on-to-your-hats">Sun 인수를 발표</a>했다. 세계 최대 상용 DB 업체가 MySQL까지 갖게 된다는 뜻이다. 같은 해 12월 Monty는 <a href="https://monty-says.blogspot.com/2009/12/help-keep-internet-free.html">서명 운동</a>을 시작했다. 목표는 유럽연합 집행위원회가 이 인수를 그대로 승인하지 않게 하는 것이었다. 일주일쯤 지나 <a href="https://www.theregister.com/2010/01/04/mysql_campaign_15000_signatures/">서명은 15,000명</a>을 넘었다.</p>
+<p>반대 의견도 있었다. 당시 Python 소프트웨어 재단 의장 Steve Holden은 이미 MySQL을 판 사람이 무슨 권리로 그 뒤의 일을 통제하려 하느냐고 물었다. 회사는 이미 팔았지만, Monty의 말로는 27년 동안 만들어 온 코드였다.</p>
+<p>집행위는 2010년 1월 21일 <a href="https://ius.uzh.ch/dam/jcr:ffffffff-85c4-2b55-0000-0000444e2468/Komm-Oracle-SunMicrosystems-PM.pdf">인수를 승인</a>했다. 승인 근거 중 하나는 MySQL의 포크가 경쟁 압력이 될 수 있다는 것이었다. Monty가 이미 시작한 바로 그 일이다.</p>
+<p>상표와 저작권은 Oracle에 있었지만, GPL로 공개된 코드를 수정하고 재배포할 권리는 누구에게나 있었다. <strong>회사가 매출을 걸고 택한 GPL 덕분에, 회사를 떠난 창시자가 자기 코드로 다시 시작할 수 있었다.</strong></p>
+<h2 id="3-둘째-딸의-이름과-바다사자">3. 둘째 딸의 이름과 바다사자</h2>
+<p>이번에는 둘째 딸의 차례였다. 처음 Maria라는 이름을 받은 것은 데이터베이스가 아니라 Monty가 만들던 스토리지 엔진이다. 그런데 이 프로젝트가 MySQL 전체의 포크로 커지며 MariaDB가 됐고, 엔진과 서버의 이름이 겹쳤다. 엔진의 새 이름으로 Monty는 반려견의 이름 Lucy를 제안했지만 반응이 좋지 않았다. 결국 <a href="https://mariadb.com/docs/server/server-usage/storage-engines/aria/the-aria-name">공모전</a>을 거쳐 2010년 <code>Aria</code>가 됐다. Maria에서 M을 뺀 이름이다.</p>
+<p>로고의 동물은 물개가 아니라 <strong>바다사자</strong>다. <a href="https://mariadb.org/sea-lion/">MariaDB 재단의 글</a>에 따르면 Monty는 큰딸 My와 갈라파고스에서 스노클링을 하다가 크고 빠른 갈색 동물과 마주쳤다. 팔을 뻗으면 닿을 거리에 갑자기 나타나 두 사람을 놀리듯 웃는 것 같았다고 한다. 로고를 골라야 했을 때 떠오른 것이 그 바다사자였다. 바다 동물을 좋아하고, 오픈 소스 프로젝트가 동물을 상징으로 쓰는 전통을 잇고 싶었다는 이유도 있다. 초기에는 직원들도 물개와 헷갈렸다.</p>
+<p>두 로고는 이렇게 이어진다. MySQL의 돌고래 다음에 MariaDB의 바다사자가 왔고, 바다사자를 함께 만난 사람은 첫 번째 DB에 이름을 준 My였다.</p>
+<p>2012년에는 MariaDB 재단이 세워졌다. 재단은 MariaDB 서버가 특정 기업과 무관하게 <a href="https://mariadb.org/about/">GPLv2로 유지된다</a>고 명시한다. 서명 운동 때의 우려와 달리 MySQL 개발도 중단되지 않았다. 2026년 4월에도 새 LTS 버전인 <a href="https://blogs.oracle.com/mysql/mysql-9-7-lts-is-here-upgrade-and-modernize-on-a-stronger-community-edition">MySQL 9.7</a>이 나왔다.</p>
+<h2 id="4-클라우드는-왜-mysql부터-시작했을까">4. 클라우드는 왜 MySQL부터 시작했을까</h2>
+<p><img src="/images/2026/myma-02-cloud.png" alt="AWS와 Azure의 MySQL, MariaDB 관리형 서비스" width="1500" height="850" loading="lazy" decoding="async"><br>
+<small><em>그림 2. AWS와 Azure의 관리형 서비스 제공 기간. Azure는 정식 출시(GA) 기준이다. 2026년 12월 29일 확인.</em></small></p>
+<h3 id="4-1-aws-같은-달에-나온-rds와-mariadb">4-1. AWS: 같은 달에 나온 RDS와 MariaDB</h3>
+<p>MySQL의 운명을 두고 다투던 2009년 10월, AWS가 <a href="https://aws.amazon.com/blogs/aws/introducing-rds-the-amazon-relational-database-service">Amazon RDS를 베타로 공개</a>했다. 제공한 엔진은 MySQL 5.1 하나였다.</p>
+<p>이름이 비슷해 헷갈리기 쉬운데, MySQL은 클라우드에 들어가며 RDB가 된 것이 아니라 처음부터 관계형 DB(RDB)였다. RDS는 그런 DB의 설치, 패치, 백업, 장애 조치를 AWS가 대신하는 <code>관리형 서비스(managed service)</code>의 이름이다. AWS CTO Werner Vogels는 <a href="https://www.allthingsdistributed.com/2009/10/amazon_relational_database_service.html">출시 글</a>에서 많은 고객이 이미 AWS에서 관계형 DB를 운영하며 관리에 상당한 시간을 쓰고 있었다고 설명했다.</p>
+<p>그런데 <strong>왜 하필 MySQL이었는지는 두 글 어디에도 없다.</strong> 확인한 사실로 추정하면 이유는 세 가지다.</p>
+<ul>
+<li><strong>사용자 기반</strong>: MySQL은 당시 웹 서비스의 표준 구성이던 <code>LAMP</code>(Linux, Apache, MySQL, PHP/Perl)의 M이었다. AWS의 초기 고객층과 겹친다.</li>
+<li><strong>이관 비용</strong>: Vogels는 MySQL용 라이브러리와 도구를 수정 없이 쓸 수 있다는 점을 강조했다.</li>
+<li><strong>라이선스</strong>: GPLv2의 소스 공개 의무는 프로그램을 배포할 때 생기고, 서버에서 실행해 기능만 제공하는 것은 <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0-faq">배포로 보지 않는다</a>. 여기서도 2000년의 GPL이 등장한다.</li>
+</ul>
+<p>MariaDB는 후보가 되기 어려웠다. <a href="https://mariadb.com/resources/blog/celebrating-15-years-of-mariadb-server.md">첫 릴리스</a>가 같은 달 29일, RDS 공개와 며칠 차이로 나왔기 때문이다. <a href="https://aws.amazon.com/blogs/aws/amazon-rds-update-mariadb-is-now-available">RDS for MariaDB</a>는 6년 뒤인 2015년 10월에 추가됐다.</p>
+<h3 id="4-2-azure-늦게-시작하고-먼저-정리했다">4-2. Azure: 늦게 시작하고, 먼저 정리했다</h3>
+<p>Microsoft에는 자사 제품인 SQL Server가 있다. 2012년 Azure에서 웹사이트용 MySQL을 선택하면 <a href="https://www.itwriting.com/blog/5954-mysql-on-windows-azure-is-expensive-and-provided-by-a-third-party-spoils-web-site-offer.html">외부 업체 ClearDB의 서비스</a>로 연결됐다. Microsoft는 2017년 <a href="https://azure.microsoft.com/blog/azure-database-for-mysql-public-preview">프리뷰 발표</a>에서 고객들이 오래전부터 외부 업체나 VM 직접 설치로는 부족하다고 말해 왔다고 밝혔다. 자체 서비스인 Azure Database for MySQL은 2018년 3월 <a href="https://azure.microsoft.com/blog/announcing-general-availability-of-azure-database-services-for-mysql-and-postgresql/">정식 출시</a>됐고, 같은 해 12월 <a href="https://azure.microsoft.com/en-gb/blog/announcing-the-general-availability-of-azure-database-for-mariadb/">MariaDB</a>도 추가됐다.</p>
+<p>그런데 Azure는 2025년 9월 19일 MariaDB 서비스를 종료했다. <a href="https://techcommunity.microsoft.com/blog/adformysql/azure-database-for-mariadb-is-being-retired-on-19-september-2025/3935681">투자를 MySQL에 집중한다</a>며 <a href="https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb">MySQL Flexible Server로 이관</a>하도록 안내했다. AWS는 지금도 두 엔진을 모두 제공한다.</p>
+<p>관리형 서비스는 운영 부담을 줄이는 대신 <strong>서비스의 수명을 제공 업체가 결정한다</strong>. Azure에서 MariaDB를 쓰던 팀은 엔진에 문제가 없어도 이관해야 했다.</p>
+<h2 id="5-같은-아버지-이제는-다른-제품">5. 같은 아버지, 이제는 다른 제품</h2>
+<p>처음의 MariaDB는 MySQL을 그대로 대체하는 <code>drop-in replacement</code>였다. <a href="https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility">5.5까지가 그렇다</a>. 2014년에 정식 출시된 10.0부터는 MySQL 코드를 병합하지 않는다.</p>
+<p>그 뒤로 얼마나 멀어졌는지 MySQL 9.7.4와 MariaDB 12.3.4를 Docker로 기동해 확인했다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>항목</th>
+					<th>MySQL 9.7.4</th>
+					<th>MariaDB 12.3.4</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>JSON</code> 컬럼의 실제 타입</td>
+					<td><code>json</code></td>
+					<td><code>longtext</code> + <code>json_valid</code> CHECK</td>
+			</tr>
+			<tr>
+					<td><code>INSERT ... RETURNING</code>, <code>CREATE SEQUENCE</code></td>
+					<td>문법 에러</td>
+					<td>지원</td>
+			</tr>
+			<tr>
+					<td><code>detail-&gt;&gt;'$.item'</code></td>
+					<td>지원</td>
+					<td>문법 에러</td>
+			</tr>
+			<tr>
+					<td>기본 콜레이션(문자열 비교·정렬 규칙)</td>
+					<td><code>utf8mb4_0900_ai_ci</code></td>
+					<td><code>utf8mb4_uca1400_ai_ci</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>주문 테이블 하나를 덤프해 서로 복원하자 <strong>기본 옵션으로는 양방향 모두 실패했다.</strong></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl"># MySQL 9.7 → MariaDB 12.3
+</span></span><span class="line"><span class="cl">ERROR 1193 (HY000) at line 24: Unknown system variable &#39;GTID_PURGED&#39;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"># MariaDB 12.3 → MySQL 9.7
+</span></span><span class="line"><span class="cl">ERROR 1273 (HY000) at line 23: Unknown collation: &#39;utf8mb4_uca1400_ai_ci&#39;
+</span></span></code></pre></div><p>첫 번째는 덤프할 때 <code>--set-gtid-purged=OFF</code>를 지정하자 복원됐다. 두 번째는 덤프 파일의 콜레이션을 <code>utf8mb4_0900_ai_ci</code>로 바꾸고 MariaDB 전용 주석 한 줄을 제거하자 복원됐다. 테이블 하나, 행 하나로 확인한 결과라 실제 이관 난이도를 대표하지는 않는다.</p>
+<p>내 기준은 이렇다. AWS와 Azure 양쪽에서 관리형 서비스로 운영할 가능성이 있다면 MySQL을 선택한다. MariaDB 전용 기능이 필요하거나 특정 기업에 종속되지 않는 라이선스 정책이 중요하면 MariaDB를 선택하고, 대신 관리형 서비스의 선택지가 적다는 점을 감수한다.</p>
+<h2 id="6-결론">6. 결론</h2>
+<p>MariaDB는 Oracle 때문에 태어난 것이 아니다. 만든 사람이 자기가 만든 제품의 개발 방식에 만족하지 못해 떠난 것이 출발점이고, Oracle의 인수는 분리의 명분을 키웠다. 다시 시작할 수 있게 한 것은 회사가 위험을 감수하고 택한 GPL이었다. 클라우드가 MySQL부터 시작한 데에도 같은 GPL이 영향을 줬다고 추정한다.</p>
+<p>터미널에 <code>mysql</code>이나 <code>mariadb</code>를 입력할 때, 이제 두 딸의 이름과 돌고래, 바다사자가 먼저 떠오를 것 같다.</p>
+<h2 id="reference">Reference</h2>
+<p>2026년 12월 29일에 확인했다. 두 로고는 상표 사용 조건 때문에 이미지로 싣지 않았다. 모양은 <a href="https://www.mysql.com/">MySQL</a>과 <a href="https://mariadb.org/">MariaDB 재단</a> 사이트에서 볼 수 있다.</p>
+<ul>
+<li>이름과 로고: <a href="https://dev.mysql.com/doc/refman/9.7/en/history.html">https://dev.mysql.com/doc/refman/9.7/en/history.html</a> , <a href="https://blogs.oracle.com/mysql/post/mysql-retrospective-the-logo">https://blogs.oracle.com/mysql/post/mysql-retrospective-the-logo</a> , <a href="https://mariadb.org/sea-lion/">https://mariadb.org/sea-lion/</a> , <a href="https://mariadb.com/docs/server/server-usage/storage-engines/aria/the-aria-name">https://mariadb.com/docs/server/server-usage/storage-engines/aria/the-aria-name</a></li>
+<li>시작과 분리: <a href="https://mariadb.org/wp-content/uploads/2019/11/MySQL-MariaDB-story.pdf">https://mariadb.org/wp-content/uploads/2019/11/MySQL-MariaDB-story.pdf</a> , <a href="https://cybercultural.com/p/1995-mysql-lamp-stack/">https://cybercultural.com/p/1995-mysql-lamp-stack/</a> , <a href="http://monty-says.blogspot.com/2009/02/time-to-move-on.html">http://monty-says.blogspot.com/2009/02/time-to-move-on.html</a> , <a href="https://monty-says.blogspot.com/2009/12/help-keep-internet-free.html">https://monty-says.blogspot.com/2009/12/help-keep-internet-free.html</a> , <a href="https://lwn.net/Articles/329626/">https://lwn.net/Articles/329626/</a></li>
+<li>AWS: <a href="https://aws.amazon.com/blogs/aws/introducing-rds-the-amazon-relational-database-service">https://aws.amazon.com/blogs/aws/introducing-rds-the-amazon-relational-database-service</a> , <a href="https://www.allthingsdistributed.com/2009/10/amazon_relational_database_service.html">https://www.allthingsdistributed.com/2009/10/amazon_relational_database_service.html</a></li>
+<li>Azure: <a href="https://azure.microsoft.com/blog/azure-database-for-mysql-public-preview">https://azure.microsoft.com/blog/azure-database-for-mysql-public-preview</a> , <a href="https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb">https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb</a></li>
+<li>호환성: <a href="https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility">https://mariadb.com/docs/release-notes/community-server/about/compatibility-and-differences/mariadb-vs-mysql-compatibility</a></li>
+<li>상표: <a href="https://mysql.com/about/legal/trademark.html">https://mysql.com/about/legal/trademark.html</a> , <a href="https://mariadb.com/trademarks/">https://mariadb.com/trademarks/</a></li>
+</ul>
+
+  </div>
+  <div class="a-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/db/">#DB</a><a href="/tags/mysql/">#MySQL</a><a href="/tags/mariadb/">#MariaDB</a><a href="/tags/aws/">#AWS</a><a href="/tags/azure/">#Azure</a></div>
+  
+  
+  <nav class="a-nav" aria-label="이전·다음 글">
+    <a class="prev" href="/post/dev/dev_2026122802/"><small>← 이전 글</small>가상 스레드는 왜 생겼을까? Go, Python, Java의 동시성 모델 비교</a>
+    
+  </nav>
+  
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2024–2026 Philips413</span>
+    <span>Hugo로 만들고 GitHub Pages로 배포 · <a href="/index.xml">RSS</a></span>
+  </div>
+</footer>
+
+<script src="/js/workbench.min.0df2f30a41fc3e651bb7dcb17ff1bcda0619321cc701aa8cb76c1017541bc617.js" integrity="sha256-DfLzCkH8PmUbt9yxf/G82gYZMhzHAaqMt2wQF1Qbxhc=" data-index="/index.json" defer></script>
+</body>
+</html>
