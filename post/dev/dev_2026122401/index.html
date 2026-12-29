@@ -69,7 +69,7 @@
   <h1>온프레미스 → AWS EKS 이관: 1단계 모놀리식에서 첫 서비스 분리하기</h1>
   <p class="a-meta">
     <time datetime="2026-12-24">2026.12.24</time>
-    <span>약 6분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/%EC%98%A8%ED%94%84%EB%A0%88%EB%AF%B8%EC%8A%A4--aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · 온프레미스 → AWS EKS 이관</a>
+    <span>약 5분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/aws/">AWS</a><a href="/series/%EC%98%A8%ED%94%84%EB%A0%88%EB%AF%B8%EC%8A%A4--aws-eks-%EC%9D%B4%EA%B4%80/">시리즈 · 온프레미스 → AWS EKS 이관</a>
   </p>
   <details class="series">
     <summary>시리즈의 다른 글 <span>4/7</span></summary>
@@ -86,7 +86,6 @@
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
-    <li><a href="#0-배경">0. 배경</a></li>
     <li><a href="#1-출발점">1. 출발점</a></li>
     <li><a href="#2-t1-모듈-경계를-선언하고-검사한다">2. T1 모듈 경계를 선언하고 검사한다</a>
       <ul>
@@ -104,11 +103,8 @@
 </nav></nav>
   
   <div class="prose">
-    <h2 id="0-배경">0. 배경</h2>
-<p>지난 글의 작업 계획에서 T1–T4를 catalog로 해 본다. 모듈 경계를 선언하고 검사하고(T1), 다른 모듈은 Api로 호출하게 바꾸고(T2), 전용 DB 계정을 만들고(T3), catalog 서비스를 기동한다(T4). 트래픽을 전환하는 T5–T7은 다음 글에서 한다.</p>
-<p>예시 시스템의 <code>order-api</code>를 재현한 테스트 코드로 실습했다. Java 21, Spring Boot 4.2, Maven, Spring Data JPA, 경계 검사는 Spring Modulith 2.2, DB는 MySQL 8.0이다. 실제 회사 코드가 아니며, 글의 출력은 이 테스트의 실제 결과다. 코드는 줄여서 옮겼다.</p>
-<h2 id="1-출발점">1. 출발점</h2>
-<p><code>order-api</code>는 패키지 다섯 개짜리 Spring Boot 애플리케이션이다.</p>
+    <h2 id="1-출발점">1. 출발점</h2>
+<p><code>order-api</code>는 패키지 다섯 개짜리 Spring Boot 애플리케이션이다. 실제 회사 코드가 아니라 예시 시스템을 재현한 테스트 코드이고(Java 21, Spring Boot 4.2, Spring Modulith 2.2, MySQL 8.0), 글의 출력은 이 코드를 실행한 결과다.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">com/example/orderapi
 </span></span><span class="line"><span class="cl">├── OrderApiApplication.java
 </span></span><span class="line"><span class="cl">├── catalog   Product, ProductRepository, CatalogService, CatalogController

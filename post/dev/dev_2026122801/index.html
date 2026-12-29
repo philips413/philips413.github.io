@@ -86,7 +86,6 @@
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
-    <li><a href="#0-배경">0. 배경</a></li>
     <li><a href="#target">1. 이번 단계에서 만드는 것</a></li>
     <li><a href="#cidr">2. A CIDR 대역 설계 (직접 실행)</a></li>
     <li><a href="#vpn">3. B 사내망 연결 (문서 확인)</a></li>
@@ -104,10 +103,7 @@
 </nav></nav>
   
   <div class="prose">
-    <h2 id="0-배경">0. 배경</h2>
-<p><a href="/post/dev/dev_2026122403/">3단계 현재 시스템 파악하기(인벤토리)</a>는 <code>확인 필요</code>가 VPC CIDR 대역이나 노드 방식을 바꿀 만한 것이 아닐 때 끝난다고 했다. 이번 글은 그 두 가지를 정하고, 분리한 서비스들을 배포할 AWS 인프라를 설계한다.</p>
-<p>먼저 밝혀 둘 것이 있다. 나는 이 글을 쓰면서 AWS 계정에서 아무것도 만들지 않았다. CIDR 대역 계산과 클러스터 설정 파일 검사는 직접 실행한 결과이고, VPN과 접근 권한은 공식 문서로만 확인했다. 어느 쪽인지는 절마다 적었다.</p>
-<h2 id="target">1. 이번 단계에서 만드는 것</h2>
+    <h2 id="target">1. 이번 단계에서 만드는 것</h2>
 <p><img src="/images/2026/eks-06-target.png" alt="4단계에서 만드는 대상 환경" width="1500" height="1230" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 4단계가 끝났을 때의 아키텍처(예시 설계). 서비스는 아직 하나도 배포되지 않았고, 사내망의 정산 서버와 db01은 VPN 너머에 그대로 있다.</em></small></p>
 <p><img src="/images/2026/eks-06-tasks.png" alt="4단계 작업" width="1500" height="780" loading="lazy" decoding="async"><br>

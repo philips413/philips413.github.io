@@ -34,7 +34,7 @@
 				<link>https://philips413.github.io/post/dev/dev_2026121501/</link>
 				<pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/post/dev/dev_2026121501/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;요즘 무중단 배포 이야기를 자주 접하다가 예전 일이 하나 떠올랐다. 서버가 메모리 누수로 다운돼서 3일 동안 야근과 철야를 했던 기억이다.&lt;/p&gt;&#xA;&lt;p&gt;그러다 이런 생각이 들었다. 서버가 다운돼도 무중단으로 새 인스턴스를 띄우면, 사용자에게 장애 안내 메시지를 띄울 일도 없지 않을까? 그렇다면 JVM 튜닝이나 메모리 누수 추적은 예전만큼 중요하지 않은 게 아닐까?&lt;/p&gt;&#xA;&lt;p&gt;이 글은 그 질문을 내 경험에 대어 보며 따라간 기록이다. 직접 실험한 글이 아니라 생각을 정리한 글이고, 사실 관계는 공식 문서로 확인했다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;1-그때의-장애&#34;&gt;1. 그때의 장애&lt;/h2&gt;&#xA;&lt;p&gt;나는 주로 온프레미스 환경에서 개발해 왔다. 그중 한 곳은 배포 한 번에 30분이 걸렸다. 배포가 두려웠고, 메모리 사용량이 계속 늘어나는 게 정말 무서웠다.&lt;/p&gt;&#xA;&lt;p&gt;서버는 배포 후 한 달쯤에 걸쳐 응답이 점점 느려지다가 결국 &lt;code&gt;OutOfMemoryError&lt;/code&gt;로 다운됐다. 모든 서비스에 접속할 수 없게 됐다. 소스는 레거시라 누수 지점을 특정하기도 어려웠고, 물어볼 숙련된 개발자도 없었다. 여러 사이트를 참고해 가며 힙 덤프와 로그를 분석했고, 거기서 힌트를 얻어 3일 만에 해소했다.&lt;/p&gt;&#xA;&lt;p&gt;이 증상은 느린 메모리 누수(slow leak)의 전형적인 모습이다. &lt;a href=&#34;https://docs.oracle.com/javase/9/troubleshoot/troubleshoot-memory-leaks.htm&#34;&gt;Oracle 문제 해결 가이드&lt;/a&gt;도 오래 돌수록 GC가 잦아져 느려지다가 결국 OOM이 나는 것을 느린 누수의 증상으로 든다.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Java 트러블슈팅 #4: DB Lock</title>

@@ -20,7 +20,7 @@
 				<link>https://philips413.github.io/post/dev/dev_2026122802/</link>
 				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/post/dev/dev_2026122802/</guid>
-				<description>&lt;h2 id=&#34;0-배경&#34;&gt;0. 배경&lt;/h2&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://philips413.github.io/post/dev/dev_2026121001/&#34;&gt;Java 트러블슈팅 #2: 외부API 지연영향&lt;/a&gt;에서는 가상 스레드를 적용해, 외부 API 지연이 톰캣 스레드 고갈로 이어져 다른 요청까지 지연되는 장애 전파를 막았다. 그런데 스레드 고갈이 자바만의 문제일 리는 없다. 다른 언어는 어떻게 해결했을까?&lt;/p&gt;&#xA;&lt;p&gt;찾아보니 문제는 같은데 동시성 모델이 달랐다. 경량 스레드를 처음부터 내장한 언어도, 도입했다가 제거한 언어도 있다. 설계 근거는 가능한 한 공식 문서에서 찾아 본문에 링크했고, 토론에 올라온 글은 &lt;strong&gt;개인 의견&lt;/strong&gt;이라고 따로 적었다. 언어별 상태는 2026년 12월 28일 기준이다.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;1-공통-문제-블로킹-io가-os-스레드를-점유한다&#34;&gt;1. 공통 문제: 블로킹 I/O가 OS 스레드를 점유한다&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/vt-01-mount.png&#34; alt=&#34;블로킹 대기와 논블로킹 대기의 OS 스레드 점유 비교&#34; width=&#34;1500&#34; height=&#34;1075&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 요청 A, B, C의 스레드 점유 타임라인. 초록은 CPU를 쓰는 실행 구간이다.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;&#xA;&lt;p&gt;일반적인 웹 서버의 작업은 대부분 DB 쿼리나 외부 API 호출 같은 &lt;code&gt;I/O 바운드&lt;/code&gt; 작업이다. 블로킹 I/O를 호출하면 응답이 올 때까지 OS 스레드가 블로킹되고, 그동안 다른 요청을 처리하지 못한다. 스레드를 늘리면 생성 비용, 스택 메모리, 컨텍스트 스위칭 비용이 함께 늘어난다.&lt;/p&gt;&#xA;&lt;p&gt;해결 방향은 어느 언어나 같다. I/O 대기 중에는 OS 스레드를 반납하고, &lt;strong&gt;적은 수의 OS 스레드에 많은 작업을 다중화(multiplexing)하는 것&lt;/strong&gt;이다.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

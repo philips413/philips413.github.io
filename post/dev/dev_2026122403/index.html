@@ -85,7 +85,6 @@
   
   <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
   <ul>
-    <li><a href="#0-배경">0. 배경</a></li>
     <li><a href="#1-인벤토리-항목과-양식">1. 인벤토리 항목과 양식</a></li>
     <li><a href="#2-서버-조사하기">2. 서버 조사하기</a>
       <ul>
@@ -110,12 +109,7 @@
 </nav></nav>
   
   <div class="prose">
-    <h2 id="0-배경">0. 배경</h2>
-<p>지난 두 글에서 모놀리식 <code>order-api</code>를 member, catalog, order 세 서비스로 분리했다. 서비스는 아직 물리 서버 위에서 실행되고, 이제 EKS로 이관할 차례다. 그 전에 할 일이 <code>인벤토리</code> 만들기다.</p>
-<p>인벤토리는 현재 시스템의 구성 요소와 의존성을 정리한 자산 목록이다. 어느 서버에서 어떤 프로세스가 실행되고, 그 프로세스가 무엇에 의존하고(DB, NAS, 정산 서버), 언제 무엇이 실행되는지(cron)를 빠짐없이 적는다. 목록에서 빠진 cron은 이관 대상에서도 빠져, 이관한 뒤에 &ldquo;정산 누가 돌려요?&ldquo;라는 장애 문의로 돌아온다.</p>
-<p>서비스 분리 전이 아니라 분리한 뒤에 하는 이유는 이관 단위가 서비스이기 때문이다. 분리하는 동안 포트, systemd 유닛, DB 계정이 서비스마다 바뀌었으니, 이관 직전의 상태를 서비스 단위로 적어야 4단계부터 쓸 수 있다. 서비스 분리에 필요했던 코드 수준의 의존성 분석(기능과 테이블의 관계, 모듈 간 호출 관계)은 1단계 글에서 이미 했다. 이번에는 인프라 수준, 서버와 DB를 본다.</p>
-<p>실제 회사 시스템을 조사한 기록은 아니다. 명령은 예시 시스템의 <code>web01</code>과 <code>db01</code>을 재현한 작은 테스트 환경(Ubuntu 24.04 서버, MySQL 8.0)에서 실행해 봤고, 글에 나오는 출력은 그 결과를 줄여 옮긴 것이다. 테스트 서버에는 2단계까지 마친 Spring Boot <code>order-api</code>(Java 21)를 <code>/opt/order-api</code>에 두고 기동했고, catalog-service는 기동하지 않았다. 그래서 출력에는 catalog와 member가 보이지 않지만, 분리한 뒤 남은 모놀리식이 그대로 order 서비스가 되므로 order를 조사하는 방법은 같다. DB 점검(2-6)의 출력은 같은 테스트 DB에 문제를 일부러 만들어 두고 따로 실행한 결과다. AWS 관련 내용은 2026년 12월에 공식 문서로 확인했다.</p>
-<h2 id="1-인벤토리-항목과-양식">1. 인벤토리 항목과 양식</h2>
+    <h2 id="1-인벤토리-항목과-양식">1. 인벤토리 항목과 양식</h2>
 <p><img src="/images/2026/eks-02-inventory.png" alt="인벤토리 항목과 이관 단계의 관계" width="1200" height="1460" loading="lazy" decoding="async"><br>
 <small><em>그림 1. 인벤토리에 적는 것과 그 내용이 쓰이는 이관 단계.</em></small></p>
 <p><strong>나중에 쓸 곳이 있는 것만</strong> 적는다. 양식은 서비스 하나에 파일 하나(<code>member.yaml</code>, <code>catalog.yaml</code>, <code>order.yaml</code>)로 두고 Git에 넣는다. 아래는 테스트 서버를 조사해서 채운 order의 예시다. <code>owner</code>부터 <code>rto</code>까지는 서버에서 알 수 없으니 담당자에게 물어야 하고, 여기서는 임의로 넣었다.</p>
@@ -159,7 +153,7 @@
 </span></span><span class="line"><span class="cl">systemctl cat order-api
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">LISTEN 0.0.0.0:80    users:((&#34;nginx&#34;,pid=2842,fd=5),...)
 </span></span><span class="line"><span class="cl">LISTEN 0.0.0.0:8080  users:((&#34;java&#34;,pid=4314,fd=19))
-</span></span></code></pre></div><p>포트마다 점유한 프로세스를 찾아 <code>이관 대상</code>, <code>AWS 서비스로 대체</code>, <code>폐기</code>로 분류한다. 위에서는 8080이 이관할 애플리케이션이고, 리버스 프록시의 80은 ALB로 대체할 수 있다. 테스트 서버에는 DB와 관리용 포트도 함께 열려 있어서, web01에 해당하는 줄만 남겼다. NAS를 NFS로 붙인 실제 서버라면 rpcbind(111) 같은 포트도 보일 텐데, 업로드를 S3로 이관하면 함께 필요 없어진다.</p>
+</span></span></code></pre></div><p>포트마다 점유한 프로세스를 찾아 <code>이관 대상</code>, <code>AWS 서비스로 대체</code>, <code>폐기</code>로 분류한다. 위에서는 8080이 이관할 애플리케이션이고, 리버스 프록시의 80은 ALB로 대체할 수 있다. 테스트 서버에는 DB와 관리용 포트도 함께 열려 있어서, web01에 해당하는 줄만 남겼다. 애플리케이션은 <code>order-api</code>만 기동해서, 이 글의 출력에는 catalog와 member가 나오지 않는다. 이 <code>order-api</code>가 서비스를 분리하고 남은 order 서비스에 해당한다. NAS를 NFS로 붙인 실제 서버라면 rpcbind(111) 같은 포트도 보일 텐데, 업로드를 S3로 이관하면 함께 필요 없어진다.</p>
 <p><code>systemctl cat</code>의 <code>User</code>, <code>EnvironmentFile</code>, <code>ExecStart</code>는 5단계(이미지)와 8단계(배포)에서 Dockerfile과 매니페스트를 작성할 때 그대로 입력값이 된다. systemd 유닛이 없는데 포트를 리스닝하는 프로세스가 있으면 누군가 수동으로 기동한 것이다. 그 누군가가 아직 회사에 있기를 바라며 기동 방법부터 알아낸다.</p>
 <h3 id="2-2-아웃바운드-연결">2-2. 아웃바운드 연결</h3>
 <p>여기서 누락한 의존성은 전환(cutover)한 다음에 장애로 나타난다. 현재 <code>ESTABLISHED</code> 상태인 TCP 연결은 이렇게 본다.</p>
