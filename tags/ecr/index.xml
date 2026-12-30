@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>ECR on 슬기로운 .dev생활</title>
+		<link>https://philips413.github.io/tags/ecr/</link>
+		<description>Recent content in ECR on 슬기로운 .dev생활</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+			<copyright>Philips413</copyright>
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://philips413.github.io/tags/ecr/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>온프레미스 → AWS EKS 이관: 5단계 컨테이너 이미지 만들기</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123002/</link>
+				<pubDate>Wed, 30 Dec 2026 12:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123002/</guid>
+				<description>&lt;h2 id=&#34;target&#34;&gt;1. 이번 단계에서 만드는 것&lt;/h2&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-07-flow.png&#34; alt=&#34;이미지가 만들어져 ECR에 저장되기까지&#34; width=&#34;1500&#34; height=&#34;710&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 1. 5단계의 범위. 커밋이 들어오면 테스트, 이미지 빌드, ECR 푸시까지 자동으로 진행된다. EKS가 이미지를 pull하는 부분은 8단계에서 다룬다.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://philips413.github.io/images/2026/eks-07-tasks.png&#34; alt=&#34;5단계 작업&#34; width=&#34;1500&#34; height=&#34;780&#34; loading=&#34;lazy&#34; decoding=&#34;async&#34;&gt;&lt;br&gt;&#xA;&lt;small&gt;&lt;em&gt;그림 2. 5단계의 작업 네 개와 완료 조건. 초록은 이 글에서 직접 실행한 것, 회색은 문서로만 확인한 것이다.&lt;/em&gt;&lt;/small&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://philips413.github.io/post/dev/dev_2026122801/&#34;&gt;4단계 대상 환경 구축하기&lt;/a&gt;에서 클러스터를 정의했지만, 아직 클러스터에 배포할 것이 없다. 지금 서비스는 물리 서버에서 systemd로 jar를 실행한다. EKS는 jar가 아니라 &lt;code&gt;컨테이너 이미지&lt;/code&gt;를 실행하므로, 서비스마다 이미지를 만들어 레지스트리에 올려 둬야 한다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

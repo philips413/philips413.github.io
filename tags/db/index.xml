@@ -12,9 +12,16 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Tue, 29 Dec 2026 17:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Wed, 30 Dec 2026 10:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/db/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>프로젝트 최악의 실수는 이름? 대학이 손 뗀 코드에서 1위가 된 PostgreSQL 이야기</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123001/</link>
+				<pubDate>Wed, 30 Dec 2026 10:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123001/</guid>
+				<description>&lt;h2 id=&#34;1-핵심-개발자가-꼽은-최악의-실수&#34;&gt;1. 핵심 개발자가 꼽은 최악의 실수&lt;/h2&gt;&#xA;&lt;p&gt;2006년 7월, PostgreSQL 메일링 리스트에 누군가 &amp;ldquo;postgre&amp;quot;에서 데이터를 가져올 수 있느냐고 물었다. 이름은 PostgreSQL이나 Postgres이지 postgre가 아니라는 답이 달렸고, 이어서 핵심 개발자 Tom Lane이 &lt;a href=&#34;https://www.postgresql.org/message-id/2693.1152762174@sss.pgh.pa.us&#34;&gt;이렇게 썼다&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Arguably, the 1996 decision to call it PostgreSQL instead of reverting to plain Postgres was the single worst mistake this project ever made.&#xA;(1996년에 그냥 Postgres로 돌아가지 않고 PostgreSQL이라고 부르기로 한 결정은, 이 프로젝트가 저지른 최악의 실수라고 할 만하다.)&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
 			<item>
 				<title>두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까?</title>
 				<link>https://philips413.github.io/post/dev/dev_2026122901/</link>

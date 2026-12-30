@@ -21,6 +21,7 @@
 		<meta property="article:tag" content="Oracle">
 		<meta property="article:tag" content="MySQL">
 		<meta property="article:tag" content="SQL Server">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123001/">
 			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122901/">
 
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -67,10 +68,11 @@
     <span>약 7분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/db/">DB</a><a href="/series/database/">시리즈 · Database</a>
   </p>
   <details class="series">
-    <summary>시리즈의 다른 글 <span>1/2</span></summary>
+    <summary>시리즈의 다른 글 <span>1/3</span></summary>
     <ol>
       <li><b aria-current="page">DBMS는 왜 생겼을까? 가장 많이 쓰는 DB 7개의 탄생 이야기</b></li>
       <li><a href="/post/dev/dev_2026122901/">두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까?</a></li>
+      <li><a href="/post/dev/dev_2026123001/">프로젝트 최악의 실수는 이름? 대학이 손 뗀 코드에서 1위가 된 PostgreSQL 이야기</a></li>
     </ol>
   </details>
   
@@ -147,7 +149,7 @@
 <p>1995년 스웨덴에서 나왔다. My는 &ldquo;나의&quot;가 아니라 공동 창시자 Monty Widenius의 딸 이름이고, 로고의 돌고래에게도 <code>Sakila</code>라는 이름이 있다. 회사는 Sun을 거쳐 Oracle에 넘어갔고, Monty는 회사를 떠나 둘째 딸의 이름을 붙인 MariaDB를 만들었다. 이 이야기는 <a href="/post/dev/dev_2026122901/">MySQL과 MariaDB가 갈라진 과정</a>에서 따로 다뤘다.</p>
 <h3 id="4-4-postgresql-코끼리는-기억한다">4-4. PostgreSQL: 코끼리는 기억한다</h3>
 <p>UC 버클리의 Michael Stonebraker는 Codd의 이론을 구현한 <code>Ingres</code>라는 관계형 DB로 이미 성공을 거뒀다. 그런데 반도체 설계 도구의 데이터를 다루려니 숫자와 문자만으로는 부족했다. <a href="https://ar5iv.labs.arxiv.org/html/1901.01973">다각형이나 사각형 같은 새 데이터 타입</a>이 필요했다. 그래서 1986년 다음 프로젝트를 시작했고, Ingres 다음(Post-Ingres)이라는 뜻으로 <code>POSTGRES</code>라는 이름을 붙였다.</p>
-<p>버클리의 프로젝트는 1993년에 끝났지만 코드는 살아남았다. 이듬해 두 사람이 SQL을 추가했고, 1996년에는 SQL 지원을 드러내려고 이름을 <a href="https://www.postgresql.org/docs/19/history.html">PostgreSQL로 바꿨다</a>. 그 뒤로는 버클리와 관계없는 자원봉사 개발자들이 이어 갔다. PostGIS의 지도 데이터나 pgvector의 벡터처럼 새 데이터 타입을 확장으로 추가하는 문화는 이 출발점과 잘 어울린다.</p>
+<p>버클리의 프로젝트는 4.2 버전을 끝으로 종료됐지만 코드는 살아남았다. 1994년 두 사람이 SQL을 추가했고, 1996년에는 SQL 지원을 드러내려고 이름을 <a href="https://www.postgresql.org/docs/19/history.html">PostgreSQL로 바꿨다</a>. 그 뒤로는 버클리와 관계없는 자원봉사 개발자들이 이어 갔다. PostGIS의 지도 데이터나 pgvector의 벡터처럼 새 데이터 타입을 확장으로 추가하는 문화는 이 출발점과 잘 어울린다.</p>
 <p>로고의 코끼리는 1997년 <a href="https://www.postgresql.org/message-id/CAF4Au4yuCy-JXXy7uAA7iOKz0vRYkPFiprae540vGrMnXcUC6A%40mail.gmail.com">메일링 리스트</a>에서 나왔다. David Yang이라는 참여자가 동물 로고를 원한다면 코끼리가 어떠냐며 애거사 크리스티의 소설 제목을 들었다. 《코끼리는 기억한다(Elephants Can Remember)》. 데이터를 잊지 않아야 하는 DB에 어울리는 이유다. <a href="https://learnsql.com/blog/the-history-of-slonik-the-postgresql-elephant-logo/">크고 느리고 둔해 보인다</a>는 반대도 있었다. 코끼리의 이름 <code>Slonik</code>은 러시아어로 작은 코끼리를 뜻한다.</p>
 <h3 id="4-5-sqlite-군함에서-본-에러-메시지">4-5. SQLite: 군함에서 본 에러 메시지</h3>
 <p>2000년 무렵 Richard Hipp은 미국 해군 구축함 <a href="https://thenewstack.io/the-origin-story-of-sqlite-the-worlds-most-widely-used-database-software/">USS Oscar Austin</a>에 들어갈 소프트웨어를 만들고 있었다. 배에서는 Informix라는 DB를 썼는데, DB 서버가 멈추면 그의 프로그램에 &ldquo;데이터베이스 서버에 연결할 수 없습니다&quot;라는 창이 떴다. <a href="https://corecursive.com/066-SQLite-with-richard-hipp/">잘못은 서버에 있었지만 비난은 창을 띄운 쪽이 받았다.</a></p>
