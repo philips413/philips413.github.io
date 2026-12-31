@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Valkey on 슬기로운 .dev생활</title>
+		<link>https://philips413.github.io/tags/valkey/</link>
+		<description>Recent content in Valkey on 슬기로운 .dev생활</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+			<copyright>Philips413</copyright>
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://philips413.github.io/tags/valkey/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>포트 6379에 숨은 이름, 만든 사람이 떠났다가 돌아온 Redis 이야기</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123101/</link>
+				<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123101/</guid>
+				<description>&lt;h2 id=&#34;1-6379는-아무-숫자가-아니다&#34;&gt;1. 6379는 아무 숫자가 아니다&lt;/h2&gt;&#xA;&lt;p&gt;Redis를 설치하면 6379 포트에서 실행된다. 왜 하필 6379일까? 예전 휴대폰의 숫자 자판에서 M, E, R, Z가 있는 키를 차례로 누르면 6, 3, 7, 9가 된다. &lt;strong&gt;MERZ&lt;/strong&gt;, 이탈리아 방송인 Alessia Merz의 성이다.&lt;/p&gt;&#xA;&lt;p&gt;이 포트가 그를 놀리는 뜻이라는 이야기가 오래 돌았다. Redis를 만든 Salvatore Sanfilippo는 2023년 Hacker News에 &lt;a href=&#34;https://news.ycombinator.com/item?id=35893871&#34;&gt;직접 댓글을 달아&lt;/a&gt; 틀린 이야기라고 바로잡았다. 자신과 친구 Oscar는 Merz를 좋아했다고 한다. TV 쇼에서 가볍게 받아치며 그저 즐기려는 모습이, 목적 없이 재미로 프로그램을 만드는 자신들과 닮아 보였다는 것이다. 그는 이것을 한 단어로 &lt;code&gt;HackValue&lt;/code&gt;라고 불렀다. 쓸모와 관계없이 만들어 볼 가치가 있다는 뜻이다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포트 6379에 숨은 이름, 만든 사람이 떠났다가 돌아온 Redis 이야기 · 슬기로운 .dev생활</title>
+<meta name="description" content="Redis의 기본 포트 6379는 전화기 자판으로 쓴 사람 이름이다. 말장난에서 온 이름, 투표로 뽑은 로고, 자기 블로그를 날린 창시자, BSD 약속이 깨진 뒤의 Valkey와 창시자의 복귀까지 당사자의 글과 소스 코드로 따라갔다.">
+<link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026123101/">
+
+<meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026123101/">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="포트 6379에 숨은 이름, 만든 사람이 떠났다가 돌아온 Redis 이야기">
+	<meta property="og:description" content="Redis의 기본 포트 6379는 전화기 자판으로 쓴 사람 이름이다. 말장난에서 온 이름, 투표로 뽑은 로고, 자기 블로그를 날린 창시자, BSD 약속이 깨진 뒤의 Valkey와 창시자의 복귀까지 당사자의 글과 소스 코드로 따라갔다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-31T09:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-31T09:00:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="DB">
+		<meta property="article:tag" content="Redis">
+		<meta property="article:tag" content="Valkey">
+		<meta property="article:tag" content="Antirez">
+		<meta property="article:tag" content="오픈소스">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123001/">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122901/">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026122501/">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="/css/workbench.min.6520965cfadb9c18c988cb61fa53f05aae6faa12e943b2cb1010963444301d04.css" integrity="sha256-ZSCWXPrbnBjJiMth&#43;lPwWq5vqhLpQ7LLEBCWNEQwHQQ=">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">슬기로운 <code>.dev</code>생활</a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="/post/" aria-current="page">글</a>
+      <a href="/categories/%EB%8F%85%EC%84%9C/">독서</a>
+      <a href="/about/">소개</a>
+    </nav>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="글 검색" autocomplete="off" aria-controls="results">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="results" id="results" role="region" aria-live="polite" hidden></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="다크 모드 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow"><article class="article">
+  <a class="back" href="/post/">← 모든 글</a>
+  <h1>포트 6379에 숨은 이름, 만든 사람이 떠났다가 돌아온 Redis 이야기</h1>
+  <p class="a-meta">
+    <time datetime="2026-12-31">2026.12.31</time>
+    <span>약 9분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/db/">DB</a><a href="/series/database/">시리즈 · Database</a>
+  </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>4/4</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026122501/">DBMS는 왜 생겼을까? 가장 많이 쓰는 DB 7개의 탄생 이야기</a></li>
+      <li><a href="/post/dev/dev_2026122901/">두 딸의 이름을 딴 데이터베이스, MySQL과 MariaDB는 왜 갈라졌을까?</a></li>
+      <li><a href="/post/dev/dev_2026123001/">프로젝트 최악의 실수는 이름? 대학이 손 뗀 코드에서 1위가 된 PostgreSQL 이야기</a></li>
+      <li><b aria-current="page">포트 6379에 숨은 이름, 만든 사람이 떠났다가 돌아온 Redis 이야기</b></li>
+    </ol>
+  </details>
+  
+  <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-6379는-아무-숫자가-아니다">1. 6379는 아무 숫자가 아니다</a>
+      <ul>
+        <li><a href="#1-1-이름도-말장난이었다">1-1. 이름도 말장난이었다</a></li>
+        <li><a href="#1-2-그래서-어떻게-읽을까">1-2. 그래서 어떻게 읽을까</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-방문-기록이-너무-많아서-만들었다">2. 방문 기록이 너무 많아서 만들었다</a>
+      <ul>
+        <li><a href="#2-1-300줄짜리-시제품">2-1. 300줄짜리 시제품</a></li>
+        <li><a href="#2-2-댓글-11개로-끝난-데뷔">2-2. 댓글 11개로 끝난 데뷔</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-로고는-투표로-농담은-코드에">3. 로고는 투표로, 농담은 코드에</a>
+      <ul>
+        <li><a href="#3-1-공모전에서-온-로고">3-1. 공모전에서 온 로고</a></li>
+        <li><a href="#3-2-서버가-죽으면-마우스-왼쪽-버튼을-누르세요">3-2. 서버가 죽으면 마우스 왼쪽 버튼을 누르세요</a></li>
+        <li><a href="#3-3-쓸모가-없어야-하는-명령어">3-3. 쓸모가 없어야 하는 명령어</a></li>
+        <li><a href="#3-4-redis를-만든-사람이-redis에서-데이터를-잃었다">3-4. Redis를 만든 사람이 Redis에서 데이터를 잃었다</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-이름을-지키던-사람이-이름을-넘기다">4. 이름을 지키던 사람이 이름을 넘기다</a>
+      <ul>
+        <li><a href="#4-1-좋은-프로그래머보다-나쁜-예술가로">4-1. 좋은 프로그래머보다 나쁜 예술가로</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-약속이-깨지고-8일">5. 약속이 깨지고 8일</a>
+      <ul>
+        <li><a href="#5-1-임시-이름으로-시작한-포크">5-1. 임시 이름으로 시작한 포크</a></li>
+        <li><a href="#5-2-딸의-생일에-뉴욕에서">5-2. 딸의 생일에 뉴욕에서</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-갈라진-뒤에도-남은-것">6. 갈라진 뒤에도 남은 것</a></li>
+    <li><a href="#7-결론">7. 결론</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav></nav>
+  
+  <div class="prose">
+    <h2 id="1-6379는-아무-숫자가-아니다">1. 6379는 아무 숫자가 아니다</h2>
+<p>Redis를 설치하면 6379 포트에서 실행된다. 왜 하필 6379일까? 예전 휴대폰의 숫자 자판에서 M, E, R, Z가 있는 키를 차례로 누르면 6, 3, 7, 9가 된다. <strong>MERZ</strong>, 이탈리아 방송인 Alessia Merz의 성이다.</p>
+<p>이 포트가 그를 놀리는 뜻이라는 이야기가 오래 돌았다. Redis를 만든 Salvatore Sanfilippo는 2023년 Hacker News에 <a href="https://news.ycombinator.com/item?id=35893871">직접 댓글을 달아</a> 틀린 이야기라고 바로잡았다. 자신과 친구 Oscar는 Merz를 좋아했다고 한다. TV 쇼에서 가볍게 받아치며 그저 즐기려는 모습이, 목적 없이 재미로 프로그램을 만드는 자신들과 닮아 보였다는 것이다. 그는 이것을 한 단어로 <code>HackValue</code>라고 불렀다. 쓸모와 관계없이 만들어 볼 가치가 있다는 뜻이다.</p>
+<p>전 세계 서버의 방화벽 설정에 적힌 숫자가 사실은 재미로 코딩하자는 친구들끼리의 신호였던 셈이다. 그리고 이 재미라는 말은 Redis의 역사에서 계속 다시 등장한다.</p>
+<h3 id="1-1-이름도-말장난이었다">1-1. 이름도 말장난이었다</h3>
+<p>Redis는 <code>REmote DIctionary Server</code>의 약자로 알려져 있다. 맞는 설명이지만 절반이다. 2009년 3월 저장소의 첫 커밋에 들어 있던 <a href="https://github.com/redis/redis/blob/ed9b544e10b84cd43348ddfab7068b610a5df1f7/doc/FAQ.html">FAQ</a>는 이름에 <strong>두 가지 뜻</strong>이 있다고 설명한다. 약자 설명보다 먼저 적힌 것은 재분배한다는 뜻의 영어 단어 <strong>Redistribute로 만든 농담</strong>이다. 관계형 DB 하나에만 맡기지 말고 작업을 Redis 서버들에 재분배하라는 것이다.</p>
+<p>지금의 공식 FAQ에는 <a href="https://redis.io/faqs">약자 설명만</a> 남아 있다.</p>
+<h3 id="1-2-그래서-어떻게-읽을까">1-2. 그래서 어떻게 읽을까</h3>
+<p>발음 안내도 바뀌었다. <a href="https://redis-doc-test.readthedocs.io/en/latest/topics/faq/">예전 FAQ</a>는 빨간색 red 뒤에 iss를 붙이라고 했고, <a href="https://redis.io/faqs">지금의 FAQ</a>는 red와 us를 빠르게 이어 말하라고 한다. &ldquo;레디스&quot;라고 읽으면 어느 쪽에도 가깝다. <a href="/post/dev/dev_2026123001/">PostgreSQL</a>에 비하면 평화로운 이름이다.</p>
+<h2 id="2-방문-기록이-너무-많아서-만들었다">2. 방문 기록이 너무 많아서 만들었다</h2>
+<p><img src="/images/2026/redis-01-people.png" alt="Redis를 만든 사람과 회사의 주요 사건" width="1500" height="1795" loading="lazy" decoding="async"><br>
+<small><em>그림 1. Redis를 만든 사람과 회사에 있었던 일. 강조한 2024년 3월에 라이선스가 바뀌고 Valkey가 갈라져 나왔다.</em></small></p>
+<h3 id="2-1-300줄짜리-시제품">2-1. 300줄짜리 시제품</h3>
+<p>Sanfilippo는 시칠리아에 사는 개발자다. 인터넷에서는 <code>antirez</code>라는 이름으로 더 유명하다. 2000년대 후반 그는 친구 Fabio Pitrola와 작은 회사를 운영하며 LLOOGG라는 <a href="http://kingofgng.com/eng/2014/03/28/lloogg-has-shut-down/">실시간 방문 분석 서비스</a>를 만들었다. 이 회사의 이름도 <code>Merzia</code>다.</p>
+<p>LLOOGG는 사이트마다 최근 방문 기록을 보여 줬다. 페이지가 열릴 때마다 기록이 쌓였고, <a href="https://www.eu-startups.com/2011/01/an-interview-with-salvatore-sanfilippo-creator-of-redis-working-out-of-sicily/">MySQL은 이 쓰기 부하를 감당하기 어려웠다</a>. 필요한 것은 목록에 기록을 빠르게 추가하고 오래된 것은 버리는 기능이었다.</p>
+<p>그래서 2009년 2월 Tcl이라는 스크립트 언어로 <a href="https://gist.github.com/antirez/6ca04dd191bdb82aad9fb241013e88a8">약 300줄짜리 시제품</a>을 만들었다. 이름은 LLOOGG Memory DB, 줄여서 LMDB였다. 파일 맨 위의 주석에는 LVDB라고 오타가 나 있다. 접속을 받는 코드에는 이때 이미 6379가 적혀 있었다.</p>
+<p>당시 필요했던 기능은 지금도 명령 두 개면 된다. Redis 8.12.2에서 방문 기록 다섯 개를 넣으며 최근 세 개만 남겨 봤다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">LPUSH visits:site1 /contact     # 맨 앞에 추가
+</span></span><span class="line"><span class="cl">LTRIM visits:site1 0 2          # 최근 3개만 남기고 버림
+</span></span><span class="line"><span class="cl">LRANGE visits:site1 0 -1
+</span></span><span class="line"><span class="cl">1) &#34;/contact&#34;
+</span></span><span class="line"><span class="cl">2) &#34;/blog/redis&#34;
+</span></span><span class="line"><span class="cl">3) &#34;/about&#34;
+</span></span></code></pre></div><h3 id="2-2-댓글-11개로-끝난-데뷔">2-2. 댓글 11개로 끝난 데뷔</h3>
+<p>C로 다시 만든 Redis는 2009년 2월 25일 <a href="https://news.ycombinator.com/item?id=494649">Hacker News</a>에 소개됐다. 글을 올린 사람은 antirez가 아니라 davidw라는 사용자다. antirez가 보안 메일링 리스트에 첫 글을 올릴 때도 <a href="https://news.ycombinator.com/item?id=35893871">도와준 사람</a>이다. 점수는 23점, 댓글은 11개였다.</p>
+<p>반응은 소박했다. 비슷한 DB가 이미 있다는 댓글이 달렸고, 소개해 준 davidw조차 이런 것은 Erlang으로 만들면 좋겠다고 적었다. antirez는 도와줄 만한 개발자가 읽고 쓸 수 있는 언어는 C일 것이라고 답했다. 다음 날에는 Ruby 클라이언트를 만들어 온 사람도 나타났다.</p>
+<p>antirez는 훗날 몇 달 동안 대단한 반응을 얻지 못했지만 <a href="https://news.ycombinator.com/item?id=35893871">계속 만들었다</a>고 회상했다. 그때는 돈이나 성공을 바라고 오픈 소스를 하는 사람이 드물었고, 낮의 일보다 재미있는 것을 만들고 싶었을 뿐이라는 것이다.</p>
+<p>6월에는 LLOOGG의 DB를 <a href="https://groups.google.com/g/redis-db/c/DHBqQ7x4sOU">MySQL에서 Redis로 바꿨다</a>. 8일 동안 약 5천만 개의 쿼리를 처리했고 CPU는 거의 쓰지 않았다.</p>
+<p>그런데 정작 LLOOGG는 2014년에 <a href="http://kingofgng.com/eng/2014/03/28/lloogg-has-shut-down/">문을 닫았다</a>. 만든 사람들은 다른 일로 바빴고, 한 달에 150달러쯤 하는 가상 서버 비용을 더 내고 싶지 않았다. <strong>서비스를 살리려고 만든 부품이 서비스보다 오래 살아남았다.</strong></p>
+<h2 id="3-로고는-투표로-농담은-코드에">3. 로고는 투표로, 농담은 코드에</h2>
+<h3 id="3-1-공모전에서-온-로고">3-1. 공모전에서 온 로고</h3>
+<p>많은 개발자에게 익숙한 Redis 로고는 빨간 상자를 층층이 쌓은 모양이다. 2010년 10월 antirez는 로고 공모전을 열고 <a href="https://news.ycombinator.com/item?id=1768361">Hacker News에서 투표를 부탁했다</a>. 방식이 재미있다. 투표로 상위 다섯 개를 추린 뒤, 마지막 하나는 자기가 고른다는 것이었다. 결과를 발표한 페이지는 지금 열리지 않아서 당선 과정까지는 확인하지 못했다.</p>
+<p>이 로고는 2024년 4월 회사가 <a href="https://www.underconsideration.com/brandnew/archives/new_logo_for_redis.php">새 로고</a>를 내놓으며 물러났다. 상자 대신 붉은 필기체 느낌의 로고다. 소식을 들은 한 사용자는 커뮤니티가 뽑은 익숙한 로고가 사라져 <a href="https://news.ycombinator.com/item?id=39991737">아쉽다</a>고 적었다. 뒤에서 볼 라이선스 변경 발표에서 한 달도 지나지 않은 때였다.</p>
+<h3 id="3-2-서버가-죽으면-마우스-왼쪽-버튼을-누르세요">3-2. 서버가 죽으면 마우스 왼쪽 버튼을 누르세요</h3>
+<p>Redis가 치명적인 에러로 멈추면 로그에 이런 메시지가 남는다. 디버그 명령으로 8.12.2를 일부러 중단시켜 확인했다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl"># !!! Software Failure. Press left mouse button to continue
+</span></span><span class="line"><span class="cl"># Guru Meditation: DEBUG PANIC called at Unix time ... #debug.c:727
+</span></span></code></pre></div><p>서버 로그에서 마우스 버튼을 누르라니 이상하다. 1980년대 컴퓨터 Amiga의 에러 화면을 흉내 낸 농담이다. <code>Guru Meditation</code>(구루의 명상)이라는 말에도 <a href="https://www.techfak.uni-bielefeld.de/~joern/jargon/gurumeditation.HTML">사연</a>이 있다. 개발 중인 운영체제가 자꾸 죽자 담당 개발자가 게임용 발판 위에 가부좌를 틀고 균형을 잡으며 마음을 가라앉혔고, 그 모습이 명상하는 구루 같았다는 것이다.</p>
+<p>antirez는 2010년 4월 17일 이 메시지를 <a href="https://github.com/redis/redis/commit/c651fd9ee3ce3d1dca7cc8dbf7648cd588255bd9">Redis에 넣었다</a>. 그런데 명상(meditation)이 아니라 **중재(mediation)**라고 잘못 적었고, 그날 밤 자정이 막 지나 <a href="https://github.com/redis/redis/commit/177727542c871330445700299aed803a1384b0ed">한 글자를 고치는 커밋</a>을 올렸다.</p>
+<h3 id="3-3-쓸모가-없어야-하는-명령어">3-3. 쓸모가 없어야 하는 명령어</h3>
+<p>2018년 Redis 5를 준비하면서는 <code>LOLWUT</code>이라는 명령을 추가했다. &ldquo;ㅋㅋ 뭐야&rdquo; 정도의 인터넷 속어다. 실행하면 컴퓨터 예술 작품이 터미널에 그려진다. antirez는 새 버전마다 이 명령을 다시 만들기로 하고 <a href="https://www.antirez.com/news/123">규칙 세 가지</a>를 정했다. <strong>기술적으로 쓸모가 없을 것</strong>, 운영 서버에서 실행해도 안전할 만큼 빠를 것, 그리고 재미있을 것.</p>
+<p>1960년대 컴퓨터 예술처럼, 프로그래밍이 유용한 것을 만들려고만 시작된 일은 아니라는 점을 떠올리게 하고 싶었다고 한다. 6379와 같은 이야기다.</p>
+<h3 id="3-4-redis를-만든-사람이-redis에서-데이터를-잃었다">3-4. Redis를 만든 사람이 Redis에서 데이터를 잃었다</h3>
+<p>&ldquo;Redis는 메모리 DB라서 디스크 저장 설정을 확인해야 한다&quot;는 말을 자주 듣는다. 이 교훈을 가장 확실하게 보여 준 사람은 antirez 자신이다.</p>
+<p>그는 자기 블로그를 Redis에 저장했다. 처음에 잠깐 시험하려고 설정 파일 없이 디스크 저장이 꺼진 채로 실행했는데, <a href="https://antirez.com/news/65">그 사실을 잊어버렸다</a>. Redis는 좀처럼 죽지 않기 때문이다. 1년 넘게 잘 돌던 서버가 어느 날 재부팅되자 블로그 글이 전부 사라졌다. <strong>너무 안정적이어서 생긴 사고다.</strong></p>
+<p>복구에는 30분쯤 걸렸다. Google에 남은 캐시를 하나씩 열어 복사하고 붙여 넣었다. 잃은 것은 글의 날짜뿐이었다. 그는 이제 백업이 필요 없다는 것을 알았다고 쓰고는, 바로 농담이라고 덧붙였다.</p>
+<h2 id="4-이름을-지키던-사람이-이름을-넘기다">4. 이름을 지키던 사람이 이름을 넘기다</h2>
+<p>Redis가 유명해지자 이름을 쓰고 싶어 하는 회사가 나타났다. Redis 호스팅 서비스를 운영하던 Garantia Data다. 이 회사는 2013년 <code>RedisDB</code>로 이름을 바꾸려다 antirez의 요청으로 <a href="https://techcrunch.com/2014/01/29/database-provider-garantia-data-makes-another-name-change-this-time-to-redis-labs/">물러섰다</a>. 도메인까지 사 둔 뒤였다. 몇 달 뒤인 2014년 1월 이번에는 <code>Redis Labs</code>가 됐고, 더는 되돌리지 않겠다고 했다.</p>
+<p>이듬해 antirez가 이 회사에 합류했다. 그동안 그의 월급은 VMware와 Pivotal이 <a href="https://valkey.io/topics/history/">차례로 후원</a>하고 있었다. 2018년에는 Redis의 지식재산권과 상표권을 <a href="https://redis.io/press/redis-labs-becomes-simply-redis/">회사에 넘겼다</a>.</p>
+<p>같은 해 8월, 회사가 일부 확장 모듈의 라이선스를 바꾸자 Redis도 바뀌는 것 아니냐는 걱정이 나왔다. 회사는 Redis 본체는 BSD 라이선스이고 <a href="https://redis.io/blog/redis-license-bsd-will-remain-bsd/">앞으로도 늘 그럴 것</a>이라고 답했다. antirez도 자기 블로그에 <a href="https://www.antirez.com/news/120">같은 약속</a>을 적었다. BSD는 누구나 거의 조건 없이 코드를 가져다 쓰고 팔 수 있는 라이선스다.</p>
+<h3 id="4-1-좋은-프로그래머보다-나쁜-예술가로">4-1. 좋은 프로그래머보다 나쁜 예술가로</h3>
+<p>2020년 6월 30일 antirez는 Redis 관리자에서 물러난다고 발표했다. 회사와 다퉈서도, 더 좋은 자리를 얻어서도 아니었다. 그는 <a href="https://antirez.com/news/133">이렇게 썼다</a>.</p>
+<blockquote>
+<p>I would rather be remembered as a bad artist than a good programmer.
+(좋은 프로그래머보다는 나쁜 예술가로 기억되고 싶다.)</p>
+</blockquote>
+<p>Redis가 중요해질수록 자기를 표현하는 일은 줄고, 남이 보낸 코드를 확인하고 관리하는 일이 늘었다. 그는 소프트웨어 관리자가 되고 싶었던 적이 없다고 했다. 재미로 고른 포트 번호가 전 세계의 인프라가 되면서 정작 재미가 사라진 것이다.</p>
+<p>그 뒤 그는 SF 소설을 썼다. 《Wohpe》는 이탈리아 작가의 최근 SF 가운데 많이 읽힌 책이 됐다고 <a href="https://news.ycombinator.com/item?id=35893871">본인이 전한다</a>. 이듬해 회사는 이름에서 Labs를 떼고 그냥 <a href="https://redis.io/press/redis-labs-becomes-simply-redis/">Redis</a>가 됐다. 8년 전에 말렸던 일이지만, 이번에는 antirez도 그 이름을 쓸 자격이 있다는 축하 글을 보탰다.</p>
+<h2 id="5-약속이-깨지고-8일">5. 약속이 깨지고 8일</h2>
+<h3 id="5-1-임시-이름으로-시작한-포크">5-1. 임시 이름으로 시작한 포크</h3>
+<p>2024년 3월 20일 회사는 7.4 버전부터 Redis의 라이선스를 BSD에서 <a href="https://redis.io/blog/redis-adopts-dual-source-available-licensing/">RSALv2와 SSPLv1</a>로 바꾼다고 발표했다. 소스는 볼 수 있지만 경쟁 서비스로 파는 것은 제한하는 라이선스다. 대형 클라우드가 Redis로 돈을 벌면서 비용은 나누지 않는다는 것이 이유였다. 늘 BSD일 것이라던 약속은 5년 7개월 만에 끝났다.</p>
+<p>그런데 Redis는 이미 한 회사만의 코드가 아니었다. <a href="https://lwn.net/Articles/966631/">LWN이 세어 보니</a> 7.0.0 이후의 커밋 967개 가운데 Tencent 소속의 비중이 24.8%로, Redis 소속의 19.5%보다 많았다.</p>
+<p>며칠 뒤 AWS에서 일하던 Redis 관리자 Madelyn Olson과 동료들이 포크를 시작했다. 상표 때문에 Redis라는 이름은 쓸 수 없었다. 급한 대로 붙인 이름은 <code>placeholderkv</code>, 번역하면 &ldquo;이름 자리 비워 둠 KV&quot;다. OpenKV와 OpenDict도 <a href="https://tfir.io/meet-madelyn-olson-the-force-behind-redis-fork-valkey/">후보였다</a>. 최종 이름은 키-값(key-value)을 떠올리게 하는 <code>Valkey</code>가 됐다. 철자가 어색하다는 말도 있었고, Hacker News에는 <a href="https://news.ycombinator.com/item?id=39854083">PlaceholderKV가 더 웃기고 기억하기 쉬웠다</a>는 댓글이 남았다.</p>
+<p>3월 28일 리눅스 재단이 AWS, Google Cloud, Oracle 등의 지원과 함께 <a href="https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community">Valkey를 발표</a>했다. 라이선스 변경에서 <strong>8일</strong>이 걸렸다. <a href="/post/dev/dev_2026122901/">MySQL에서 MariaDB가 갈라진 일</a>과 닮았지만 다른 점이 하나 있다. MariaDB는 창시자가 나와서 만들었고, Valkey가 갈라질 때 Redis의 창시자는 그 자리에 없었다.</p>
+<h3 id="5-2-딸의-생일에-뉴욕에서">5-2. 딸의 생일에 뉴욕에서</h3>
+<p>antirez가 돌아온 것은 그해 12월이다. 그가 고른 쪽은 Valkey가 아니라 Redis였다. <a href="https://antirez.com/news/144">복귀 글</a>에 따르면 계기는 여행이었다. 열두 살 딸이 생일을 맞아 뉴욕에 가고 싶어 했고, 그곳에서 이제 시간제로 일해도 되겠다는 생각이 들었다고 한다. 그래서 새 CEO에게 자신이 돌아갈 자리가 있겠느냐고 먼저 이메일을 보냈다.</p>
+<p>의심받을 것을 알았는지 조건도 공개했다. 먼저 연락한 쪽은 자신이고, 급여는 평범하며, 회사의 스톡옵션은 예전부터 갖고 있던 그대로라고 했다. 라이선스 변경은 자기가 한 결정이 아니지만 이해할 수 있다고도 썼다. 이해관계가 있는 사람의 말이라는 점은 본인이 먼저 밝힌 셈이다.</p>
+<p>돌아온 그가 만든 것은 벡터를 저장하는 새 데이터 타입 <code>Vector Set</code>이다. 2025년 5월 1일 이 타입이 들어간 Redis 8이 나왔고, 라이선스에 <code>AGPLv3</code>가 <a href="https://redis.io/blog/agplv3/">추가됐다</a>. 오픈 소스 단체 OSI가 인정한 라이선스다. 회사는 앞선 변경으로 AWS와 Google이 자기 포크를 관리하게 하는 목적은 이뤘지만 커뮤니티와의 관계를 해쳤다고 인정했다.</p>
+<p>antirez는 그날 아침 에트나 화산을 네 시간 걷고, 저녁에 집에 돌아와 <a href="https://antirez.com/news/152">소식을 알렸다</a>. 새 데이터 타입을 만들면서도 AGPL 같은 라이선스로 공개되지 않는다면 자기부터 쓰지 않을 것이라고 생각했다고 한다.</p>
+<p>Valkey는 합쳐지지 않았다. 지금도 BSD 라이선스로 따로 개발된다. antirez도 둘은 이미 많이 달라졌으니 리눅스 배포판이 <a href="https://antirez.com/news/152">둘 다 제공하는 편이 좋다</a>고 썼다.</p>
+<h2 id="6-갈라진-뒤에도-남은-것">6. 갈라진 뒤에도 남은 것</h2>
+<p>두 DB가 무엇을 공유하는지 Redis 8.12.2와 Valkey 9.2.2를 소스에서 빌드해 확인했다. 둘 다 기본 설정 파일의 포트가 6379다. 버전을 물었을 때 Valkey의 답이 재미있다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">redis_version:7.2.4
+</span></span><span class="line"><span class="cl">server_name:valkey
+</span></span><span class="line"><span class="cl">valkey_version:9.2.2
+</span></span></code></pre></div><p>Valkey는 자기 버전과 함께 <strong>Redis 7.2.4</strong>라고도 답한다. 갈라져 나온 지점의 버전이 그대로 남아 있다.</p>
+<p><code>Guru Meditation</code> 메시지도 양쪽 코드에 있고, 쓸모없는 명령 <code>LOLWUT</code>도 양쪽에서 실행된다. Redis 8은 1961년 이탈리아 시인이 IBM 컴퓨터로 만든 시를 다시 지어 보여 준다. Valkey 9는 프랙털 그림을 그린 뒤 이런 줄을 출력한다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Don&#39;t forget to have fun! Valkey ver. 9.2.2
+</span></span></code></pre></div><p>무엇을 쓸지 묻는다면 내 기준은 이렇다. 캐시와 세션처럼 기본 기능만 쓴다면 둘 다 된다. Vector Set 같은 Redis 8의 기능이 필요하면 Redis를, AGPL을 쓸 수 없는 회사이거나 특정 기업에 묶이지 않는 라이선스가 중요하면 Valkey를 선택한다.</p>
+<h2 id="7-결론">7. 결론</h2>
+<p><a href="/post/dev/dev_2026122901/">MySQL</a>은 GPL 덕분에 창시자가 다시 시작할 수 있었고, <a href="/post/dev/dev_2026123001/">PostgreSQL</a>은 창시자가 없어도 계속됐다. Redis는 창시자가 떠났고, 코드가 갈라졌고, 창시자가 돌아왔다. BSD로 공개된 코드가 있었기에 8일 만에 Valkey가 나올 수 있었다. 라이선스를 바꿔도 이미 공개한 버전은 거둬들일 수 없다.</p>
+<p>회사와 라이선스는 갈라졌지만 농담은 갈라지지 않았다. 다음에 방화벽에서 6379를 열 때는 숫자 대신 MERZ라고 읽게 될 것 같다. 단, 외부에는 열지 말자. Redis는 기본 설정에서 비밀번호를 묻지 않는다.</p>
+<h2 id="reference">Reference</h2>
+<p>2026년 12월 31일에 확인했다. 로고는 상표 사용 조건 때문에 이미지로 싣지 않았다. 모양은 <a href="https://redis.io/">Redis</a>와 <a href="https://valkey.io/">Valkey</a> 사이트에서 볼 수 있다. Redis is a registered trademark of Redis Ltd. Any rights therein are reserved to Redis Ltd.</p>
+<ul>
+<li>포트와 이름: <a href="https://news.ycombinator.com/item?id=35893871">https://news.ycombinator.com/item?id=35893871</a> , <a href="https://github.com/redis/redis/blob/ed9b544e10b84cd43348ddfab7068b610a5df1f7/doc/FAQ.html">https://github.com/redis/redis/blob/ed9b544e10b84cd43348ddfab7068b610a5df1f7/doc/FAQ.html</a> , <a href="https://redis.io/faqs">https://redis.io/faqs</a></li>
+<li>시작: <a href="https://gist.github.com/antirez/6ca04dd191bdb82aad9fb241013e88a8">https://gist.github.com/antirez/6ca04dd191bdb82aad9fb241013e88a8</a> , <a href="https://news.ycombinator.com/item?id=494649">https://news.ycombinator.com/item?id=494649</a> , <a href="https://groups.google.com/g/redis-db/c/DHBqQ7x4sOU">https://groups.google.com/g/redis-db/c/DHBqQ7x4sOU</a> , <a href="http://kingofgng.com/eng/2014/03/28/lloogg-has-shut-down/">http://kingofgng.com/eng/2014/03/28/lloogg-has-shut-down/</a></li>
+<li>로고와 농담: <a href="https://news.ycombinator.com/item?id=1768361">https://news.ycombinator.com/item?id=1768361</a> , <a href="https://www.antirez.com/news/123">https://www.antirez.com/news/123</a> , <a href="https://antirez.com/news/65">https://antirez.com/news/65</a> , <a href="https://www.techfak.uni-bielefeld.de/~joern/jargon/gurumeditation.HTML">https://www.techfak.uni-bielefeld.de/~joern/jargon/gurumeditation.HTML</a></li>
+<li>회사와 라이선스: <a href="https://redis.io/press/redis-labs-becomes-simply-redis/">https://redis.io/press/redis-labs-becomes-simply-redis/</a> , <a href="https://redis.io/blog/redis-license-bsd-will-remain-bsd/">https://redis.io/blog/redis-license-bsd-will-remain-bsd/</a> , <a href="https://redis.io/blog/redis-adopts-dual-source-available-licensing/">https://redis.io/blog/redis-adopts-dual-source-available-licensing/</a> , <a href="https://redis.io/blog/agplv3/">https://redis.io/blog/agplv3/</a></li>
+<li>떠남과 복귀: <a href="https://antirez.com/news/133">https://antirez.com/news/133</a> , <a href="https://antirez.com/news/144">https://antirez.com/news/144</a> , <a href="https://antirez.com/news/152">https://antirez.com/news/152</a></li>
+<li>Valkey: <a href="https://valkey.io/topics/history/">https://valkey.io/topics/history/</a> , <a href="https://lwn.net/Articles/966631/">https://lwn.net/Articles/966631/</a> , <a href="https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community">https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community</a> , <a href="https://tfir.io/meet-madelyn-olson-the-force-behind-redis-fork-valkey/">https://tfir.io/meet-madelyn-olson-the-force-behind-redis-fork-valkey/</a></li>
+</ul>
+
+  </div>
+  <div class="a-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/db/">#DB</a><a href="/tags/redis/">#Redis</a><a href="/tags/valkey/">#Valkey</a><a href="/tags/antirez/">#Antirez</a><a href="/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/">#오픈소스</a></div>
+  
+  
+  <nav class="a-nav" aria-label="이전·다음 글">
+    <a class="prev" href="/post/dev/dev_2026123002/"><small>← 이전 글</small>온프레미스 → AWS EKS 이관: 5단계 컨테이너 이미지 만들기</a>
+    <a class="next" href="/post/dev/dev_2026123102/"><small>다음 글 →</small>혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</a>
+  </nav>
+  
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2024–2026 Philips413</span>
+    <span>Hugo로 만들고 GitHub Pages로 배포 · <a href="/index.xml">RSS</a></span>
+  </div>
+</footer>
+
+<script src="/js/workbench.min.0df2f30a41fc3e651bb7dcb17ff1bcda0619321cc701aa8cb76c1017541bc617.js" integrity="sha256-DfLzCkH8PmUbt9yxf/G82gYZMhzHAaqMt2wQF1Qbxhc=" data-index="/index.json" defer></script>
+</body>
+</html>

@@ -12,9 +12,16 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Mon, 28 Dec 2026 11:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 11:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/java/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123102/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123102/</guid>
+				<description>&lt;h2 id=&#34;1-책장을-보다가-고른-고양이&#34;&gt;1. 책장을 보다가 고른 고양이&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;tomcat&lt;/code&gt;은 수고양이를 뜻하는 영어 단어다. 웹 서버 이름이 왜 고양이일까? 1990년대 말 Sun Microsystems에서 이 코드를 만든 James Duncan Davidson은 2025년 12월에 &lt;a href=&#34;https://duncan.dev/tomcat&#34;&gt;직접 쓴 글&lt;/a&gt;에서 답을 남겼다. 그의 책장에는 O&amp;rsquo;Reilly의 개발 서적이 꽂혀 있었고, 표지마다 동물이 그려져 있었다.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;So I thought of an animal that was small and could take care of itself: a tomcat.&#xA;(그래서 작으면서도 스스로를 돌볼 수 있는 동물을 떠올렸다. 수고양이였다.)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;당시 Sun의 Java 조직에서는 프로젝트에 코드명을 붙이는 것이 관례였다. Java의 처음 이름은 &lt;code&gt;Oak&lt;/code&gt;였고, JDK 1.2의 코드명은 &lt;code&gt;Playground&lt;/code&gt;였다. Tomcat도 그런 코드명 중 하나였다. 정식 제품 이름으로 지은 것이 아니었다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>가상 스레드는 왜 생겼을까? Go, Python, Java의 동시성 모델 비교</title>
 				<link>https://philips413.github.io/post/dev/dev_2026122802/</link>

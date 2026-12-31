@@ -12,9 +12,86 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 11:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Ant</title>
+				<link>https://philips413.github.io/tags/ant/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/ant/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Jakarta EE</title>
+				<link>https://philips413.github.io/tags/jakarta-ee/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/jakarta-ee/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Java</title>
+				<link>https://philips413.github.io/tags/java/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/java/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Servlet</title>
+				<link>https://philips413.github.io/tags/servlet/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/servlet/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Tomcat</title>
+				<link>https://philips413.github.io/tags/tomcat/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/tomcat/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>개발</title>
+				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>오픈소스</title>
+				<link>https://philips413.github.io/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Antirez</title>
+				<link>https://philips413.github.io/tags/antirez/</link>
+				<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/antirez/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>DB</title>
+				<link>https://philips413.github.io/tags/db/</link>
+				<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/db/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Redis</title>
+				<link>https://philips413.github.io/tags/redis/</link>
+				<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/redis/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Valkey</title>
+				<link>https://philips413.github.io/tags/valkey/</link>
+				<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/valkey/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>AWS</title>
 				<link>https://philips413.github.io/tags/aws/</link>
@@ -58,24 +135,10 @@
 				<description></description>
 			</item>
 			<item>
-				<title>개발</title>
-				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Wed, 30 Dec 2026 12:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>마이그레이션</title>
 				<link>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</link>
 				<pubDate>Wed, 30 Dec 2026 12:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>DB</title>
-				<link>https://philips413.github.io/tags/db/</link>
-				<pubDate>Wed, 30 Dec 2026 10:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/db/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -97,13 +160,6 @@
 				<link>https://philips413.github.io/tags/postgresql/</link>
 				<pubDate>Wed, 30 Dec 2026 10:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/postgresql/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>오픈소스</title>
-				<link>https://philips413.github.io/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/</link>
-				<pubDate>Wed, 30 Dec 2026 10:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -132,13 +188,6 @@
 				<link>https://philips413.github.io/tags/go/</link>
 				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/go/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Java</title>
-				<link>https://philips413.github.io/tags/java/</link>
-				<pubDate>Mon, 28 Dec 2026 11:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/java/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -223,13 +272,6 @@
 				<link>https://philips413.github.io/tags/oracle/</link>
 				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/oracle/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Redis</title>
-				<link>https://philips413.github.io/tags/redis/</link>
-				<pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/redis/</guid>
 				<description></description>
 			</item>
 			<item>

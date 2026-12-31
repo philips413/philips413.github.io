@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기 · 슬기로운 .dev생활</title>
+<meta name="description" content="Tomcat이라는 이름은 O&#39;Reilly 책 표지의 동물에서, Jakarta라는 이름은 회의실에서 왔다. Sun의 주니어 개발자가 만든 코드가 Apache로 간 과정, 표지에 고양이가 실리지 않은 사연, Tomcat을 빌드하려고 만든 Ant까지 당사자의 글로 따라가고 1999년의 Tomcat 3.0을 직접 실행했다.">
+<link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026123102/">
+
+<meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026123102/">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기">
+	<meta property="og:description" content="Tomcat이라는 이름은 O&#39;Reilly 책 표지의 동물에서, Jakarta라는 이름은 회의실에서 왔다. Sun의 주니어 개발자가 만든 코드가 Apache로 간 과정, 표지에 고양이가 실리지 않은 사연, Tomcat을 빌드하려고 만든 Ant까지 당사자의 글로 따라가고 1999년의 Tomcat 3.0을 직접 실행했다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-31T11:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-31T11:00:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="Tomcat">
+		<meta property="article:tag" content="Java">
+		<meta property="article:tag" content="Servlet">
+		<meta property="article:tag" content="Jakarta EE">
+		<meta property="article:tag" content="Ant">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="/css/workbench.min.6520965cfadb9c18c988cb61fa53f05aae6faa12e943b2cb1010963444301d04.css" integrity="sha256-ZSCWXPrbnBjJiMth&#43;lPwWq5vqhLpQ7LLEBCWNEQwHQQ=">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">슬기로운 <code>.dev</code>생활</a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="/post/" aria-current="page">글</a>
+      <a href="/categories/%EB%8F%85%EC%84%9C/">독서</a>
+      <a href="/about/">소개</a>
+    </nav>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="글 검색" autocomplete="off" aria-controls="results">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="results" id="results" role="region" aria-live="polite" hidden></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="다크 모드 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow"><article class="article">
+  <a class="back" href="/post/">← 모든 글</a>
+  <h1>혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</h1>
+  <p class="a-meta">
+    <time datetime="2026-12-31">2026.12.31</time>
+    <span>약 7분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/server/">Server</a><a class="cat" href="/categories/tomcat/">Tomcat</a><a href="/series/server/">시리즈 · Server</a>
+  </p>
+  
+  <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-책장을-보다가-고른-고양이">1. 책장을 보다가 고른 고양이</a>
+      <ul>
+        <li><a href="#1-1-정작-표지에는-고양이가-없었다">1-1. 정작 표지에는 고양이가 없었다</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-교회와-국가-사이에서-태어난-코드">2. 교회와 국가 사이에서 태어난 코드</a>
+      <ul>
+        <li><a href="#2-1-다이키리-여름">2-1. 다이키리 여름</a></li>
+        <li><a href="#2-2-주니어-개발자가-새로-쓴-참조-구현">2-2. 주니어 개발자가 새로 쓴 참조 구현</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-회의실-이름이-프로젝트-이름이-되다">3. 회의실 이름이 프로젝트 이름이 되다</a>
+      <ul>
+        <li><a href="#3-1-그-회의실에서-steve-jobs가-쫓겨났다는-소문">3-1. 그 회의실에서 Steve Jobs가 쫓겨났다는 소문</a></li>
+        <li><a href="#3-2-방은-돌려줬지만-이름은-남았다">3-2. 방은 돌려줬지만 이름은 남았다</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-고양이를-빌드하려고-개미를-만들었다">4. 고양이를 빌드하려고 개미를 만들었다</a></li>
+    <li><a href="#5-1999년의-tomcat은-지금도-실행된다">5. 1999년의 Tomcat은 지금도 실행된다</a>
+      <ul>
+        <li><a href="#5-1-고양이는-27년-동안-거의-늙지-않았다">5-1. 고양이는 27년 동안 거의 늙지 않았다</a></li>
+        <li><a href="#5-2-옛날-서블릿을-새-tomcat에-넣으면">5-2. 옛날 서블릿을 새 Tomcat에 넣으면</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-결론">6. 결론</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav></nav>
+  
+  <div class="prose">
+    <h2 id="1-책장을-보다가-고른-고양이">1. 책장을 보다가 고른 고양이</h2>
+<p><code>tomcat</code>은 수고양이를 뜻하는 영어 단어다. 웹 서버 이름이 왜 고양이일까? 1990년대 말 Sun Microsystems에서 이 코드를 만든 James Duncan Davidson은 2025년 12월에 <a href="https://duncan.dev/tomcat">직접 쓴 글</a>에서 답을 남겼다. 그의 책장에는 O&rsquo;Reilly의 개발 서적이 꽂혀 있었고, 표지마다 동물이 그려져 있었다.</p>
+<blockquote>
+<p>So I thought of an animal that was small and could take care of itself: a tomcat.
+(그래서 작으면서도 스스로를 돌볼 수 있는 동물을 떠올렸다. 수고양이였다.)</p>
+</blockquote>
+<p>당시 Sun의 Java 조직에서는 프로젝트에 코드명을 붙이는 것이 관례였다. Java의 처음 이름은 <code>Oak</code>였고, JDK 1.2의 코드명은 <code>Playground</code>였다. Tomcat도 그런 코드명 중 하나였다. 정식 제품 이름으로 지은 것이 아니었다.</p>
+<h3 id="1-1-정작-표지에는-고양이가-없었다">1-1. 정작 표지에는 고양이가 없었다</h3>
+<p>동물 표지에서 이름을 따왔으니, 언젠가 O&rsquo;Reilly 책 표지에 수고양이가 실릴 법하다. 기회도 있었다. Jason Hunter가 쓴 O&rsquo;Reilly의 서블릿 책이다. 그런데 초판 표지에 실린 것은 <a href="https://www.oreilly.com/library/view/java-servlet-programming/156592391X/co01.html">구리 찻주전자</a>였다. 동물도 아니었다. Davidson에 따르면 O&rsquo;Reilly가 몇 년 동안 Java 책에만 다른 주제의 표지를 썼기 때문이다.</p>
+<p>2판에서는 동물이 돌아왔다. 이번에는 <a href="https://www.oreilly.com/library/view/java-servlet-programming/0596000405/co02.html">유럽 불곰</a>이었다. Davidson이 나중에 들은 이유는 수고양이가 <strong>너무 뻔해서</strong>였다. 그는 이 대목을 &ldquo;아깝다(What a miss&hellip;)&ldquo;라는 말로 맺었다.</p>
+<p>Tomcat만 다룬 책도 나왔다. 제목부터 《Tomcat: The Definitive Guide》다. 표지의 동물은 고양잇과이기는 했다. <a href="https://www.oreilly.com/library/view/tomcat-the-definitive/9780596101060/co02.html">눈표범</a>이다.</p>
+<h2 id="2-교회와-국가-사이에서-태어난-코드">2. 교회와 국가 사이에서 태어난 코드</h2>
+<p><img src="/images/2026/tomcat-01-names.png" alt="Tomcat과 Jakarta의 주요 사건" width="1500" height="1655" loading="lazy" decoding="async"><br>
+<small><em>그림 1. Tomcat과 Jakarta라는 이름에 있었던 일. 1999년 6월 회의실 이름이 프로젝트 이름이 됐고, 그 이름은 프로젝트가 끝난 뒤에도 남았다.</em></small></p>
+<h3 id="2-1-다이키리-여름">2-1. 다이키리 여름</h3>
+<p>Davidson은 1997년 Sun의 Java 조직 <code>JavaSoft</code>에 합류해 Java Web Server를 개발했다. 서블릿은 원래 이 제품의 확장 기능이었다. <code>서블릿(Servlet)</code>은 웹 요청을 받아 응답을 만드는 Java 프로그램의 표준이고, 이 프로그램을 실행하는 서버가 서블릿 컨테이너다. Tomcat이 바로 서블릿 컨테이너다.</p>
+<p>그런데 입사하고 몇 달 뒤 많은 프로젝트가 멈췄다. 경영진은 직원들이 떠나는 것을 원하지 않았지만 다음 계획도 없었다. 한 동료는 이 시기를 칵테일 이름을 따서 &ldquo;다이키리 여름(Daiquiri Summer)&ldquo;이라고 불렀다.</p>
+<p>문제는 Sun의 위치였다. IBM, Oracle, Netscape는 Java를 함께 키우는 협력사이면서 서버 시장의 경쟁사였다. Java 표준을 정하는 조직이 서버 제품까지 팔면 협력사가 좋아할 리 없다. 그래서 Sun은 조직을 나눴다. JavaSoft는 플랫폼을 정의하고 알리는 <strong>&ldquo;교회&rdquo;</strong>, 제품을 파는 쪽은 **&ldquo;국가&rdquo;**였다. 정교분리다. Java Web Server는 국가로 넘어갔고, Davidson은 교회에 남았다.</p>
+<h3 id="2-2-주니어-개발자가-새로-쓴-참조-구현">2-2. 주니어 개발자가 새로 쓴 참조 구현</h3>
+<p>교회에 남은 그에게 서블릿 표준을 정리하는 일이 맡겨졌다. 표준에는 문서만이 아니라 <code>참조 구현(reference implementation)</code>도 필요하다. 표준대로 만들면 이렇게 동작한다는 것을 보여 주는 기준 코드다.</p>
+<p>기존 참조 구현에는 상용 제품이 된 Java Web Server의 코드가 섞여 있었다. 그는 물려받은 코드 없이 <a href="https://www.oreilly.com/library/view/ant-the-definitive/0596001843/pr01.html">처음부터 새로 작성했다</a>. 그가 2002년에 쓴 글에 따르면 이 일을 맡은 때는 1998년 중반이다. 이 코드에 붙인 이름이 Tomcat이다.</p>
+<p>그는 처음부터 오픈 소스로 공개하고 싶어 했다. 경영진은 망설였다. 이 작은 것을 공개하면 <strong>Java 전체를 공개하라는 압력</strong>이 커질까 봐서였다. Davidson은 그렇게 되면 오히려 좋겠다고 생각했지만 회사의 방침을 따랐다.</p>
+<p>코드는 JSDK라는 개발 도구의 새 버전으로 배포됐다. 코드명은 숨겨지지 않았다. 외부 개발자들이 패키지를 열어 보고 곧 Tomcat이라는 이름을 찾아냈다. 소스를 공개할 수 없느냐는 문의도 이어졌다.</p>
+<h2 id="3-회의실-이름이-프로젝트-이름이-되다">3. 회의실 이름이 프로젝트 이름이 되다</h2>
+<p>1999년이 되자 분위기가 바뀌었다. JavaSoft는 Apache의 오픈 소스 개발자들과 일하는 장점을 알게 됐고, Davidson은 Tomcat을 기증하는 협상을 시작해도 된다는 허락을 받았다. 그 뒤로 그는 너무 많은 시간을 법무팀과의 회의에서 보냈다고 한다.</p>
+<p>결정적인 역할을 한 것은 마감이었다. Sun의 개발자 행사 JavaOne에서 발표하기로 한 것이다. 1999년 6월 15일 개막 기조연설에서 Java의 창시자 James Gosling과 Apache의 공동 설립자 Brian Behlendorf가 <a href="https://www.infoworld.com/article/2163575/sun-and-apache-team-up-to-deliver-servlet-and-jsp-code.html">공동 발표</a>를 했다. Sun이 서블릿과 JSP의 참조 구현을 Apache에 제공하고, Apache가 오픈 소스로 공개한다는 내용이었다. Apache에 이미 있던 서블릿 프로젝트 JServ도 Tomcat과 합치기로 했다.</p>
+<blockquote>
+<p>It was a huge moment. I couldn&rsquo;t believe we&rsquo;d actually done it.
+(엄청난 순간이었다. 우리가 정말 해냈다는 것이 믿기지 않았다.)</p>
+</blockquote>
+<p>전체 프로젝트의 이름은 <code>Jakarta</code>로 정했다. 인도네시아와는 관계가 없다. <strong>협상 회의를 대부분 진행한 Sun 회의실의 이름</strong>이다. 서블릿 쪽 코드는 코드명 Tomcat을 그대로 이어받았다.</p>
+<h3 id="3-1-그-회의실에서-steve-jobs가-쫓겨났다는-소문">3-1. 그 회의실에서 Steve Jobs가 쫓겨났다는 소문</h3>
+<p>Jakarta 회의실이 있던 쿠퍼티노의 건물에는 앞선 주인이 있었다. Davidson의 글에 따르면 1982년부터 1993년까지 <strong>Apple의 본사</strong>였다. 그리고 그는 몇 사람에게서 이런 이야기를 들었다고 전한다. 1985년 Steve Jobs가 Apple에서 쫓겨난 회의실이 바로 Jakarta였다는 것이다.</p>
+<p>그도 전해 들은 이야기라고 조건을 달았고, 다른 기록에서는 확인하지 못했다. 사실이라면 Apple의 창업자를 내보낸 방에서 Java 오픈 소스가 시작된 셈이다. 건물은 <a href="https://www.globest.com/2002/08/28/from-apple-to-sun-and-back-again">2002년 Sun이 Apple에 다시 빌려주면서</a> 옛 주인에게 돌아갔다.</p>
+<h3 id="3-2-방은-돌려줬지만-이름은-남았다">3-2. 방은 돌려줬지만 이름은 남았다</h3>
+<p>발표했다고 바로 코드가 공개된 것은 아니다. 법무 검토와 내부 검토에 몇 달이 더 걸렸다. Davidson은 내부의 질문 중 일부는 타당했고, 일부는 방해에 가까웠다고 적었다. Tomcat 3.0 소스에 남아 있는 버전 관리 기록은 <strong>1999년 10월 9일</strong>부터 시작한다. 첫 릴리스 <a href="https://tomcat.apache.org/heritage.html">Tomcat 3.0</a>의 파일에는 12월 15일이라는 날짜가 찍혀 있다.</p>
+<p>Jakarta 프로젝트는 Java 오픈 소스의 중심이 됐다. Ant, Struts, Maven 같은 이름이 여기에서 자랐다. 하위 프로젝트들은 하나씩 독립했고 Tomcat도 2005년에 나갔다. Jakarta 자체는 남은 프로젝트가 없어져 2011년 12월에 <a href="https://attic.apache.org/projects/jakarta.html">종료됐다</a>.</p>
+<p>그런데 이름은 한 번 더 쓰인다. 2018년 Java의 기업용 표준인 Java EE가 새 이름을 찾을 때, Apache가 쓰지 않던 Jakarta라는 이름을 <a href="https://www.infoq.com/news/2018/03/java-ee-becomes-jakarta-ee">넘겨주기로 했다</a>. 약 7,000명이 참여한 투표에서 64%가 넘게 찬성해 <code>Jakarta EE</code>가 됐다. 요즘 Spring 코드에서 보는 이 줄의 jakarta가 그 이름이다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">jakarta.servlet.http.HttpServletRequest</span><span class="p">;</span><span class="w">
+</span></span></span></code></pre></div><p>쿠퍼티노 회의실의 이름을 전 세계 Java 개발자가 매일 입력하고 있다.</p>
+<h2 id="4-고양이를-빌드하려고-개미를-만들었다">4. 고양이를 빌드하려고 개미를 만들었다</h2>
+<p>Tomcat의 참조 구현에는 조건이 하나 있었다. 100% Pure Java 인증을 받으려면 <a href="https://www.oreilly.com/library/view/ant-the-definitive/0596001843/pr01.html">서로 다른 플랫폼 세 곳에서 실행돼야 했다</a>. Davidson은 Solaris, Windows, Mac OS를 골랐다. 코드는 Java라서 괜찮았지만 빌드가 문제였다. 당시 널리 쓰던 빌드 도구 <code>make</code>는 운영체제의 셸 명령에 의존했다. 탭 앞에 공백 하나만 섞여도 명령이 실행되지 않는 것도 <a href="https://ant.apache.org/manual/intro.html">골칫거리</a>였다.</p>
+<p>그래서 빌드 도구를 직접 만들었다. 《Ant in Action》의 <a href="https://livebook.manning.com/book/ant-in-action/foreword-to-the-first-edition">추천사</a>는 이 도구가 <strong>비행기 안에서</strong> 간단한 임시방편으로 시작됐다고 전한다. 이름은 <code>Ant</code>, Davidson의 설명으로는 <a href="https://ant.apache.org/faq.html#history">&ldquo;Another Neat Tool(또 하나의 쓸 만한 도구)&rdquo;</a>의 약자다. 작지만 자기 몸무게의 몇 배를 나르는 개미라는 설명은 나중에 붙었다.</p>
+<p>Ant는 Tomcat 코드의 일부로 Apache에 들어갔다. Tomcat 3.0 배포 파일의 <code>lib</code> 폴더에도 <code>ant.jar</code>가 들어 있다. 2000년 1월에는 별도 프로젝트로 독립했고, 한동안 Java 빌드의 사실상 표준이 됐다.</p>
+<p>그런데 Ant의 XML 설정 파일은 많은 개발자를 괴롭히기도 했다. 만든 사람도 생각이 바뀌었다. 2004년에 그가 쓴 글을 한 메일링 리스트 참여자가 <a href="https://groups.google.com/g/javaposse/c/gHkScuqknQM">이렇게 옮겨 두었다</a>.</p>
+<blockquote>
+<p>If I knew then what I knew now, I would have tried using a real scripting language
+(지금 아는 것을 그때 알았다면, 진짜 스크립트 언어를 써 봤을 것이다.)</p>
+</blockquote>
+<h2 id="5-1999년의-tomcat은-지금도-실행된다">5. 1999년의 Tomcat은 지금도 실행된다</h2>
+<p>Apache는 오래된 릴리스도 보관한다. <a href="https://archive.apache.org/dist/tomcat/tomcat-3/archive/v3.0/">보관소</a>에서 Tomcat 3.0을 내려받아 2026년의 Java 21에서 실행했다. 다시 컴파일하지 않은, 27년 전의 파일 그대로다. 오래된 버전은 보안 문제가 있으니 외부에 공개된 서버에서는 실행하지 말아야 한다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ curl -i http://localhost:8080/
+</span></span><span class="line"><span class="cl">HTTP/1.0 200 OK
+</span></span><span class="line"><span class="cl">Last-Modified: Wed, 15 Dec 01999 23:09:26 GMT
+</span></span><span class="line"><span class="cl">Date: Thu, 31 Dec 02026 02:27:02 GMT
+</span></span><span class="line"><span class="cl">Servlet-Engine: Tomcat Web Server/3.0 (JSP 1.1; Servlet 2.2; Java 21.0.13.1; ...)
+</span></span></code></pre></div><p>정말 실행된다. 기본 포트는 이때도 8080이었다. 그런데 연도가 이상하다. <strong>01999년</strong>과 <strong>02026년</strong>이다. 소스를 보니 날짜 형식의 연도를 <code>yyyy</code>가 아니라 <code>yyyyy</code>로 다섯 자리를 적었다. 세상이 Y2K 문제로 긴장하던 1999년 12월에 나온 서버가 Y10K까지 대비한 셈이다. 물론 의도한 것은 아니고 오타일 것이다.</p>
+<p>첫 화면의 첫 문장에도 오타가 있다. <code>This the the default Tomcat home page.</code> is가 빠지고 the가 두 번 들어갔다.</p>
+<h3 id="5-1-고양이는-27년-동안-거의-늙지-않았다">5-1. 고양이는 27년 동안 거의 늙지 않았다</h3>
+<p>이 첫 화면에는 로고도 있다. 줄무늬가 있는 노란 고양이가 앞발을 뻗고 몸을 낮춘 그림이다. 2026년의 Tomcat 11.0.30에 들어 있는 로고와 나란히 놓아 봤다. 자세도, 줄무늬도, 꼬리도 같다. 눈에 띄는 차이는 오른쪽 위에 붙은 <strong>™ 표시</strong>뿐이다. Davidson이 떠난 뒤에도 고양이는 이름처럼 스스로를 잘 돌본 모양이다.</p>
+<p>아쉽게도 이 그림을 누가 그렸는지는 찾지 못했다. 공식 문서와 Davidson의 글에도 나오지 않는다. 적어도 첫 릴리스부터 함께 있었다는 것만 확인했다.</p>
+<h3 id="5-2-옛날-서블릿을-새-tomcat에-넣으면">5-2. 옛날 서블릿을 새 Tomcat에 넣으면</h3>
+<p>Tomcat 3.0에는 요청 정보를 보여 주는 <code>SnoopServlet</code>이 들어 있다. 소스의 작성자는 Davidson, 그리고 찻주전자 책을 쓴 Jason Hunter다. 이 서블릿은 Tomcat 3.0과 Java 21에서 정상으로 응답했다. 반면 JSP 예제는 500 에러가 났다. JSP를 컴파일할 때 쓰던 JDK 내부 클래스가 Java 21에는 없기 때문이다.</p>
+<p>같은 <code>SnoopServlet.class</code>를 Tomcat 11에 배포해 봤다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">HTTP/1.1 500
+</span></span><span class="line"><span class="cl">java.lang.NoClassDefFoundError: javax/servlet/http/HttpServlet
+</span></span></code></pre></div><p>이번에는 서블릿이 동작하지 않는다. Tomcat 11에는 <code>javax.servlet</code>이 없고 <code>jakarta.servlet</code>만 있다. 27년 전의 서블릿을 막은 것은 문법도 성능도 아니라 <strong>이름</strong>이었다. 회의실 이름이 어쩌다 코드의 호환성까지 갈라놓았는지는 이 시리즈에서 따로 다룬다.</p>
+<h2 id="6-결론">6. 결론</h2>
+<p>Tomcat의 시작에는 거창한 이름이 하나도 없다. Tomcat은 책장에서, Jakarta는 회의실에서, Ant는 &ldquo;또 하나의 도구&quot;라는 말에서 왔다. 코드를 만든 사람도 스타 개발자가 아니었다. Davidson은 지금도 Java Web Server 팀의 주니어였던 자신에게 어떻게 그런 기회가 왔는지 모르겠다고 적었다.</p>
+<p>오래 남은 이유는 이름보다 그다음 행동에 있다고 생각한다. 그는 코드를 Apache에 넘긴 뒤 다른 개발자들이 자기 것으로 만들 수 있도록 한발 물러났다. <a href="/post/dev/dev_2026123001/">PostgreSQL</a>의 코드를 관계없는 사람들이 이어받았듯, Tomcat도 곧 Craig McClanahan이 이끄는 사람들이 새로 작성했다. 그 새 코드의 이름이 <code>Catalina</code>다. 로그 파일 <code>catalina.out</code>에서 본 바로 그 이름이고, 여기에도 섬과 고양이가 등장한다. 다음 글에서 이어 간다.</p>
+<h2 id="reference">Reference</h2>
+<p>2026년 12월 31일에 확인했다. 로고는 상표 사용 조건 때문에 이미지로 싣지 않았다. 모양은 <a href="https://tomcat.apache.org/">Apache Tomcat 공식 사이트</a>에서 볼 수 있다. Apache Tomcat, Tomcat, Apache는 Apache Software Foundation의 상표다.</p>
+<ul>
+<li>이름과 시작: <a href="https://duncan.dev/tomcat">https://duncan.dev/tomcat</a> , <a href="https://tomcat.apache.org/heritage.html">https://tomcat.apache.org/heritage.html</a> , <a href="https://www.oreilly.com/library/view/ant-the-definitive/0596001843/pr01.html">https://www.oreilly.com/library/view/ant-the-definitive/0596001843/pr01.html</a></li>
+<li>책 표지: <a href="https://www.oreilly.com/library/view/java-servlet-programming/156592391X/co01.html">https://www.oreilly.com/library/view/java-servlet-programming/156592391X/co01.html</a> , <a href="https://www.oreilly.com/library/view/java-servlet-programming/0596000405/co02.html">https://www.oreilly.com/library/view/java-servlet-programming/0596000405/co02.html</a> , <a href="https://www.oreilly.com/library/view/tomcat-the-definitive/9780596101060/co02.html">https://www.oreilly.com/library/view/tomcat-the-definitive/9780596101060/co02.html</a></li>
+<li>Jakarta: <a href="https://www.infoworld.com/article/2163575/sun-and-apache-team-up-to-deliver-servlet-and-jsp-code.html">https://www.infoworld.com/article/2163575/sun-and-apache-team-up-to-deliver-servlet-and-jsp-code.html</a> , <a href="https://attic.apache.org/projects/jakarta.html">https://attic.apache.org/projects/jakarta.html</a> , <a href="https://www.infoq.com/news/2018/03/java-ee-becomes-jakarta-ee">https://www.infoq.com/news/2018/03/java-ee-becomes-jakarta-ee</a> , <a href="https://www.globest.com/2002/08/28/from-apple-to-sun-and-back-again">https://www.globest.com/2002/08/28/from-apple-to-sun-and-back-again</a></li>
+<li>Ant: <a href="https://ant.apache.org/faq.html">https://ant.apache.org/faq.html</a> , <a href="https://ant.apache.org/manual/intro.html">https://ant.apache.org/manual/intro.html</a> , <a href="https://livebook.manning.com/book/ant-in-action/foreword-to-the-first-edition">https://livebook.manning.com/book/ant-in-action/foreword-to-the-first-edition</a> , <a href="https://groups.google.com/g/javaposse/c/gHkScuqknQM">https://groups.google.com/g/javaposse/c/gHkScuqknQM</a></li>
+<li>직접 실행한 버전: <a href="https://archive.apache.org/dist/tomcat/tomcat-3/archive/v3.0/">https://archive.apache.org/dist/tomcat/tomcat-3/archive/v3.0/</a> , <a href="https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/">https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/</a></li>
+<li>로고 사용 조건: <a href="https://apache.org/foundation/marks/">https://apache.org/foundation/marks/</a></li>
+</ul>
+
+  </div>
+  <div class="a-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/tomcat/">#Tomcat</a><a href="/tags/java/">#Java</a><a href="/tags/servlet/">#Servlet</a><a href="/tags/jakarta-ee/">#Jakarta EE</a><a href="/tags/ant/">#Ant</a><a href="/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/">#오픈소스</a></div>
+  
+  
+  <nav class="a-nav" aria-label="이전·다음 글">
+    <a class="prev" href="/post/dev/dev_2026123101/"><small>← 이전 글</small>포트 6379에 숨은 이름, 만든 사람이 떠났다가 돌아온 Redis 이야기</a>
+    
+  </nav>
+  
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2024–2026 Philips413</span>
+    <span>Hugo로 만들고 GitHub Pages로 배포 · <a href="/index.xml">RSS</a></span>
+  </div>
+</footer>
+
+<script src="/js/workbench.min.0df2f30a41fc3e651bb7dcb17ff1bcda0619321cc701aa8cb76c1017541bc617.js" integrity="sha256-DfLzCkH8PmUbt9yxf/G82gYZMhzHAaqMt2wQF1Qbxhc=" data-index="/index.json" defer></script>
+</body>
+</html>
