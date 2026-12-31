@@ -12,9 +12,30 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Thu, 31 Dec 2026 11:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 13:10:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>서버에 앱을 넣다가, 앱에 서버를 넣다: Spring Boot 속으로 들어간 Tomcat</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123105/</link>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123105/</guid>
+				<description>&lt;h2 id=&#34;1-설치한-적-없는-tomcat이-실행됐다&#34;&gt;1. 설치한 적 없는 Tomcat이 실행됐다&lt;/h2&gt;&#xA;&lt;p&gt;Spring Boot로 만든 앱을 처음 실행하면 로그에 이런 줄이 나온다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Tomcat initialized with port 8080 (http)&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Starting service [Tomcat]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Starting Servlet engine: [Apache Tomcat/11.0.30]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Tomcat started on port 8080 (http) with context path &amp;#39;/&amp;#39;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Tomcat을 내려받은 적도, &lt;code&gt;catalina.sh&lt;/code&gt;를 실행한 적도 없다. 어디에 있었을까? Spring Boot 4.2.1로 화면에 한 단어만 출력하는 앱을 만들어 JAR 파일을 열어 봤다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;BOOT-INF/lib/tomcat-embed-core-11.0.30.jar&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;BOOT-INF/lib/tomcat-embed-el-11.0.30.jar&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;BOOT-INF/lib/tomcat-embed-websocket-11.0.30.jar&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Tomcat이 앱 안에 들어 있었다.&lt;/strong&gt; 약 20MB인 파일에서 4MB 남짓이 Tomcat이다. 예전에는 Tomcat을 설치하고 그 안에 앱을 넣었다. 언제부터 안과 밖이 바뀌었을까?&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123104/</link>
+				<pubDate>Thu, 31 Dec 2026 13:05:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123104/</guid>
+				<description>&lt;h2 id=&#34;1-기능은-그대로인데-전부-깨졌다&#34;&gt;1. 기능은 그대로인데 전부 깨졌다&lt;/h2&gt;&#xA;&lt;p&gt;Tomcat 9에서 잘 돌던 애플리케이션을 Tomcat 10에 그대로 올리면 이런 에러를 만난다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;java.lang.NoClassDefFoundError: javax/servlet/http/HttpServlet&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;서블릿이 없어진 것이 아니다. &lt;code&gt;javax.servlet&lt;/code&gt;이 &lt;code&gt;jakarta.servlet&lt;/code&gt;으로 이름만 바뀌었다. 새 이름의 출처는 &lt;a href=&#34;https://philips413.github.io/post/dev/dev_2026123102/&#34;&gt;첫 글&lt;/a&gt;에서 본 Sun의 회의실이다. 그런데 20년 넘게 쓰던 이름을 왜 바꿨을까? 더 좋은 이름이어서가 아니다. &lt;strong&gt;옛 이름을 쓸 권리가 없었기 때문이다.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-코드는-받았지만-이름은-받지-못했다&#34;&gt;2. 코드는 받았지만 이름은 받지 못했다&lt;/h2&gt;&#xA;&lt;h3 id=&#34;2-1-java-ee가-jakarta-ee가-되기까지&#34;&gt;2-1. Java EE가 Jakarta EE가 되기까지&lt;/h3&gt;&#xA;&lt;p&gt;Java의 기업용 표준인 Java EE는 Sun을 인수한 Oracle이 관리했다. 2017년 Oracle은 이를 비영리단체 Eclipse 재단에 &lt;a href=&#34;https://www.infoq.com/news/2019/05/end-of-javax-package/&#34;&gt;넘기기로 했다&lt;/a&gt;. 코드와 표준은 옮겨졌지만 Java라는 상표는 Oracle에 남았다. 그래서 새 이름이 필요했다.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123103/</link>
+				<pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123103/</guid>
+				<description>&lt;h2 id=&#34;1-tomcat을-켰는데-catalina가-시작됐다&#34;&gt;1. Tomcat을 켰는데 Catalina가 시작됐다&lt;/h2&gt;&#xA;&lt;p&gt;Tomcat을 기동하면 로그에 이런 줄이 나온다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Starting service [Catalina]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Starting Servlet engine: [Apache Tomcat/11.0.30]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;실행 스크립트는 &lt;code&gt;catalina.sh&lt;/code&gt;, 로그 파일은 &lt;code&gt;catalina.out&lt;/code&gt;, 환경 변수는 &lt;code&gt;CATALINA_HOME&lt;/code&gt;이다. 분명 Tomcat을 설치했는데 곳곳에 다른 이름이 있다. Catalina는 누구일까?&lt;/p&gt;&#xA;&lt;p&gt;답은 &lt;strong&gt;섬&lt;/strong&gt;이다. 캘리포니아 남부 앞바다의 Catalina 섬이다. 이름을 붙인 Craig McClanahan의 &lt;a href=&#34;https://raibledesigns.com/rd/entry/a_bit_of_tomcat_history&#34;&gt;설명&lt;/a&gt;이 2003년 한 블로그에 남아 있다. 그는 원본 코드의 대부분을 자기가 썼으니 이름도 자기가 냈다고 밝히고, 이유는 평범하지만(mundane) 기록으로 남긴다며 세 가지를 적었다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</title>
 				<link>https://philips413.github.io/post/dev/dev_2026123102/</link>

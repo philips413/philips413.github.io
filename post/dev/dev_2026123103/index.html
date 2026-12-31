@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼 · 슬기로운 .dev생활</title>
+<meta name="description" content="Tomcat 로그에는 왜 Catalina가 나올까? 섬과 고양이를 좋아한 개발자가 붙인 이름 Catalina, JSP를 숨긴 이름 Jasper, 유래를 찾지 못한 Coyote. 그리고 Tomcat 3.3과 4.0이 이름을 두고 다투다 5.0에서 다시 만난 과정을 당시 메일과 회의록으로 따라갔다.">
+<link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026123103/">
+
+<meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026123103/">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼">
+	<meta property="og:description" content="Tomcat 로그에는 왜 Catalina가 나올까? 섬과 고양이를 좋아한 개발자가 붙인 이름 Catalina, JSP를 숨긴 이름 Jasper, 유래를 찾지 못한 Coyote. 그리고 Tomcat 3.3과 4.0이 이름을 두고 다투다 5.0에서 다시 만난 과정을 당시 메일과 회의록으로 따라갔다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-31T13:00:00+09:00">
+		<meta property="article:modified_time" content="2026-12-31T13:00:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="Tomcat">
+		<meta property="article:tag" content="Java">
+		<meta property="article:tag" content="Catalina">
+		<meta property="article:tag" content="Coyote">
+		<meta property="article:tag" content="Jasper">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123105/">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123104/">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123102/">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="/css/workbench.min.6520965cfadb9c18c988cb61fa53f05aae6faa12e943b2cb1010963444301d04.css" integrity="sha256-ZSCWXPrbnBjJiMth&#43;lPwWq5vqhLpQ7LLEBCWNEQwHQQ=">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">슬기로운 <code>.dev</code>생활</a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="/post/" aria-current="page">글</a>
+      <a href="/categories/%EB%8F%85%EC%84%9C/">독서</a>
+      <a href="/about/">소개</a>
+    </nav>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="글 검색" autocomplete="off" aria-controls="results">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="results" id="results" role="region" aria-live="polite" hidden></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="다크 모드 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow"><article class="article">
+  <a class="back" href="/post/">← 모든 글</a>
+  <h1>catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼</h1>
+  <p class="a-meta">
+    <time datetime="2026-12-31">2026.12.31</time>
+    <span>약 5분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/server/">Server</a><a class="cat" href="/categories/tomcat/">Tomcat</a><a href="/series/server/">시리즈 · Server</a>
+  </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>2/4</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026123102/">혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</a></li>
+      <li><b aria-current="page">catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼</b></li>
+      <li><a href="/post/dev/dev_2026123104/">javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿</a></li>
+      <li><a href="/post/dev/dev_2026123105/">서버에 앱을 넣다가, 앱에 서버를 넣다: Spring Boot 속으로 들어간 Tomcat</a></li>
+    </ol>
+  </details>
+  
+  <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-tomcat을-켰는데-catalina가-시작됐다">1. Tomcat을 켰는데 Catalina가 시작됐다</a>
+      <ul>
+        <li><a href="#1-1-쓰지-않은-avalon의-흔적">1-1. 쓰지 않은 Avalon의 흔적</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-스택-트레이스에-사는-세-식구">2. 스택 트레이스에 사는 세 식구</a>
+      <ul>
+        <li><a href="#2-1-jasper-이름-속에-숨은-jsp">2-1. Jasper: 이름 속에 숨은 JSP</a></li>
+        <li><a href="#2-2-coyote-이유를-찾지-못한-이름">2-2. Coyote: 이유를 찾지 못한 이름</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-tomcat-33은-존재하지-않습니다">3. &ldquo;Tomcat 3.3은 존재하지 않습니다&rdquo;</a>
+      <ul>
+        <li><a href="#3-1-혁명을-허락하는-규칙">3-1. 혁명을 허락하는 규칙</a></li>
+        <li><a href="#3-2-옛-코드를-놓지-않은-사람들">3-2. 옛 코드를 놓지 않은 사람들</a></li>
+        <li><a href="#3-3-이름은-누구의-것인가">3-3. 이름은 누구의 것인가</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-코요테가-놓은-다리">4. 코요테가 놓은 다리</a></li>
+    <li><a href="#5-결론">5. 결론</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav></nav>
+  
+  <div class="prose">
+    <h2 id="1-tomcat을-켰는데-catalina가-시작됐다">1. Tomcat을 켰는데 Catalina가 시작됐다</h2>
+<p>Tomcat을 기동하면 로그에 이런 줄이 나온다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Starting service [Catalina]
+</span></span><span class="line"><span class="cl">Starting Servlet engine: [Apache Tomcat/11.0.30]
+</span></span></code></pre></div><p>실행 스크립트는 <code>catalina.sh</code>, 로그 파일은 <code>catalina.out</code>, 환경 변수는 <code>CATALINA_HOME</code>이다. 분명 Tomcat을 설치했는데 곳곳에 다른 이름이 있다. Catalina는 누구일까?</p>
+<p>답은 <strong>섬</strong>이다. 캘리포니아 남부 앞바다의 Catalina 섬이다. 이름을 붙인 Craig McClanahan의 <a href="https://raibledesigns.com/rd/entry/a_bit_of_tomcat_history">설명</a>이 2003년 한 블로그에 남아 있다. 그는 원본 코드의 대부분을 자기가 썼으니 이름도 자기가 냈다고 밝히고, 이유는 평범하지만(mundane) 기록으로 남긴다며 세 가지를 적었다.</p>
+<ul>
+<li><strong>섬이 좋아서</strong>: 그 근처에 살지도 않는데, 읽고 본 Catalina 섬이 늘 마음에 들었다.</li>
+<li><strong>말장난을 하려고</strong>: 섬에는 Avalon이라는 마을이 있다. 처음에는 내부 구조에 Apache의 <code>Avalon</code> 프레임워크를 쓰려고 했다. 이름이 맞아떨어질 뻔했지만 그렇게 되지 않았다.</li>
+<li><strong>고양이 때문에</strong>: 코딩할 때 무릎 위를 돌아다니는 고양이들이 있다. 공백이 모자란다 싶으면 직접 더 넣어 준다. 스페이스 바를 누르는 데 손가락은 필요 없다고 그는 덧붙였다.</li>
+</ul>
+<p>섬 이름 안에 고양이(Cat)가 들어 있는 것도 우연은 아닐 것 같지만, 이건 내 짐작이다.</p>
+<h3 id="1-1-쓰지-않은-avalon의-흔적">1-1. 쓰지 않은 Avalon의 흔적</h3>
+<p>정말 Avalon을 쓰려고 했을까? Apache 보관소에서 2001년의 <a href="https://archive.apache.org/dist/tomcat/tomcat-4/archive/v4.0/src/">Tomcat 4.0 소스</a>를 내려받아 찾아봤다. <code>catalina.conf.xml</code>이라는 설정 파일이 남아 있었다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;avalon&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&lt;block</span> <span class="na">class=</span><span class="s">&#34;org.apache.catalina.startup.CatalinaBlock&#34;</span> <span class="na">name=</span><span class="s">&#34;catalina&#34;</span> <span class="nt">&gt;</span>
+</span></span></code></pre></div><p>그런데 여기에 적힌 <code>CatalinaBlock</code> 클래스는 소스에 없다. 할 일 목록에도 Avalon 지원이 있지만 담당자 칸은 비어 있다. 섬으로 가는 배는 준비했는데 아무도 타지 않은 셈이다.</p>
+<h2 id="2-스택-트레이스에-사는-세-식구">2. 스택 트레이스에 사는 세 식구</h2>
+<p><img src="/images/2026/tomcat-02-names.png" alt="요청 하나가 지나가는 Tomcat의 내부 구성" width="1500" height="1055" loading="lazy" decoding="async"><br>
+<small><em>그림 1. JSP 요청 하나를 처리하는 순서. 이름마다 맡은 일이 다르다.</em></small></p>
+<p>Tomcat은 프로그램 하나의 이름이 아니라 여러 구성 요소를 묶은 이름이다. 이름들을 한 번에 보는 가장 쉬운 방법은 에러를 내는 것이다. Tomcat 11.0.30에서 일부러 예외를 던지는 JSP를 실행했다. 읽기 쉽게 일부만 옮기면 이렇다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">java.lang.RuntimeException: test
+</span></span><span class="line"><span class="cl">  at org.apache.jsp.e_jsp._jspService(e_jsp.java:121)
+</span></span><span class="line"><span class="cl">  at org.apache.jasper.servlet.JspServlet.service(JspServlet.java:290)
+</span></span><span class="line"><span class="cl">  at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+</span></span><span class="line"><span class="cl">  at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:348)
+</span></span><span class="line"><span class="cl">  at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:426)
+</span></span></code></pre></div><p>아래에서 위로 읽으면 요청이 지나간 길이다. <code>Coyote</code>가 HTTP 요청을 받아 해석하고, <code>Catalina</code>가 알맞은 서블릿을 찾아 실행하고, <code>Jasper</code>가 JSP를 처리한다. 길고 무서워 보이던 스택 트레이스가 사실은 담당자 명단이다.</p>
+<h3 id="2-1-jasper-이름-속에-숨은-jsp">2-1. Jasper: 이름 속에 숨은 JSP</h3>
+<p><code>Jasper</code>는 JSP 파일을 Java 서블릿 코드로 바꾸고 컴파일한다. 앞의 실험에서도 <code>e.jsp</code>가 <code>e_jsp.java</code>와 <code>e_jsp.class</code>로 바뀌어 작업 폴더에 저장됐다.</p>
+<p>McClanahan은 이 이름이 자기가 오기 전부터 있었고, 아마 <strong>JaSPer</strong>의 자음에서 왔을 것이라고 추측했다. J, S, P다. 추측을 받쳐 주는 기록도 있다. 1999년 6월 Tomcat의 공개 발표를 다룬 <a href="https://www.infoworld.com/article/2163575/sun-and-apache-team-up-to-deliver-servlet-and-jsp-code.html">기사</a>는 JSP 쪽의 이름이 잠정적으로 <strong>JoSPer</strong>라고 전했다. 이쪽도 J, S, P가 대문자다. 모음은 바뀌었지만 JSP는 그대로 남았다.</p>
+<h3 id="2-2-coyote-이유를-찾지-못한-이름">2-2. Coyote: 이유를 찾지 못한 이름</h3>
+<p><code>Coyote</code>는 HTTP 연결을 맡는 커넥터다. 2002년 <a href="https://archive.apache.org/dist/tomcat/tomcat-4/archive/v4.1.12/src/">Tomcat 4.1</a>의 커넥터 소스에 이미 들어 있고, 작성자로 가장 많이 적힌 사람은 Remy Maucherat다.</p>
+<p>아쉽게도 왜 하필 코요테인지는 <strong>찾지 못했다.</strong> 당시 소스와 문서, 찾을 수 있는 메일에도 설명이 없었다. 고양이 집에 갯과 동물이 들어온 이유를 아는 사람이 있다면 알려 주면 좋겠다.</p>
+<h2 id="3-tomcat-33은-존재하지-않습니다">3. &ldquo;Tomcat 3.3은 존재하지 않습니다&rdquo;</h2>
+<h3 id="3-1-혁명을-허락하는-규칙">3-1. 혁명을 허락하는 규칙</h3>
+<p>Catalina는 원래의 Tomcat을 고친 것이 아니라 새로 쓴 엔진이다. 이미 잘 돌아가는 코드가 있는데 새로 쓰겠다는 사람이 나타나면 어떻게 해야 할까?</p>
+<p>2000년 1월 Tomcat을 처음 만든 James Duncan Davidson이 답을 제안했다. 제목부터 <a href="https://svn.apache.org/repos/asf/incubator/public/trunk/site-publish/learn/rules-for-revolutionaries.html?p=850000">혁명가를 위한 규칙(Rules for Revolutionaries)</a>이다. 소프트웨어에는 조금씩 고치는 <strong>진화</strong>와 새로 만드는 <strong>혁명</strong> 사이의 긴장이 늘 있고, 둘 다 필요하다는 것이다. 그가 정한 규칙은 이렇다.</p>
+<ul>
+<li>커미터라면 누구나 별도 브랜치에서 혁명을 시작할 수 있다. 대신 계획을 알리고, 다른 사람도 돕게 한다.</li>
+<li>혁명은 빨강(RED)이든 무엇이든 <strong>자기 이름</strong>을 쓰고, 공식 버전 번호는 쓰지 않는다.</li>
+<li>준비가 되면 합치자고 제안하고, 커뮤니티가 평가한다.</li>
+</ul>
+<p>글을 쓰게 된 계기가 바로 McClanahan의 장기 계획을 둘러싼 논쟁이었다. Catalina라는 이름이 따로 있는 까닭도 이 맥락에서 이해할 수 있다. 인정받기 전의 엔진은 자기를 Tomcat이라고 부를 수 없었다.</p>
+<h3 id="3-2-옛-코드를-놓지-않은-사람들">3-2. 옛 코드를 놓지 않은 사람들</h3>
+<p>Catalina는 투표로 다음 세대 엔진이 됐고, 이를 담은 것이 Tomcat 4.0이다. 그런데 Costin Manolache는 원래의 3.x 코드를 계속 개선하고 있었고, 그 결과물은 3.3이라고 불렸다. Tomcat이라는 이름으로 서로 다른 엔진 두 개가 동시에 개발된 것이다.</p>
+<p>어느 쪽을 써야 하느냐는 사용자의 질문에 2000년 11월 4일 Pier Fumagalli가 메일링 리스트에 <a href="https://go.mail-archive.com/tomcat-dev@jakarta.apache.org/msg00367.html">답장</a>을 썼다. 제목에 이미 &ldquo;혼란, 불평, 계획(confusion, rant and plan)&ldquo;이 들어 있다.</p>
+<blockquote>
+<p>Tomcat 3.3 doesn&rsquo;t exist as an Apache Project.
+(Tomcat 3.3은 Apache 프로젝트로서 존재하지 않는다.)</p>
+</blockquote>
+<p>커뮤니티가 3.3 릴리스에 투표한 적이 없다는 뜻이었다.</p>
+<h3 id="3-3-이름은-누구의-것인가">3-3. 이름은 누구의 것인가</h3>
+<p>갈등은 2001년 1월 17일 Jakarta 운영위원회 회의까지 올라갔다. <a href="https://jakarta.apache.org/site/pmc/01-01-17-meeting-minutes.html">회의록</a>이 지금도 공개돼 있다. McClanahan은 3.2가 릴리스 당일에만 약 37,000번 내려받아졌다며, 지원 부담과 이름의 혼란을 걱정했다. 다른 쪽에서는 혁명의 규칙이 여러 코드의 경쟁을 허용한다고 맞섰다.</p>
+<p>정리의 실마리는 Roy Fielding의 말이었다. <strong>투표 전에는 누구도 이름을 예약할 수 없고, 릴리스에 찬성한 사람이 유지보수를 책임진다.</strong> 이름은 다수를 따른다고도 했다. 이름은 먼저 차지한 사람이 아니라 책임지는 사람들의 것이라는 뜻이다. 운영위원회는 한쪽 손을 들어 주지 않았고, Manolache가 3.3의 릴리스 계획을 써서 개발자들의 투표를 받기로 했다.</p>
+<p>결말은 이렇다. Tomcat 4.0은 2001년 9월에 나왔다. 그리고 존재하지 않는다던 <strong>Tomcat 3.3도 나왔다.</strong> 마지막 버전 3.3.2의 파일에는 2004년 3월이 찍혀 있다. 두 엔진이 몇 년을 함께 산 것이다.</p>
+<h2 id="4-코요테가-놓은-다리">4. 코요테가 놓은 다리</h2>
+<p>다툰 두 진영은 Tomcat 5.0에서 다시 만났다. 당시의 <a href="https://svn.apache.org/repos/asf/tomcat/archive/tc4.1.x/tags/TOMCAT_4_1_8/container/PROPOSAL-5.0.txt?p=850000">5.0 제안서</a>는 3.x와 4.x의 아이디어를 합치는 것을 목표로 내걸었다. 또 하나의 목표는 이렇다.</p>
+<blockquote>
+<p>get the community togheter
+(커뮤니티를 다시 하나로 모은다.)</p>
+</blockquote>
+<p>together의 철자가 틀린 채로 남아 있어 급하고 진심 어린 느낌이 난다. 릴리스 관리자 후보도 두 사람이었다. 3.3을 맡았던 Larry Isaacs, 그리고 Remy Maucherat다.</p>
+<p>새 버전의 중심으로 꼽힌 것이 <code>Coyote</code>였다. 제안서는 Coyote를 &ldquo;Tomcat 3.3과 4.x의 커넥터&quot;라고 소개한다. 엔진은 달라도 HTTP를 받는 부품은 이미 함께 쓰고 있었던 것이다. 유래를 모르는 이름이 싸우던 두 고양이 사이에서 다리 역할을 했다.</p>
+<h2 id="5-결론">5. 결론</h2>
+<p>Tomcat의 폴더에는 역사가 층층이 남아 있다. <code>jasper.jar</code>에는 JSP라는 글자가, <code>catalina.jar</code>에는 섬과 혁명의 이름이, <code>tomcat-coyote.jar</code>에는 두 진영을 이은 부품이 들어 있다.</p>
+<p>흥미로운 것은 이긴 쪽의 이름이다. Catalina는 다음 세대 엔진으로 뽑혔지만 제품 이름을 바꾸지는 않았다. 바깥 이름은 여전히 Tomcat이고, Catalina는 안쪽 이름으로 25년 넘게 남았다. 혁명은 성공했는데 간판은 그대로였던 셈이다. 사용자에게는 그편이 다행이었다고 생각한다.</p>
+<p>이름이 바뀌면 무슨 일이 생기는지는 약 20년 뒤 다른 곳에서 드러난다. 다음 글은 <code>javax</code>가 <code>jakarta</code>로 바뀐 이야기다. <a href="/post/dev/dev_2026123102/">첫 글</a>의 회의실 이름이 다시 등장한다.</p>
+<h2 id="reference">Reference</h2>
+<p>2026년 12월 31일에 확인했다. Apache Tomcat, Tomcat, Apache는 Apache Software Foundation의 상표다.</p>
+<ul>
+<li>이름: <a href="https://raibledesigns.com/rd/entry/a_bit_of_tomcat_history">https://raibledesigns.com/rd/entry/a_bit_of_tomcat_history</a> , <a href="https://www.infoworld.com/article/2163575/sun-and-apache-team-up-to-deliver-servlet-and-jsp-code.html">https://www.infoworld.com/article/2163575/sun-and-apache-team-up-to-deliver-servlet-and-jsp-code.html</a></li>
+<li>혁명의 규칙과 갈등: <a href="https://svn.apache.org/repos/asf/incubator/public/trunk/site-publish/learn/rules-for-revolutionaries.html?p=850000">https://svn.apache.org/repos/asf/incubator/public/trunk/site-publish/learn/rules-for-revolutionaries.html?p=850000</a> , <a href="https://go.mail-archive.com/tomcat-dev@jakarta.apache.org/msg00367.html">https://go.mail-archive.com/tomcat-dev@jakarta.apache.org/msg00367.html</a> , <a href="https://jakarta.apache.org/site/pmc/01-01-17-meeting-minutes.html">https://jakarta.apache.org/site/pmc/01-01-17-meeting-minutes.html</a></li>
+<li>Tomcat 5.0 제안서: <a href="https://svn.apache.org/repos/asf/tomcat/archive/tc4.1.x/tags/TOMCAT_4_1_8/container/PROPOSAL-5.0.txt?p=850000">https://svn.apache.org/repos/asf/tomcat/archive/tc4.1.x/tags/TOMCAT_4_1_8/container/PROPOSAL-5.0.txt?p=850000</a></li>
+<li>확인한 소스와 릴리스: <a href="https://archive.apache.org/dist/tomcat/tomcat-4/archive/v4.0/src/">https://archive.apache.org/dist/tomcat/tomcat-4/archive/v4.0/src/</a> , <a href="https://archive.apache.org/dist/tomcat/tomcat-4/archive/v4.1.12/src/">https://archive.apache.org/dist/tomcat/tomcat-4/archive/v4.1.12/src/</a> , <a href="https://archive.apache.org/dist/tomcat/tomcat-3/v3.3.2/src/">https://archive.apache.org/dist/tomcat/tomcat-3/v3.3.2/src/</a></li>
+</ul>
+
+  </div>
+  <div class="a-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/tomcat/">#Tomcat</a><a href="/tags/java/">#Java</a><a href="/tags/catalina/">#Catalina</a><a href="/tags/coyote/">#Coyote</a><a href="/tags/jasper/">#Jasper</a><a href="/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/">#오픈소스</a></div>
+  
+  
+  <nav class="a-nav" aria-label="이전·다음 글">
+    <a class="prev" href="/post/dev/dev_2026123102/"><small>← 이전 글</small>혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</a>
+    <a class="next" href="/post/dev/dev_2026123104/"><small>다음 글 →</small>javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿</a>
+  </nav>
+  
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2024–2026 Philips413</span>
+    <span>Hugo로 만들고 GitHub Pages로 배포 · <a href="/index.xml">RSS</a></span>
+  </div>
+</footer>
+
+<script src="/js/workbench.min.0df2f30a41fc3e651bb7dcb17ff1bcda0619321cc701aa8cb76c1017541bc617.js" integrity="sha256-DfLzCkH8PmUbt9yxf/G82gYZMhzHAaqMt2wQF1Qbxhc=" data-index="/index.json" defer></script>
+</body>
+</html>

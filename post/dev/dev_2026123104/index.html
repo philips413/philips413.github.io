@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿 · 슬기로운 .dev생활</title>
+<meta name="description" content="Tomcat 10으로 올리면 javax.servlet을 찾지 못한다. Oracle과 Eclipse의 상표 협상이 깨진 뒤 한 번에 이름을 바꾸기로 한 과정, 그리고 1999년의 서블릿을 변환 도구로 되살리다 만난 쿠키 하나짜리 버그까지 직접 확인했다.">
+<link rel="canonical" href="https://philips413.github.io/post/dev/dev_2026123104/">
+
+<meta property="og:url" content="https://philips413.github.io/post/dev/dev_2026123104/">
+	<meta property="og:site_name" content="슬기로운 .dev생활">
+	<meta property="og:title" content="javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿">
+	<meta property="og:description" content="Tomcat 10으로 올리면 javax.servlet을 찾지 못한다. Oracle과 Eclipse의 상표 협상이 깨진 뒤 한 번에 이름을 바꾸기로 한 과정, 그리고 1999년의 서블릿을 변환 도구로 되살리다 만난 쿠키 하나짜리 버그까지 직접 확인했다.">
+	<meta property="og:locale" content="ko">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-31T13:05:00+09:00">
+		<meta property="article:modified_time" content="2026-12-31T13:05:00+09:00">
+		<meta property="article:tag" content="개발">
+		<meta property="article:tag" content="Tomcat">
+		<meta property="article:tag" content="Java">
+		<meta property="article:tag" content="Jakarta EE">
+		<meta property="article:tag" content="Servlet">
+		<meta property="article:tag" content="Spring">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123105/">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123103/">
+			<meta property="og:see_also" content="https://philips413.github.io/post/dev/dev_2026123102/">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<link rel="stylesheet" href="/css/workbench.min.6520965cfadb9c18c988cb61fa53f05aae6faa12e943b2cb1010963444301d04.css" integrity="sha256-ZSCWXPrbnBjJiMth&#43;lPwWq5vqhLpQ7LLEBCWNEQwHQQ=">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">슬기로운 <code>.dev</code>생활</a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="/post/" aria-current="page">글</a>
+      <a href="/categories/%EB%8F%85%EC%84%9C/">독서</a>
+      <a href="/about/">소개</a>
+    </nav>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">글 검색</label>
+      <input id="q" type="search" placeholder="글 검색" autocomplete="off" aria-controls="results">
+      <span class="kbd" aria-hidden="true">/</span>
+      <div class="results" id="results" role="region" aria-live="polite" hidden></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="다크 모드 전환">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap narrow"><article class="article">
+  <a class="back" href="/post/">← 모든 글</a>
+  <h1>javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿</h1>
+  <p class="a-meta">
+    <time datetime="2026-12-31">2026.12.31</time>
+    <span>약 5분</span><a class="cat" href="/categories/%EA%B0%9C%EB%B0%9C/">개발</a><a class="cat" href="/categories/server/">Server</a><a class="cat" href="/categories/tomcat/">Tomcat</a><a href="/series/server/">시리즈 · Server</a>
+  </p>
+  <details class="series">
+    <summary>시리즈의 다른 글 <span>3/4</span></summary>
+    <ol>
+      <li><a href="/post/dev/dev_2026123102/">혼자서도 잘 살 것 같아서 Tomcat? 책 표지에서 온 고양이와 회의실 Jakarta 이야기</a></li>
+      <li><a href="/post/dev/dev_2026123103/">catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼</a></li>
+      <li><b aria-current="page">javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿</b></li>
+      <li><a href="/post/dev/dev_2026123105/">서버에 앱을 넣다가, 앱에 서버를 넣다: Spring Boot 속으로 들어간 Tomcat</a></li>
+    </ol>
+  </details>
+  
+  <nav class="toc" aria-label="목차"><b>목차</b><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-기능은-그대로인데-전부-깨졌다">1. 기능은 그대로인데 전부 깨졌다</a></li>
+    <li><a href="#2-코드는-받았지만-이름은-받지-못했다">2. 코드는 받았지만 이름은 받지 못했다</a>
+      <ul>
+        <li><a href="#2-1-java-ee가-jakarta-ee가-되기까지">2-1. Java EE가 Jakarta EE가 되기까지</a></li>
+        <li><a href="#2-2-비밀에-부쳐진-협상">2-2. 비밀에 부쳐진 협상</a></li>
+        <li><a href="#2-3-javax도-원래-타협으로-생긴-이름이었다">2-3. javax도 원래 타협으로 생긴 이름이었다</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-반창고를-한-번에-뗄까-천천히-뗄까">3. 반창고를 한 번에 뗄까, 천천히 뗄까</a>
+      <ul>
+        <li><a href="#3-1-tomcat이-만든-변환기">3-1. Tomcat이 만든 변환기</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-27년-전의-서블릿-되살리기">4. 27년 전의 서블릿 되살리기</a>
+      <ul>
+        <li><a href="#4-1-고양이에게-쿠키를-주자">4-1. 고양이에게 쿠키를 주자</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-내-프로젝트는-무엇을-해야-할까">5. 내 프로젝트는 무엇을 해야 할까</a></li>
+    <li><a href="#6-결론">6. 결론</a></li>
+    <li><a href="#reference">Reference</a></li>
+  </ul>
+</nav></nav>
+  
+  <div class="prose">
+    <h2 id="1-기능은-그대로인데-전부-깨졌다">1. 기능은 그대로인데 전부 깨졌다</h2>
+<p>Tomcat 9에서 잘 돌던 애플리케이션을 Tomcat 10에 그대로 올리면 이런 에러를 만난다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">java.lang.NoClassDefFoundError: javax/servlet/http/HttpServlet
+</span></span></code></pre></div><p>서블릿이 없어진 것이 아니다. <code>javax.servlet</code>이 <code>jakarta.servlet</code>으로 이름만 바뀌었다. 새 이름의 출처는 <a href="/post/dev/dev_2026123102/">첫 글</a>에서 본 Sun의 회의실이다. 그런데 20년 넘게 쓰던 이름을 왜 바꿨을까? 더 좋은 이름이어서가 아니다. <strong>옛 이름을 쓸 권리가 없었기 때문이다.</strong></p>
+<h2 id="2-코드는-받았지만-이름은-받지-못했다">2. 코드는 받았지만 이름은 받지 못했다</h2>
+<h3 id="2-1-java-ee가-jakarta-ee가-되기까지">2-1. Java EE가 Jakarta EE가 되기까지</h3>
+<p>Java의 기업용 표준인 Java EE는 Sun을 인수한 Oracle이 관리했다. 2017년 Oracle은 이를 비영리단체 Eclipse 재단에 <a href="https://www.infoq.com/news/2019/05/end-of-javax-package/">넘기기로 했다</a>. 코드와 표준은 옮겨졌지만 Java라는 상표는 Oracle에 남았다. 그래서 새 이름이 필요했다.</p>
+<p>2018년 2월 약 7,000명이 투표했고, <a href="https://blogs.eclipse.org/post/mike-milinkovich/and-name-%E2%80%A6">64%가 넘게 Jakarta EE를 골랐다</a>. <a href="https://www.infoq.com/news/2018/03/java-ee-becomes-jakarta-ee">경쟁 후보</a>는 Enterprise Profile이었다. 당시 꼽힌 장점 중 하나가 <code>jakarta.servlet.http</code>는 <code>javax.servlet.http</code>와 비슷해 보인다는 것이었다. 농담처럼 들리지만, 이 비교는 곧 현실이 된다.</p>
+<h3 id="2-2-비밀에-부쳐진-협상">2-2. 비밀에 부쳐진 협상</h3>
+<p>간판은 바꿔도 코드 속 패키지 이름 <code>javax</code>는 계속 쓰고 싶었다. Eclipse 재단과 Oracle은 여러 달 협상했다. 2019년 5월 3일 재단의 Mike Milinkovich가 <a href="https://blogs.eclipse.org/post/mike-milinkovich/update-jakarta-ee-rights-java-trademarks">결과를 발표했다</a>. 합의에 이르지 못했고, 협상은 비밀이라 이유는 설명하지 않겠다고 했다. 결론만 이렇게 요약할 수 있다.</p>
+<blockquote>
+<p>the javax package namespace cannot be evolved by the Jakarta EE community
+(Jakarta EE 커뮤니티는 javax 패키지 네임스페이스를 발전시킬 수 없다.)</p>
+</blockquote>
+<p>지금 모습 그대로 쓰는 것은 괜찮다. 하지만 메서드 하나라도 추가하려면 다른 이름을 써야 한다. 표준에게는 멈추거나 이름을 바꾸라는 말과 같았다.</p>
+<p>Spring 진영의 Josh Long은 <a href="https://www.infoq.com/news/2019/05/end-of-javax-package/">이렇게 반응했다</a>. &ldquo;거의 20년 치 소프트웨어가 아무런 타당한 이유 없이 깨졌다. 정말 충격적이다.&rdquo;</p>
+<h3 id="2-3-javax도-원래-타협으로-생긴-이름이었다">2-3. javax도 원래 타협으로 생긴 이름이었다</h3>
+<p>그렇게 지키고 싶어 한 <code>javax</code>의 과거도 순탄하지 않았다. JDK 1.2가 나오기 직전 Sun의 화면 도구 Swing은 패키지 이름이 <code>com.sun.java.swing</code>이었다. 많은 개발자가 반대했다. 핵심 API인데 이름이 java로 시작하지 않으면 핵심이 아닌 것처럼 보인다는 이유였다. 결국 베타 막바지에 <code>javax.swing</code>으로 바뀌었고, 당시 <a href="https://www.comp.nus.edu.sg/~cs3283/ftp/Java/JavaTutorial/uiswing/start/_packagename.html">Java 튜토리얼</a>은 이 제안이 호의적으로 받아들여졌다고 적었다.</p>
+<p>개발자들이 이름 앞에 java가 붙기를 원했고, 20년 뒤에는 바로 그 java가 문제가 됐다.</p>
+<h2 id="3-반창고를-한-번에-뗄까-천천히-뗄까">3. 반창고를 한 번에 뗄까, 천천히 뗄까</h2>
+<p>발표 사흘 뒤 David Blevins가 두 가지 방법을 <a href="https://www.eclipse.org/lists/jakartaee-platform-dev/msg00029.html">커뮤니티에 물었다</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>빅뱅</th>
+					<th>점진적</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>방법</td>
+					<td>모든 API의 이름을 한 번에 변경</td>
+					<td>수정이 필요한 API만 그때그때 변경</td>
+			</tr>
+			<tr>
+					<td>장점</td>
+					<td>비용을 한 번만 치르고 규칙이 단순</td>
+					<td>처음 비용이 적음</td>
+			</tr>
+			<tr>
+					<td>단점</td>
+					<td>처음 비용이 가장 큼</td>
+					<td><code>javax</code>와 <code>jakarta</code>가 오래 섞임</td>
+			</tr>
+	</tbody>
+</table>
+<p>의견은 <a href="https://www.infoq.com/news/2020/02/jakarta-ee-9-delivery-plan/">빅뱅으로 기울었다</a>. 그래서 2020년 12월 8일에 나온 <a href="https://www.globenewswire.com/news-release/2020/12/08/2141176/0/en/The-Jakarta-EE-Working-Group-Releases-Jakarta-EE-9-Specifications-to-Lay-the-Foundation-for-True-Cloud-Native-Java.html">Jakarta EE 9</a>는 사실상 이름을 바꾸는 것이 전부인 버전이었다. 새 기능이 없는 메이저 버전이라니 이상하지만, 이유를 알고 나면 이해가 된다. 이름을 바꾸는 고통과 기능이 바뀌는 고통을 섞지 않으려는 것이다.</p>
+<p>Tomcat에서는 10이 이 이름을 따른다. Spring은 2022년 11월 <a href="https://www.infoq.com/news/2022/11/spring-6-spring-boot-3-launch">Spring Framework 6과 Spring Boot 3</a>에서 넘어왔다. Spring Boot 3으로 올릴 때 import를 잔뜩 고쳤다면 이 협상의 결과를 고친 것이다.</p>
+<h3 id="3-1-tomcat이-만든-변환기">3-1. Tomcat이 만든 변환기</h3>
+<p>Tomcat의 Mark Thomas는 2019년 12월 <a href="https://mail-archive.com/dev@tomcat.apache.org/msg139081.html">메일링 리스트</a>에서 변환 도구를 권했다. 실행 중에 이름을 바꾸면 성능에 손해이니 미리 변환해 두자는 것이다. 이렇게 나온 <a href="https://apache.googlesource.com/tomcat-jakartaee-migration/">Tomcat Migration Tool for Jakarta EE</a>는 소스가 없어도 컴파일된 파일 속 이름을 바꿔 준다.</p>
+<p>2021년 2월 0.2.0 버전이 나왔을 때, 이 소식을 Jakarta EE 메일링 리스트에 <a href="https://www.eclipse.org/lists/jakartaee-platform-dev/msg02342.html">전달한 사람</a>의 이름이 반갑다. <strong>Craig McClanahan</strong>, <a href="/post/dev/dev_2026123103/">Catalina</a>를 만든 바로 그 사람이다. 관심 있는 사람이 많을 것 같다는 짧은 메모와 함께였다.</p>
+<h2 id="4-27년-전의-서블릿-되살리기">4. 27년 전의 서블릿 되살리기</h2>
+<p>첫 글에서 1999년의 <code>SnoopServlet</code>을 Tomcat 11에 넣었다가 실패했다. 작성자는 Tomcat을 만든 James Duncan Davidson과 Jason Hunter다. 이번에는 변환 도구를 써 봤다. Tomcat 11에는 이 도구가 <code>bin/migrate.sh</code>로 들어 있다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ bin/migrate.sh old.war new.war
+</span></span><span class="line"><span class="cl">INFO: Migration completed successfully in [100] milliseconds
+</span></span></code></pre></div><p>클래스 파일 속의 이름이 <code>javax/servlet</code>에서 <code>jakarta/servlet</code>으로 바뀌었다. 27년의 간격을 0.1초에 넘었다. 이제 실행하면 될 것이다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ curl -i http://localhost:8080/new/snoop
+</span></span><span class="line"><span class="cl">HTTP/1.1 500
+</span></span></code></pre></div><p><strong>또 500이다.</strong></p>
+<h3 id="4-1-고양이에게-쿠키를-주자">4-1. 고양이에게 쿠키를 주자</h3>
+<p>이번에는 에러가 달랐다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">java.lang.NullPointerException: Cannot read the array length because &#34;&lt;local7&gt;&#34; is null
+</span></span><span class="line"><span class="cl">    at SnoopServlet.doGet(SnoopServlet.java:100)
+</span></span></code></pre></div><p>이름 문제는 풀렸고, 서블릿은 100번째 줄까지 실행됐다. 소스를 열어 보니 바로 앞줄에서 <code>request.getCookies()</code>로 쿠키 목록을 가져와 반복문에 그대로 넘긴다. 그런데 서블릿 표준에서 이 메서드는 쿠키가 하나도 없으면 빈 배열이 아니라 <a href="https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/http/httpservletrequest">null을 반환한다</a>. Tomcat 3.0에서는 같은 요청이 에러 없이 끝났기 때문에 드러나지 않던 버그였다.</p>
+<p>그렇다면 쿠키를 하나 보내면 어떨까?</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">$ curl -i -b a=b http://localhost:8080/new/snoop
+</span></span><span class="line"><span class="cl">HTTP/1.1 200
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Snoop Servlet
+</span></span><span class="line"><span class="cl">...
+</span></span></code></pre></div><p><strong>쿠키 하나로 27년 전의 서블릿이 살아났다.</strong> 다시 컴파일하지도, 코드를 고치지도 않았다.</p>
+<p><img src="/images/2026/tomcat-03-snoop.png" alt="SnoopServlet 실행 결과" width="1500" height="705" loading="lazy" decoding="async"><br>
+<small><em>그림 1. 1999년의 SnoopServlet을 버전별로 실행한 결과. Tomcat 9.0 이상은 쿠키를 하나 보냈을 때의 결과다.</em></small></p>
+<p><code>javax</code>를 쓰는 Tomcat 9.0.100에서는 원본이, <code>jakarta</code>를 쓰는 Tomcat 10.0.27과 11.0.30에서는 변환본이 동작했다. 반대로 넣으면 클래스를 찾지 못한다. 이름이 맞는지가 전부를 가른다. 다만 이름을 맞춘 뒤에 숨어 있던 다른 문제가 나올 수 있다는 것도 이 실험의 교훈이다. 변환이 끝났다고 테스트까지 끝난 것은 아니다.</p>
+<h2 id="5-내-프로젝트는-무엇을-해야-할까">5. 내 프로젝트는 무엇을 해야 할까</h2>
+<p>2026년 12월 31일 기준 <a href="https://tomcat.apache.org/whichversion.html">지원 버전</a>은 이렇다.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Tomcat</th>
+					<th>패키지 이름</th>
+					<th>지원 종료</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>9.0.x</td>
+					<td><code>javax</code></td>
+					<td>2027년 3월 31일</td>
+			</tr>
+			<tr>
+					<td>9.1.x (출시 예정)</td>
+					<td><code>javax</code></td>
+					<td>2030년 12월 31일</td>
+			</tr>
+			<tr>
+					<td>10.1.x</td>
+					<td><code>jakarta</code></td>
+					<td>발표 없음</td>
+			</tr>
+			<tr>
+					<td>11.0.x</td>
+					<td><code>jakarta</code></td>
+					<td>발표 없음</td>
+			</tr>
+	</tbody>
+</table>
+<p>Tomcat 9.0의 끝이 석 달 앞으로 왔다. <a href="https://tomcat.apache.org/tomcat-9.0.x-eos.html">공식 안내</a>에 따르면 종료 직전에 차이가 거의 없는 9.1이 나와 시간을 더 벌어 준다. 그래도 Tomcat 팀은 9.1에 머물기보다 변환 도구 등을 써서 새 버전으로 옮기는 것을 강하게 권한다.</p>
+<ul>
+<li><strong>소스가 있다면</strong> import를 <code>jakarta</code>로 바꾸고 관련 라이브러리도 <code>jakarta</code>용 버전으로 올린다. 변환 도구보다 이쪽이 근본적인 해결이다.</li>
+<li><strong>소스가 없다면</strong> 변환 도구를 쓴다. 옛 WAR를 <code>webapps-javaee</code> 폴더에 넣으면 Tomcat이 배포할 때 <a href="https://tomcat.apache.org/migration-10">자동으로 변환</a>하기도 한다. 이 방법으로도 SnoopServlet이 똑같이 동작했다.</li>
+<li><strong><code>javax</code>를 전부 바꾸면 안 된다.</strong> 바뀐 것은 Java EE에 속한 패키지뿐이다. <code>javax.sql</code>처럼 Java 자체에 들어 있는 패키지는 이름이 그대로다. 전체 찾아 바꾸기를 누르기 전에 확인해야 한다.</li>
+</ul>
+<h2 id="6-결론">6. 결론</h2>
+<p><code>javax</code>에서 <code>jakarta</code>로 바뀐 것은 기술의 문제가 아니라 권리의 문제였다. <a href="/post/dev/dev_2026123001/">PostgreSQL</a>은 이름을 지키려고 3년을 다퉜고, Java EE는 이름을 받지 못해 코드를 바꿨다. 오픈 소스에서 코드는 나눌 수 있어도 이름은 쉽게 나눌 수 없다.</p>
+<p>그래도 이번 실험에서 가장 놀라운 것은 깨진 부분보다 남아 있는 부분이었다. 이름을 바꾸고 쿠키 하나를 주자 1999년의 코드가 2026년의 서버에서 돌아갔다. 서블릿 표준이 그동안 호환성을 얼마나 지켜 왔는지 보여 주는 결과라고 생각한다.</p>
+<p>다음 글은 Tomcat이 눈앞에서 사라진 이야기다. Spring Boot를 쓰면 Tomcat을 설치한 기억이 없는데도 Tomcat이 돌고 있다.</p>
+<h2 id="reference">Reference</h2>
+<p>2026년 12월 31일에 확인했다. 지원 종료일은 바뀔 수 있으니 공식 페이지를 다시 확인하는 것이 좋다. Apache Tomcat, Tomcat, Apache는 Apache Software Foundation의 상표다.</p>
+<ul>
+<li>이름과 상표: <a href="https://blogs.eclipse.org/post/mike-milinkovich/and-name-%E2%80%A6">https://blogs.eclipse.org/post/mike-milinkovich/and-name-%E2%80%A6</a> , <a href="https://blogs.eclipse.org/post/mike-milinkovich/update-jakarta-ee-rights-java-trademarks">https://blogs.eclipse.org/post/mike-milinkovich/update-jakarta-ee-rights-java-trademarks</a> , <a href="https://www.infoq.com/news/2019/05/end-of-javax-package/">https://www.infoq.com/news/2019/05/end-of-javax-package/</a></li>
+<li>javax의 유래: <a href="https://www.comp.nus.edu.sg/~cs3283/ftp/Java/JavaTutorial/uiswing/start/_packagename.html">https://www.comp.nus.edu.sg/~cs3283/ftp/Java/JavaTutorial/uiswing/start/_packagename.html</a></li>
+<li>전환 방식: <a href="https://www.eclipse.org/lists/jakartaee-platform-dev/msg00029.html">https://www.eclipse.org/lists/jakartaee-platform-dev/msg00029.html</a> , <a href="https://www.infoq.com/news/2020/02/jakarta-ee-9-delivery-plan/">https://www.infoq.com/news/2020/02/jakarta-ee-9-delivery-plan/</a></li>
+<li>변환 도구: <a href="https://apache.googlesource.com/tomcat-jakartaee-migration/">https://apache.googlesource.com/tomcat-jakartaee-migration/</a> , <a href="https://tomcat.apache.org/migration-10">https://tomcat.apache.org/migration-10</a> , <a href="https://www.eclipse.org/lists/jakartaee-platform-dev/msg02342.html">https://www.eclipse.org/lists/jakartaee-platform-dev/msg02342.html</a></li>
+<li>지원 버전: <a href="https://tomcat.apache.org/whichversion.html">https://tomcat.apache.org/whichversion.html</a> , <a href="https://tomcat.apache.org/tomcat-9.0.x-eos.html">https://tomcat.apache.org/tomcat-9.0.x-eos.html</a></li>
+</ul>
+
+  </div>
+  <div class="a-tags"><a href="/tags/%EA%B0%9C%EB%B0%9C/">#개발</a><a href="/tags/tomcat/">#Tomcat</a><a href="/tags/java/">#Java</a><a href="/tags/jakarta-ee/">#Jakarta EE</a><a href="/tags/servlet/">#Servlet</a><a href="/tags/spring/">#Spring</a><a href="/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/">#마이그레이션</a></div>
+  
+  
+  <nav class="a-nav" aria-label="이전·다음 글">
+    <a class="prev" href="/post/dev/dev_2026123103/"><small>← 이전 글</small>catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼</a>
+    <a class="next" href="/post/dev/dev_2026123105/"><small>다음 글 →</small>서버에 앱을 넣다가, 앱에 서버를 넣다: Spring Boot 속으로 들어간 Tomcat</a>
+  </nav>
+  
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2024–2026 Philips413</span>
+    <span>Hugo로 만들고 GitHub Pages로 배포 · <a href="/index.xml">RSS</a></span>
+  </div>
+</footer>
+
+<script src="/js/workbench.min.0df2f30a41fc3e651bb7dcb17ff1bcda0619321cc701aa8cb76c1017541bc617.js" integrity="sha256-DfLzCkH8PmUbt9yxf/G82gYZMhzHAaqMt2wQF1Qbxhc=" data-index="/index.json" defer></script>
+</body>
+</html>

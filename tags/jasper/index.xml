@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Jasper on 슬기로운 .dev생활</title>
+		<link>https://philips413.github.io/tags/jasper/</link>
+		<description>Recent content in Jasper on 슬기로운 .dev생활</description>
+		<generator>Hugo</generator>
+		<language>ko</language>
+		
+		
+		
+			<copyright>Philips413</copyright>
+		
+		
+			<lastBuildDate>Thu, 31 Dec 2026 13:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://philips413.github.io/tags/jasper/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>catalina.out의 Catalina는 섬 이름이다: Tomcat 속 이름 세 개와 두 버전의 다툼</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123103/</link>
+				<pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123103/</guid>
+				<description>&lt;h2 id=&#34;1-tomcat을-켰는데-catalina가-시작됐다&#34;&gt;1. Tomcat을 켰는데 Catalina가 시작됐다&lt;/h2&gt;&#xA;&lt;p&gt;Tomcat을 기동하면 로그에 이런 줄이 나온다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Starting service [Catalina]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Starting Servlet engine: [Apache Tomcat/11.0.30]&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;실행 스크립트는 &lt;code&gt;catalina.sh&lt;/code&gt;, 로그 파일은 &lt;code&gt;catalina.out&lt;/code&gt;, 환경 변수는 &lt;code&gt;CATALINA_HOME&lt;/code&gt;이다. 분명 Tomcat을 설치했는데 곳곳에 다른 이름이 있다. Catalina는 누구일까?&lt;/p&gt;&#xA;&lt;p&gt;답은 &lt;strong&gt;섬&lt;/strong&gt;이다. 캘리포니아 남부 앞바다의 Catalina 섬이다. 이름을 붙인 Craig McClanahan의 &lt;a href=&#34;https://raibledesigns.com/rd/entry/a_bit_of_tomcat_history&#34;&gt;설명&lt;/a&gt;이 2003년 한 블로그에 남아 있다. 그는 원본 코드의 대부분을 자기가 썼으니 이름도 자기가 냈다고 밝히고, 이유는 평범하지만(mundane) 기록으로 남긴다며 세 가지를 적었다.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

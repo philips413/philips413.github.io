@@ -12,9 +12,16 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 13:05:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/spring/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>javax는 왜 jakarta가 됐을까? 이름 때문에 멈춘 27년 전의 서블릿</title>
+				<link>https://philips413.github.io/post/dev/dev_2026123104/</link>
+				<pubDate>Thu, 31 Dec 2026 13:05:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2026123104/</guid>
+				<description>&lt;h2 id=&#34;1-기능은-그대로인데-전부-깨졌다&#34;&gt;1. 기능은 그대로인데 전부 깨졌다&lt;/h2&gt;&#xA;&lt;p&gt;Tomcat 9에서 잘 돌던 애플리케이션을 Tomcat 10에 그대로 올리면 이런 에러를 만난다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;java.lang.NoClassDefFoundError: javax/servlet/http/HttpServlet&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;서블릿이 없어진 것이 아니다. &lt;code&gt;javax.servlet&lt;/code&gt;이 &lt;code&gt;jakarta.servlet&lt;/code&gt;으로 이름만 바뀌었다. 새 이름의 출처는 &lt;a href=&#34;https://philips413.github.io/post/dev/dev_2026123102/&#34;&gt;첫 글&lt;/a&gt;에서 본 Sun의 회의실이다. 그런데 20년 넘게 쓰던 이름을 왜 바꿨을까? 더 좋은 이름이어서가 아니다. &lt;strong&gt;옛 이름을 쓸 권리가 없었기 때문이다.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-코드는-받았지만-이름은-받지-못했다&#34;&gt;2. 코드는 받았지만 이름은 받지 못했다&lt;/h2&gt;&#xA;&lt;h3 id=&#34;2-1-java-ee가-jakarta-ee가-되기까지&#34;&gt;2-1. Java EE가 Jakarta EE가 되기까지&lt;/h3&gt;&#xA;&lt;p&gt;Java의 기업용 표준인 Java EE는 Sun을 인수한 Oracle이 관리했다. 2017년 Oracle은 이를 비영리단체 Eclipse 재단에 &lt;a href=&#34;https://www.infoq.com/news/2019/05/end-of-javax-package/&#34;&gt;넘기기로 했다&lt;/a&gt;. 코드와 표준은 옮겨졌지만 Java라는 상표는 Oracle에 남았다. 그래서 새 이름이 필요했다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>온프레미스 → AWS EKS 이관: 2단계 트래픽 전환과 장애 대비</title>
 				<link>https://philips413.github.io/post/dev/dev_2026122402/</link>

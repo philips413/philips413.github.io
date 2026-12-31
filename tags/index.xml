@@ -12,56 +12,112 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Thu, 31 Dec 2026 11:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 13:10:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Ant</title>
-				<link>https://philips413.github.io/tags/ant/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/ant/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Jakarta EE</title>
-				<link>https://philips413.github.io/tags/jakarta-ee/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/jakarta-ee/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Java</title>
 				<link>https://philips413.github.io/tags/java/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/java/</guid>
 				<description></description>
 			</item>
 			<item>
-				<title>Servlet</title>
-				<link>https://philips413.github.io/tags/servlet/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/servlet/</guid>
+				<title>Spring Boot</title>
+				<link>https://philips413.github.io/tags/spring-boot/</link>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/spring-boot/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>Tomcat</title>
 				<link>https://philips413.github.io/tags/tomcat/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/tomcat/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>개발</title>
 				<link>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>내장 서버</title>
+				<link>https://philips413.github.io/tags/%EB%82%B4%EC%9E%A5-%EC%84%9C%EB%B2%84/</link>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EB%82%B4%EC%9E%A5-%EC%84%9C%EB%B2%84/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>배포</title>
+				<link>https://philips413.github.io/tags/%EB%B0%B0%ED%8F%AC/</link>
+				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EB%B0%B0%ED%8F%AC/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Jakarta EE</title>
+				<link>https://philips413.github.io/tags/jakarta-ee/</link>
+				<pubDate>Thu, 31 Dec 2026 13:05:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/jakarta-ee/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Servlet</title>
+				<link>https://philips413.github.io/tags/servlet/</link>
+				<pubDate>Thu, 31 Dec 2026 13:05:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/servlet/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Spring</title>
+				<link>https://philips413.github.io/tags/spring/</link>
+				<pubDate>Thu, 31 Dec 2026 13:05:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/spring/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>마이그레이션</title>
+				<link>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</link>
+				<pubDate>Thu, 31 Dec 2026 13:05:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Catalina</title>
+				<link>https://philips413.github.io/tags/catalina/</link>
+				<pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/catalina/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Coyote</title>
+				<link>https://philips413.github.io/tags/coyote/</link>
+				<pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/coyote/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Jasper</title>
+				<link>https://philips413.github.io/tags/jasper/</link>
+				<pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/jasper/</guid>
 				<description></description>
 			</item>
 			<item>
 				<title>오픈소스</title>
 				<link>https://philips413.github.io/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/</link>
-				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ant</title>
+				<link>https://philips413.github.io/tags/ant/</link>
+				<pubDate>Thu, 31 Dec 2026 11:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/tags/ant/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -132,13 +188,6 @@
 				<link>https://philips413.github.io/tags/kubernetes/</link>
 				<pubDate>Wed, 30 Dec 2026 12:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/kubernetes/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>마이그레이션</title>
-				<link>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</link>
-				<pubDate>Wed, 30 Dec 2026 12:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -233,13 +282,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Spring Boot</title>
-				<link>https://philips413.github.io/tags/spring-boot/</link>
-				<pubDate>Fri, 25 Dec 2026 23:30:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/spring-boot/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>부하 테스트</title>
 				<link>https://philips413.github.io/tags/%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8/</link>
 				<pubDate>Fri, 25 Dec 2026 23:30:00 +0900</pubDate>
@@ -293,13 +335,6 @@
 				<link>https://philips413.github.io/tags/msa/</link>
 				<pubDate>Thu, 24 Dec 2026 12:00:00 +0900</pubDate>
 				<guid>https://philips413.github.io/tags/msa/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Spring</title>
-				<link>https://philips413.github.io/tags/spring/</link>
-				<pubDate>Thu, 24 Dec 2026 12:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/tags/spring/</guid>
 				<description></description>
 			</item>
 			<item>
