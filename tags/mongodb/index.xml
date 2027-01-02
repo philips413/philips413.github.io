@@ -12,9 +12,16 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0900</lastBuildDate>
+			<lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/mongodb/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>이름이 p였던 데이터베이스, 플랫폼을 버리고 살아남은 MongoDB 이야기</title>
+				<link>https://philips413.github.io/post/dev/dev_2027010201/</link>
+				<pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/post/dev/dev_2027010201/</guid>
+				<description>&lt;h2 id=&#34;1-첫-이름은-한-글자였다&#34;&gt;1. 첫 이름은 한 글자였다&lt;/h2&gt;&#xA;&lt;p&gt;MongoDB의 소스 저장소를 맨 처음까지 거슬러 올라가면 2007년 10월 19일의 커밋이 나온다. 작성자는 Dwight, 메시지는 &lt;code&gt;first commit&lt;/code&gt;이다. 아흐레 뒤부터 Eliot이라는 사람이 합류하는데, 이 무렵의 병합 기록에 저장소 주소가 그대로 남아 있다.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;4faabfaa2 2007-10-28 Dwight&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Merge branch &amp;#39;master&amp;#39; of ssh://tnt.robotlake.com:1707/Users/erh/gitroot/p&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;맨 끝의 &lt;strong&gt;p&lt;/strong&gt;가 이 데이터베이스의 이름이었다. 초기 개발자 Kristina Chodorow의 &lt;a href=&#34;https://kchodorow.com/2010/08/23/history-of-mongodb/&#34;&gt;회고&lt;/a&gt;에 따르면 p는 platform의 머리글자다. 데이터베이스인데 이름은 플랫폼이다. 이들이 만들던 것이 데이터베이스가 아니었기 때문이다.&lt;/p&gt;&#xA;&lt;h3 id=&#34;1-1-이름-목록에서-건진-단어&#34;&gt;1-1. 이름 목록에서 건진 단어&lt;/h3&gt;&#xA;&lt;p&gt;2008년 여름, 제대로 된 이름이 필요하다는 말이 나왔다. 그때 함께 만들던 앱 엔진의 이름은 &lt;code&gt;ed&lt;/code&gt;였다. ed는 Babble이 됐고, p는 MongoDB가 됐다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>DBMS는 왜 생겼을까? 가장 많이 쓰는 DB 7개의 탄생 이야기</title>
 				<link>https://philips413.github.io/post/dev/dev_2026122501/</link>

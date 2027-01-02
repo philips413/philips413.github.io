@@ -12,9 +12,16 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Fri, 07 Feb 2025 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 15:10:56 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/tags/%ED%9A%8C%EA%B3%A0%EB%A1%9D/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2026년 회고</title>
+				<link>https://philips413.github.io/post/retro/retro_2026123101/</link>
+				<pubDate>Thu, 31 Dec 2026 15:10:56 +0900</pubDate>
+				<guid>https://philips413.github.io/post/retro/retro_2026123101/</guid>
+				<description>&lt;h2 id=&#34;1-개발팀장&#34;&gt;1. 개발팀장&lt;/h2&gt;&#xA;&lt;p&gt;팀장은 주로 팀원들을 관리하고 그들 업무에 대한 방향성을 제시하면서 누군가들에게는 롤모델이 되어야 하는 사람이라고 생각한다. 새로운 IT소식이나 새로운 기술이 있을 때 민감하게 반응하고 그러한 서비스들이나 툴들을 우리 회사에서 어떻게 사용할수 있는 지와 신규로 프로젝트가 진행이 되었을 때 적용할수 있는 부분들이 어디인지를 알아야 한다.&lt;/p&gt;&#xA;&lt;p&gt;올해는 이런저런 프로젝트를 수행하느라고 그런 부분에 대한 관심을 꺼버린것 같다. 난 바쁜사람이고 지금 처리해야하는 업무가 많다는 핑계로 관심을 꺼버러니느 경우가 많이 있어서 그렇다. 이는 나의 욕심이었고 새로운 도메인습득에 게을리 한 점에 대해서는 반성한다.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>[회고록] 虎視牛步(호시우보)</title>
 				<link>https://philips413.github.io/post/retro/retro_2025020701/</link>

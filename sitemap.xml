@@ -2,16 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://philips413.github.io/categories/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
+    <loc>https://philips413.github.io/tags/10gen/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
   </url><url>
-    <loc>https://philips413.github.io/tags/java/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
+    <loc>https://philips413.github.io/categories/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/series/database/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/categories/db/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/db/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/ferretdb/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/mongodb/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/nosql/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/post/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/series/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/sspl/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/categories/%EA%B0%9C%EB%B0%9C/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/post/dev/dev_2027010201/</loc>
+    <lastmod>2027-01-02T09:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/2026/</loc>
+    <lastmod>2026-12-31T15:10:56+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/post/retro/retro_2026123101/</loc>
+    <lastmod>2026-12-31T15:10:56+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/categories/%ED%9A%8C%EA%B3%A0/</loc>
+    <lastmod>2026-12-31T15:10:56+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/%ED%9A%8C%EA%B3%A0%EB%A1%9D/</loc>
+    <lastmod>2026-12-31T15:10:56+09:00</lastmod>
+  </url><url>
+    <loc>https://philips413.github.io/tags/java/</loc>
     <lastmod>2026-12-31T13:10:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/categories/server/</loc>
@@ -23,19 +74,10 @@
     <loc>https://philips413.github.io/tags/spring-boot/</loc>
     <lastmod>2026-12-31T13:10:00+09:00</lastmod>
   </url><url>
-    <loc>https://philips413.github.io/tags/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
-  </url><url>
     <loc>https://philips413.github.io/categories/tomcat/</loc>
     <lastmod>2026-12-31T13:10:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/tomcat/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/categories/%EA%B0%9C%EB%B0%9C/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/tags/%EA%B0%9C%EB%B0%9C/</loc>
     <lastmod>2026-12-31T13:10:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/%EB%82%B4%EC%9E%A5-%EC%84%9C%EB%B2%84/</loc>
@@ -45,9 +87,6 @@
     <lastmod>2026-12-31T13:10:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/post/dev/dev_2026123105/</loc>
-    <lastmod>2026-12-31T13:10:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/</loc>
     <lastmod>2026-12-31T13:10:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/jakarta-ee/</loc>
@@ -87,15 +126,6 @@
     <lastmod>2026-12-31T11:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/antirez/</loc>
-    <lastmod>2026-12-31T09:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/series/database/</loc>
-    <lastmod>2026-12-31T09:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/categories/db/</loc>
-    <lastmod>2026-12-31T09:00:00+09:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/tags/db/</loc>
     <lastmod>2026-12-31T09:00:00+09:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/redis/</loc>
@@ -206,9 +236,6 @@
     <loc>https://philips413.github.io/post/dev/dev_2026122501/</loc>
     <lastmod>2026-12-25T00:00:00+09:00</lastmod>
   </url><url>
-    <loc>https://philips413.github.io/tags/mongodb/</loc>
-    <lastmod>2026-12-25T00:00:00+09:00</lastmod>
-  </url><url>
     <loc>https://philips413.github.io/tags/oracle/</loc>
     <lastmod>2026-12-25T00:00:00+09:00</lastmod>
   </url><url>
@@ -300,12 +327,6 @@
     <lastmod>2025-02-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/tags/2025/</loc>
-    <lastmod>2025-02-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/categories/%ED%9A%8C%EA%B3%A0/</loc>
-    <lastmod>2025-02-07T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://philips413.github.io/tags/%ED%9A%8C%EA%B3%A0%EB%A1%9D/</loc>
     <lastmod>2025-02-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://philips413.github.io/post/retro/retro_2025010901/</loc>

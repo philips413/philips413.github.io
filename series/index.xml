@@ -12,21 +12,21 @@
 			<copyright>Philips413</copyright>
 		
 		
-			<lastBuildDate>Thu, 31 Dec 2026 13:10:00 +0900</lastBuildDate>
+			<lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://philips413.github.io/series/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Database</title>
+				<link>https://philips413.github.io/series/database/</link>
+				<pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+				<guid>https://philips413.github.io/series/database/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Server</title>
 				<link>https://philips413.github.io/series/server/</link>
 				<pubDate>Thu, 31 Dec 2026 13:10:00 +0900</pubDate>
 				<guid>https://philips413.github.io/series/server/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Database</title>
-				<link>https://philips413.github.io/series/database/</link>
-				<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
-				<guid>https://philips413.github.io/series/database/</guid>
 				<description></description>
 			</item>
 			<item>
